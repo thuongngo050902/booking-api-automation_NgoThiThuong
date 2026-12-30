@@ -1,0 +1,9 @@
+target/
+.gauge/
+logs/
+gauge_bin/
+.github/modernize/
+.idea/
+.vscode/
+*.iml
+.env

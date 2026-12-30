@@ -1,0 +1,43 @@
+Hệ thống: https://automationintesting.online. Đường dẫn trong file này ghép sau địa chỉ đó.
+Mọi request gửi kèm header Accept: application/json.
+
+# tra cứu phòng <mã phòng>
+* khởi tạo request
+* gửi request "GET" đến "/api/room/{roomid}" với path params
+
+   |name  |value     |ghi chú |
+   |------|----------|--------|
+   |roomid|<mã phòng>|mã phòng|
+
+# kiểm tra có đủ thông tin của phòng <mã phòng>
+* kiểm tra body response thỏa các điều kiện trong bảng
+
+   |path         |type  |expression|ghi chú          |
+   |-------------|------|----------|-----------------|
+   |$.roomid     |number|<mã phòng>|mã phòng         |
+   |$.roomName   |string|not empty |tên phòng        |
+   |$.type       |string|not empty |loại phòng       |
+   |$.description|string|not empty |mô tả            |
+   |$.image      |string|not empty |hình ảnh         |
+   |$.accessible |bool  |not null  |lối đi cho xe lăn|
+   |$.features   |array |not null  |tiện nghi        |
+   |$.roomPrice  |number|not null  |giá phòng        |
+
+# kiểm tra chỉ có thông báo lỗi, không có thông tin phòng
+* kiểm tra header "Content-Type" chứa "application/json"
+* kiểm tra body response thỏa các điều kiện trong bảng
+
+   |path       |type  |expression|ghi chú         |
+   |-----------|------|----------|----------------|
+   |$.error    |string|not empty |nội dung báo lỗi|
+   |$.roomid   |any   |not exist |mã phòng        |
+   |$.roomName |any   |not exist |tên phòng       |
+   |$.type     |any   |not exist |loại phòng      |
+   |$.roomPrice|any   |not exist |giá phòng       |
+
+# ghi lại thông tin phòng vừa tra cứu
+* lưu toàn bộ body vào ":SC_roomBefore"
+
+# kiểm tra thông tin phòng <mã phòng> không đổi
+* tra cứu phòng <mã phòng>
+* kiểm tra toàn bộ body giống ":SC_roomBefore"

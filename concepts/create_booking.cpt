@@ -1,0 +1,103 @@
+Hệ thống: https://automationintesting.online. Đường dẫn trong file này ghép sau địa chỉ đó.
+Mọi request gửi kèm header Accept: application/json.
+Đường dẫn có dấu / ở cuối bị chuyển hướng 308, gửi bằng tay thì giữ nguyên method và body.
+
+# chuẩn bị booking hợp lệ cho phòng <mã phòng> từ <ngày nhận> đến <ngày trả>
+* khởi tạo request
+* với headers
+
+   |key         |value           |
+   |------------|----------------|
+   |Content-Type|application/json|
+
+* với json body
+
+   |path                   |type  |value              |ghi chú      |
+   |-----------------------|------|-------------------|-------------|
+   |$.roomid               |number|<mã phòng>         |mã phòng     |
+   |$.firstname            |string|Testan             |tên          |
+   |$.lastname             |string|Nguyenqc           |họ           |
+   |$.email                |string|qc.test@example.com|email        |
+   |$.phone                |string|01234567890        |số điện thoại|
+   |$.depositpaid          |bool  |false              |đặt cọc      |
+   |$.bookingdates.checkin |string|<ngày nhận>        |ngày nhận    |
+   |$.bookingdates.checkout|string|<ngày trả>         |ngày trả     |
+
+# tạo booking cho phòng <mã phòng> từ <ngày nhận> đến <ngày trả>
+* chuẩn bị booking hợp lệ cho phòng <mã phòng> từ <ngày nhận> đến <ngày trả>
+* gửi request "POST" đến "/api/booking/"
+
+# tạo booking với thông tin <bảng>
+Field nào có trong bảng thì đổi theo bảng, field còn lại giữ giá trị hợp lệ.
+
+* chuẩn bị booking hợp lệ cho phòng "1" từ "2029-05-10" đến "2029-05-13"
+* đổi các field trong json body <bảng>
+* gửi request "POST" đến "/api/booking/"
+
+# tạo booking nhiều lần, mỗi lần chỉ đổi một field <bảng>
+Mỗi dòng của bảng là một lần gửi. Mỗi lần dùng một khoảng ngày trống khác,
+để không bị từ chối nhầm vì trùng lịch với lần gửi trước.
+
+* chuẩn bị booking hợp lệ cho phòng "1" từ "2029-05-10" đến "2029-05-13"
+* gửi request "POST" đến "/api/booking/" nhiều lần, mỗi lần chỉ đổi một field <bảng>
+
+# tạo booking lần lượt theo từng dòng <bảng>
+Mỗi dòng của bảng là một lần gửi, đổi mọi field có trong dòng đó.
+
+* chuẩn bị booking hợp lệ cho phòng "1" từ "2029-05-10" đến "2029-05-13"
+* gửi request "POST" đến "/api/booking/" lần lượt theo từng dòng <bảng>
+
+# phòng <mã phòng> đã có booking từ <ngày nhận> đến <ngày trả>
+* tạo booking cho phòng <mã phòng> từ <ngày nhận> đến <ngày trả>
+* kiểm tra status bằng "201"
+* lưu giá trị body "$.bookingid" vào ":SC_oldBookingId"
+
+# tạo booking cho phòng <mã phòng> từ <ngày nhận> đến <ngày trả>, gửi kèm mã booking cũ
+Body gồm đủ thông tin hợp lệ, thêm field bookingid là mã của booking cũ.
+
+* chuẩn bị booking hợp lệ cho phòng <mã phòng> từ <ngày nhận> đến <ngày trả>
+* với json body
+
+   |path       |type  |value           |ghi chú      |
+   |-----------|------|----------------|-------------|
+   |$.bookingid|number|:SC_oldBookingId|mã booking cũ|
+
+* gửi request "POST" đến "/api/booking/"
+
+# kiểm tra tạo booking thành công
+So phòng, tên, họ, đặt cọc, ngày nhận, ngày trả. Response không có email và số điện thoại.
+
+* kiểm tra status bằng "201"
+* kiểm tra header "Content-Type" chứa "application/json"
+* kiểm tra body response thỏa các điều kiện trong bảng
+
+   |path       |type  |expression|ghi chú   |
+   |-----------|------|----------|----------|
+   |$.bookingid|number|not null  |mã booking|
+
+* kiểm tra "$.booking" trong response giống thông tin đã gửi
+
+# kiểm tra tạo booking thành công và lưu mã booking
+* kiểm tra tạo booking thành công
+* lưu giá trị body "$.bookingid" vào ":SC_bookingId"
+
+# kiểm tra kết quả tạo booking có đủ thông tin, đúng kiểu dữ liệu
+* kiểm tra body response thỏa các điều kiện trong bảng
+
+   |path                           |type  |expression|ghi chú                   |
+   |-------------------------------|------|----------|--------------------------|
+   |$.bookingid                    |number|not null  |mã booking                |
+   |$.booking.roomid               |number|not null  |mã phòng                  |
+   |$.booking.firstname            |string|not empty |tên                       |
+   |$.booking.lastname             |string|not empty |họ                        |
+   |$.booking.depositpaid          |bool  |not null  |đặt cọc                   |
+   |$.booking.bookingdates.checkin |date  |not null  |ngày nhận, dạng YYYY-MM-DD|
+   |$.booking.bookingdates.checkout|date  |not null  |ngày trả, dạng YYYY-MM-DD |
+
+# kiểm tra bị từ chối với status <status>, không nhận được mã booking
+* kiểm tra status bằng <status>
+* kiểm tra body response thỏa các điều kiện trong bảng
+
+   |path       |type|expression|ghi chú   |
+   |-----------|----|----------|----------|
+   |$.bookingid|any |not exist |mã booking|

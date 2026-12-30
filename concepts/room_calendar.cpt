@@ -1,0 +1,50 @@
+Hệ thống: https://automationintesting.online. Đường dẫn trong file này ghép sau địa chỉ đó.
+Mọi request gửi kèm header Accept: application/json.
+
+# tra cứu lịch phòng <mã phòng>
+* khởi tạo request
+* với query params
+
+   |key   |value     |ghi chú |
+   |------|----------|--------|
+   |roomid|<mã phòng>|mã phòng|
+
+* gửi request "GET" đến "/api/booking/summary"
+
+# ghi lại lịch phòng <mã phòng>
+* tra cứu lịch phòng <mã phòng>
+* kiểm tra status bằng "200"
+* lưu lịch trong response làm lịch cũ của phòng <mã phòng>
+
+# kiểm tra lịch phòng <mã phòng> giữ nguyên
+* tra cứu lịch phòng <mã phòng>
+* kiểm tra lịch trong response giống lịch cũ của phòng <mã phòng>
+
+# kiểm tra lịch phòng <mã phòng> chỉ thêm khoảng ngày <ngày nhận> đến <ngày trả>
+* tra cứu lịch phòng <mã phòng>
+* kiểm tra lịch trong response bằng lịch cũ của phòng <mã phòng> cộng thêm các khoảng ngày
+
+   |checkin    |checkout  |
+   |-----------|----------|
+   |<ngày nhận>|<ngày trả>|
+
+# kiểm tra lịch phòng <mã phòng> chỉ thêm các khoảng ngày <bảng>
+* tra cứu lịch phòng <mã phòng>
+* kiểm tra lịch trong response bằng lịch cũ của phòng <mã phòng> cộng thêm các khoảng ngày <bảng>
+
+# tra cứu danh sách phòng đã được đặt từ <ngày nhận> đến <ngày trả>
+* khởi tạo request
+* với query params
+
+   |key     |value      |ghi chú        |
+   |--------|-----------|---------------|
+   |checkin |<ngày nhận>|ngày nhận phòng|
+   |checkout|<ngày trả> |ngày trả phòng |
+
+* gửi request "GET" đến "/api/booking/unavailable"
+
+# kiểm tra danh sách có phòng <mã phòng>
+* kiểm tra danh sách "$" có phần tử với "roomid" bằng <mã phòng>
+
+# kiểm tra danh sách không có phòng <mã phòng>
+* kiểm tra danh sách "$" không có phần tử với "roomid" bằng <mã phòng>
