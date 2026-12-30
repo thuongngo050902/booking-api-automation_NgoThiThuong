@@ -89,7 +89,7 @@ Cột Mã và Test Scenario lấy từ bài tuần 3. Cột Tên trong spec là 
 | TS087 | Tạo booking thất bại khi thông tin khách hoặc ngày lưu trú sai kiểu dữ liệu | Khi thông tin khách hoặc ngày lưu trú sai kiểu dữ liệu | Fail (BUG-07) | [validation_request_body.spec](../specs/create_booking/validation_request_body.spec) |
 | TS088 | Tạo booking thất bại khi thiếu cả ngày nhận và ngày trả | Khi thiếu cả ngày nhận phòng và ngày trả phòng | Fail (BUG-11) | [create_booking_failed_with_invalid_dates.spec](../specs/create_booking/create_booking_failed_with_invalid_dates.spec) |
 | TS089 | Tạo booking thất bại khi chỉ trùng 1 đêm với booking cũ | Khi ngày đặt chỉ trùng 1 đêm với booking cũ | Pass | [create_booking_failed_with_date_conflict.spec](../specs/create_booking/create_booking_failed_with_date_conflict.spec) |
-| TS090 | Tạo booking thất bại khi trùng lịch và gửi kèm mã booking cũ | Khi ngày đặt trùng với booking cũ và gửi kèm mã booking cũ | Fail (BUG-01) | [create_booking_failed_with_date_conflict.spec](../specs/create_booking/create_booking_failed_with_date_conflict.spec) |
+| TS090 | Tạo booking thất bại khi trùng lịch và gửi kèm mã booking cũ | Khi ngày đặt trùng với booking cũ và request có mã booking cũ | Fail (BUG-01) | [create_booking_failed_with_date_conflict.spec](../specs/create_booking/create_booking_failed_with_date_conflict.spec) |
 
 ## Xem booking (6/6)
 

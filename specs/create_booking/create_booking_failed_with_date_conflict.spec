@@ -88,7 +88,9 @@ Booking cũ: phòng 1, từ 10/05 đến 15/05.
 * kiểm tra bị từ chối với status "409", không nhận được mã booking
 * kiểm tra lịch phòng "1" giữ nguyên
 
-## Khi ngày đặt trùng với booking cũ và gửi kèm mã booking cũ
+## Khi ngày đặt trùng với booking cũ và request có mã booking cũ
+
+Kiểm tra hệ thống vẫn phát hiện trùng lịch, không bỏ qua booking cũ khi request có mã của booking đó.
 
 Booking cũ: phòng 1, từ 10/05 đến 15/05.
 Booking mới: phòng 1, từ 10/05 đến 15/05.
