@@ -7,6 +7,7 @@ import booking.support.TestConfig;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonNull;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.google.gson.JsonPrimitive;
 import com.thoughtworks.gauge.SkipScenarioException;
 import com.thoughtworks.gauge.Step;
@@ -54,7 +55,7 @@ public class ApiSteps {
     @Step("đổi các field trong json body <table>")
     public void changeJsonBody(Table table) {
         for (TableRow row : table.getTableRows()) {
-            changeField(ScenarioState.current().body, row.getCell("field"), row.getCell("value"));
+            changeField(ScenarioState.current().body, row.getCell("field"), typeIn(table, row), row.getCell("value"));
         }
     }
 
@@ -85,7 +86,7 @@ public class ApiSteps {
             // Mỗi lần dùng một khoảng ngày trống khác, để không bị từ chối nhầm vì trùng lịch.
             state.dates.moveToNextFreeDates();
             JsonObject body = state.body.deepCopy();
-            changeField(body, row.getCell("field"), row.getCell("value"));
+            changeField(body, row.getCell("field"), typeIn(table, row), row.getCell("value"));
             state.send(row.getCell("trường hợp"), method, url, body);
         }
     }
@@ -98,10 +99,35 @@ public class ApiSteps {
             JsonObject body = state.body.deepCopy();
             for (String column : table.getColumnNames()) {
                 if (!column.equals("trường hợp")) {
-                    changeField(body, column, row.getCell(column));
+                    changeField(body, column, null, row.getCell(column));
                 }
             }
             state.send(row.getCell("trường hợp"), method, url, body);
+        }
+    }
+
+    @Step("gửi request <method> đến <url> lần lượt với từng body <table>")
+    public void sendEachBody(String method, String url, Table table) {
+        ScenarioState state = ScenarioState.current();
+        state.latest.clear();
+        for (TableRow row : table.getTableRows()) {
+            String body = row.getCell("body");
+            state.sendText(row.getCell("trường hợp"), method, url, body.equals("không gửi") ? null : body);
+        }
+    }
+
+    @Step("gửi request <method> đến <url> nhiều lần, query params theo từng dòng <table>")
+    public void sendWithQueryParamsOfEachRow(String method, String url, Table table) {
+        ScenarioState state = ScenarioState.current();
+        state.latest.clear();
+        for (TableRow row : table.getTableRows()) {
+            state.queryParams.clear();
+            for (String column : table.getColumnNames()) {
+                if (!column.equals("trường hợp")) {
+                    state.queryParams.put(column, row.getCell(column));
+                }
+            }
+            state.send(row.getCell("trường hợp"), method, url, state.body);
         }
     }
 
@@ -143,14 +169,28 @@ public class ApiSteps {
     private static JsonElement toJson(String type, String value) {
         return switch (type) {
             case "string" -> new JsonPrimitive(value);
-            case "number" -> new JsonPrimitive(Integer.parseInt(value));
-            case "bool" -> new JsonPrimitive(Boolean.parseBoolean(value));
+            case "number" -> new JsonPrimitive(Long.parseLong(value));
+            case "bool" -> new JsonPrimitive(toBoolean(value));
+            case "object" -> JsonParser.parseString(value).getAsJsonObject();
             default -> throw new IllegalArgumentException("Bảng json body ghi type không hỗ trợ: " + type);
         };
     }
 
-    /** Đổi một field của body hợp lệ. Giữ nguyên kiểu dữ liệu của field đó. */
-    private static void changeField(JsonObject body, String field, String value) {
+    /** Chỉ nhận true hoặc false. Boolean.parseBoolean đổi mọi chữ khác thành false mà không báo. */
+    private static boolean toBoolean(String value) {
+        if (!value.equals("true") && !value.equals("false")) {
+            throw new IllegalArgumentException("Kiểu bool chỉ nhận true hoặc false, không nhận " + value);
+        }
+        return value.equals("true");
+    }
+
+    /** Bảng có cột type thì gửi đúng kiểu đó, không có thì trả về null để giữ kiểu cũ của field. */
+    private static String typeIn(Table table, TableRow row) {
+        return table.getColumnNames().contains("type") ? row.getCell("type") : null;
+    }
+
+    /** Đổi một field của body hợp lệ. Không ghi type thì giữ nguyên kiểu dữ liệu của field đó. */
+    private static void changeField(JsonObject body, String field, String type, String value) {
         String path = field.startsWith("check") ? "$.bookingdates." + field : "$." + field;
         JsonElement current = JsonPath.find(body, path);
         if (current == null) {
@@ -160,11 +200,16 @@ public class ApiSteps {
             case "không gửi" -> JsonPath.remove(body, path);
             case "null" -> JsonPath.set(body, path, JsonNull.INSTANCE);
             case "\"\"" -> JsonPath.set(body, path, new JsonPrimitive(""));
-            default -> {
-                JsonPrimitive old = current.getAsJsonPrimitive();
-                String type = old.isNumber() ? "number" : old.isBoolean() ? "bool" : "string";
-                JsonPath.set(body, path, toJson(type, value));
-            }
+            case "3 khoảng trắng" -> JsonPath.set(body, path, new JsonPrimitive("   "));
+            default -> JsonPath.set(body, path, toJson(type == null ? typeOf(current) : type, value));
         }
+    }
+
+    private static String typeOf(JsonElement value) {
+        if (!value.isJsonPrimitive()) {
+            return "object";
+        }
+        JsonPrimitive primitive = value.getAsJsonPrimitive();
+        return primitive.isNumber() ? "number" : primitive.isBoolean() ? "bool" : "string";
     }
 }

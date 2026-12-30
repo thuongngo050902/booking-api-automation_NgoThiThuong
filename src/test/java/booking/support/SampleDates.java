@@ -20,7 +20,7 @@ public final class SampleDates {
     private static final LocalDate LAST_DAY = LocalDate.parse("2029-05-18");
     private static final Pattern SAMPLE_DATE = Pattern.compile("2029-05-\\d{2}");
     private static final int STEP_DAYS = 14;
-    private static final List<String> ROOMS_IN_SPECS = List.of("1", "2", "999999");
+    private static final List<String> ROOMS_IN_SPECS = List.of("1", "2", "3", "999999");
 
     private final List<Stay> usedDates = new ArrayList<>();
     private List<Stay> bookedStays;
@@ -57,9 +57,17 @@ public final class SampleDates {
         return SAMPLE_DATE.matcher(text).replaceAll(match -> actual(match.group()));
     }
 
-    /** Khoảng ngày này có nằm trong phần lịch mà scenario đang dùng không. */
+    /** Ghi nhận thêm một khoảng ngày mà scenario dùng, để bước so lịch phòng kiểm cả khoảng này. */
+    public void markUsed(Stay stay) {
+        usedDates.add(stay);
+    }
+
+    /**
+     * Khoảng ngày này có nằm trong phần lịch mà scenario đang dùng không.
+     * Scenario không gửi ngày nào, ví dụ body trống, thì tính là dùng cả lịch, để bước so lịch vẫn kiểm được.
+     */
     public boolean isUsed(Stay stay) {
-        return usedDates.stream().anyMatch(stay::overlaps);
+        return usedDates.isEmpty() || usedDates.stream().anyMatch(stay::overlaps);
     }
 
     public Stay actual(String sampleCheckin, String sampleCheckout) {

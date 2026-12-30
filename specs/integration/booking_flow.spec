@@ -2,11 +2,10 @@
 
 tags: api, integration, success, R2, R4
 
-Mỗi scenario dùng nhiều API và kiểm tra dữ liệu giữa các API khớp nhau.
-Quy tắc R4: đặt thành công thì thông tin được lưu đúng, lịch phòng có thêm những ngày vừa đặt.
-Thông tin được so gồm phòng, tên, họ, đặt cọc, ngày nhận, ngày trả. Hệ thống không trả về email và số điện thoại nên không so được hai thông tin này.
+Mỗi scenario gọi nhiều API và kiểm tra dữ liệu giữa các API khớp nhau.
+Hệ thống không trả về email và số điện thoại, nên hai thông tin này không so được.
 
-## Xem booking thành công khi dùng mã booking vừa nhận được (TS068)
+## Xem booking thành công khi dùng mã booking vừa nhận được
 
 * đăng nhập admin
 * tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-13"
@@ -15,7 +14,7 @@ Thông tin được so gồm phòng, tên, họ, đặt cọc, ngày nhận, ng�
 * kiểm tra kết quả tra cứu thành công
 * kiểm tra thông tin booking giống lúc tạo
 
-## Xem booking của phòng thành công khi phòng vừa có người đặt (TS069)
+## Xem booking của phòng thành công khi phòng vừa có người đặt
 
 * đăng nhập admin
 * tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-13"
@@ -26,8 +25,10 @@ Thông tin được so gồm phòng, tên, họ, đặt cọc, ngày nhận, ng�
 * xem booking theo mã booking vừa nhận
 * kiểm tra thông tin booking giống lúc tạo
 
-## Tra cứu lịch phòng thành công khi phòng vừa có người đặt (TS070)
+## Tra cứu lịch phòng thành công khi phòng vừa có người đặt
 
+* phòng "1" đã có booking từ "2029-05-14" đến "2029-05-17"
+* phòng "2" đã có booking từ "2029-05-14" đến "2029-05-17"
 * ghi lại lịch phòng "1"
 * ghi lại lịch phòng "2"
 * tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-13"
@@ -35,7 +36,7 @@ Thông tin được so gồm phòng, tên, họ, đặt cọc, ngày nhận, ng�
 * kiểm tra lịch phòng "1" chỉ thêm khoảng ngày "2029-05-10" đến "2029-05-13"
 * kiểm tra lịch phòng "2" giữ nguyên
 
-## Tra cứu danh sách phòng đã được đặt thấy phòng vừa đặt khi khách vừa đặt phòng thành công (TS071)
+## Tra cứu danh sách phòng đã được đặt thấy phòng vừa đặt khi khách vừa đặt phòng thành công
 
 * tra cứu danh sách phòng đã được đặt từ "2029-05-10" đến "2029-05-13"
 * kiểm tra kết quả tra cứu thành công
@@ -46,7 +47,7 @@ Thông tin được so gồm phòng, tên, họ, đặt cọc, ngày nhận, ng�
 * kiểm tra kết quả tra cứu thành công
 * kiểm tra danh sách có phòng "1"
 
-## Tạo booking thành công khi đặt phòng vừa tra cứu vào những ngày còn trống (TS097)
+## Tạo booking thành công khi đặt phòng vừa tra cứu vào những ngày còn trống
 
 * tra cứu phòng "1"
 * kiểm tra kết quả tra cứu thành công

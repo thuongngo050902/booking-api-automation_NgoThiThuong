@@ -41,3 +41,12 @@ Mọi request gửi kèm header Accept: application/json.
 # kiểm tra thông tin phòng <mã phòng> không đổi
 * tra cứu phòng <mã phòng>
 * kiểm tra toàn bộ body giống ":SC_roomBefore"
+
+# tra cứu phòng <mã phòng>, gửi sai method POST
+API này chỉ nhận method GET.
+* khởi tạo request
+* gửi request "POST" đến "/api/room/{roomid}" với path params
+
+   |name  |value     |ghi chú |
+   |------|----------|--------|
+   |roomid|<mã phòng>|mã phòng|

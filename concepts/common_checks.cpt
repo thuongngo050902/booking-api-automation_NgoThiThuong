@@ -15,3 +15,11 @@
    |Nguyenqc           |họ của khách   |
    |01234567890        |số điện thoại  |
    |qc.test@example.com|email của khách|
+
+# kiểm tra có thông báo lỗi
+* kiểm tra header "Content-Type" chứa "application/json"
+* kiểm tra body response thỏa các điều kiện trong bảng
+
+   |path   |type  |expression|ghi chú         |
+   |-------|------|----------|----------------|
+   |$.error|string|not empty |nội dung báo lỗi|

@@ -2,10 +2,10 @@
 
 tags: api, get-booking-by-id, success
 
-Chỉ admin mới xem được booking của khách. Token là mã nhận được khi đăng nhập admin.
-Thông tin được so gồm phòng, tên, họ, đặt cọc, ngày nhận, ngày trả. Hệ thống không trả về email và số điện thoại nên không so được hai thông tin này.
+Muốn xem booking của khách thì phải có token, là mã nhận được khi đăng nhập admin.
+Hệ thống không trả về email và số điện thoại, nên hai thông tin này không so được.
 
-## Khi có token admin và booking tồn tại (TS054)
+## Khi có token admin và booking tồn tại
 
 * đăng nhập admin
 * tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-13"

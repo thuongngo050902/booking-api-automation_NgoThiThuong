@@ -32,6 +32,15 @@ public class CheckSteps {
                         .as("%s: %s", exchange.name(), exchange.response()).isEqualTo(status));
     }
 
+    /** Dùng khi tài liệu không ghi rõ mã nào. Theo chuẩn HTTP, 4xx là lỗi do người gửi, 5xx là lỗi của hệ thống. */
+    @ContinueOnFailure
+    @Step("kiểm tra status là mã lỗi 4xx")
+    public void checkClientErrorStatus() {
+        forEachResponse((exchange, softly) ->
+                softly.assertThat(exchange.response().status())
+                        .as("%s: %s", exchange.name(), exchange.response()).isBetween(400, 499));
+    }
+
     @Step("kiểm tra header <name> chứa <text>")
     public void checkHeader(String name, String text) {
         forEachResponse((exchange, softly) ->
@@ -91,6 +100,36 @@ public class CheckSteps {
                 .overridingErrorMessage("Danh sách không được có %s %s. Danh sách thực tế: %s", field, unexpected, actual).isFalse();
     }
 
+    @Step("kiểm tra danh sách <path> có đúng <count> phần tử với <field> bằng <value>")
+    public void checkListContainsTimes(String path, int count, String field, String value) {
+        List<String> actual = valuesInList(path, field);
+        assertThat(actual.stream().filter(value::equals).count())
+                .as("số lần %s %s có trong danh sách %s", field, value, actual).isEqualTo(count);
+    }
+
+    @Step("kiểm tra danh sách <path> trống")
+    public void checkListIsEmpty(String path) {
+        assertThat(items(path)).as("danh sách").isEmpty();
+    }
+
+    @Step("kiểm tra mọi phần tử của danh sách <path> thỏa các điều kiện trong bảng <table>")
+    public void checkEveryItem(String path, Table table) {
+        List<JsonObject> items = items(path);
+        assertThat(items).as("danh sách").isNotEmpty();
+        SoftAssertions softly = new SoftAssertions();
+        for (int i = 0; i < items.size(); i++) {
+            for (TableRow row : table.getTableRows()) {
+                JsonElement value = JsonPath.find(items.get(i), row.getCell("path"));
+                softly.assertThat(satisfies(value, row.getCell("type"), row.getCell("expression")))
+                        .overridingErrorMessage("Phần tử thứ %s: %s (%s) phải là %s, %s. Thực tế: %s",
+                                i + 1, row.getCell("path"), row.getCell("ghi chú"),
+                                row.getCell("type"), row.getCell("expression"), value)
+                        .isTrue();
+            }
+        }
+        softly.assertAll();
+    }
+
     // ---------- So với thông tin đã gửi ----------
 
     @Step("kiểm tra <path> trong response giống thông tin đã gửi")
@@ -117,6 +156,25 @@ public class CheckSteps {
         assertThat(found).as("phần tử có %s bằng %s", field, expected).hasSize(1);
         SoftAssertions softly = new SoftAssertions();
         compareBooking(softly, "booking trong danh sách", state.lastCreated.sent(), found.get(0));
+        softly.assertAll();
+    }
+
+    /** Danh sách có thể có booking của người khác, nên chỉ kiểm các booking do scenario này tạo. */
+    @Step("kiểm tra danh sách <path> có đủ các booking vừa tạo, mỗi booking đúng một lần, giống thông tin lúc tạo")
+    public void checkListHasAllCreated(String path) {
+        List<Exchange> created = ScenarioState.current().created;
+        assertThat(created).as("booking scenario đã tạo").isNotEmpty();
+        SoftAssertions softly = new SoftAssertions();
+        for (Exchange exchange : created) {
+            String bookingId = String.valueOf(exchange.response().bookingId());
+            List<JsonObject> found = items(path).stream()
+                    .filter(item -> textOf(item.get("bookingid")).equals(bookingId))
+                    .toList();
+            softly.assertThat(found).as("số lần booking %s có trong danh sách", bookingId).hasSize(1);
+            if (found.size() == 1) {
+                compareBooking(softly, "booking " + bookingId, exchange.sent(), found.get(0));
+            }
+        }
         softly.assertAll();
     }
 

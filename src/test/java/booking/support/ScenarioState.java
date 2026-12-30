@@ -39,7 +39,8 @@ public final class ScenarioState {
     public final List<Exchange> latest = new ArrayList<>();
     /** Booking được tạo gần nhất. */
     public Exchange lastCreated;
-    public final List<Integer> createdBookingIds = new ArrayList<>();
+    /** Mọi booking scenario đã tạo, kèm thông tin đã gửi của từng booking. */
+    public final List<Exchange> created = new ArrayList<>();
 
     public final SampleDates dates = new SampleDates();
     public final Map<String, List<Stay>> calendarBefore = new HashMap<>();
@@ -62,20 +63,29 @@ public final class ScenarioState {
 
     /** Gửi request đang chuẩn bị. Ngày mẫu được đổi sang ngày thật ngay trước khi gửi. */
     public void send(String name, String method, String path, JsonObject bodyToSend) {
+        String actualBody = bodyToSend == null ? null : dates.replaceIn(GSON.toJson(bodyToSend));
+        JsonObject sent = actualBody == null ? null : JsonParser.parseString(actualBody).getAsJsonObject();
+        send(name, method, path, actualBody, sent);
+    }
+
+    /** Gửi body đúng từng chữ, dùng khi cần body không phải JSON hợp lệ. Không có body thì truyền null. */
+    public void sendText(String name, String method, String path, String body) {
+        send(name, method, path, body, null);
+    }
+
+    private void send(String name, String method, String path, String actualBody, JsonObject sent) {
         String query = queryParams.entrySet().stream()
                 .map(param -> param.getKey() + "=" + param.getValue())
                 .collect(Collectors.joining("&"));
         String actualPath = dates.replaceIn(query.isEmpty() ? path : path + "?" + query);
-        String actualBody = bodyToSend == null ? null : dates.replaceIn(GSON.toJson(bodyToSend));
 
         ApiResponse response = ApiClient.send(method, actualPath, headers, actualBody);
 
-        JsonObject sent = actualBody == null ? null : JsonParser.parseString(actualBody).getAsJsonObject();
         Exchange exchange = new Exchange(name, sent, response);
         latest.add(exchange);
-        if (method.equals("POST") && response.bookingId() != null) {
+        if (!method.equals("GET") && response.bookingId() != null) {
             lastCreated = exchange;
-            createdBookingIds.add(response.bookingId());
+            created.add(exchange);
         }
         writeToReport(method + " " + actualPath, actualBody, response);
     }

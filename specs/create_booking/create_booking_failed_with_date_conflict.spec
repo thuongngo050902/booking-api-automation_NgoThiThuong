@@ -2,47 +2,81 @@
 
 tags: api, create-booking, conflict, fail, R1, R2, R4
 
-Nhóm: trùng lịch với booking cũ.
-Quy tắc R1: ngày nhận và ngày trả bắt buộc, ngày trả phải sau ngày nhận và không tính là một đêm.
-Quy tắc R2: phòng phải tồn tại, và không nhận hai booking có chung đêm ở.
-Quy tắc R4: bị từ chối thì không có booking mới, lịch phòng giữ nguyên.
-Status 409 nghĩa là không đặt được vì trùng lịch.
-Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt kết quả mong đợi.
+Các trường hợp khách đặt phòng 1 vào những ngày đã có người đặt trước. Booking cũ là booking của người đặt trước.
+Phòng đã có người đặt thì khách khác không đặt được, dù chỉ trùng một đêm.
+Ngày trả phòng không tính là một đêm.
+
+Mỗi dòng trong bảng là một lần đặt phòng.
 
 * phòng "1" đã có booking từ "2029-05-10" đến "2029-05-15"
 * ghi lại lịch phòng "1"
 
-## Khi trùng hoàn toàn với booking cũ (TS045)
+## Khi ngày đặt trùng hoàn toàn với booking cũ
+
+Booking cũ: phòng 1, từ 10/05 đến 15/05.
+Booking mới: phòng 1, từ 10/05 đến 15/05.
+Đêm bị trùng: 10/05 đến 14/05.
 
 * tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-15"
 * kiểm tra bị từ chối với status "409", không nhận được mã booking
 * kiểm tra lịch phòng "1" giữ nguyên
 
-## Khi trùng những đêm đầu của booking cũ (TS046)
+## Khi ngày đặt trùng những đêm đầu của booking cũ
+
+Booking cũ: phòng 1, từ 10/05 đến 15/05.
+Booking mới: phòng 1, từ 08/05 đến 12/05.
+Đêm bị trùng: 10/05 và 11/05.
 
 * tạo booking cho phòng "1" từ "2029-05-08" đến "2029-05-12"
 * kiểm tra bị từ chối với status "409", không nhận được mã booking
 * kiểm tra lịch phòng "1" giữ nguyên
 
-## Khi trùng những đêm cuối của booking cũ (TS047)
+## Khi ngày đặt trùng những đêm cuối của booking cũ
+
+Booking cũ: phòng 1, từ 10/05 đến 15/05.
+Booking mới: phòng 1, từ 13/05 đến 17/05.
+Đêm bị trùng: 13/05 và 14/05.
 
 * tạo booking cho phòng "1" từ "2029-05-13" đến "2029-05-17"
 * kiểm tra bị từ chối với status "409", không nhận được mã booking
 * kiểm tra lịch phòng "1" giữ nguyên
 
-## Khi ngày đặt nằm trong thời gian của booking cũ (TS048)
+## Khi ngày đặt nằm trong thời gian của booking cũ
 
-* tạo booking cho phòng "1" từ "2029-05-11" đến "2029-05-14"
+Booking cũ: phòng 1, từ 10/05 đến 15/05.
+Booking mới: phòng 1, ngày theo từng dòng trong bảng.
+
+* tạo booking lần lượt theo từng dòng
+
+   |checkin   |checkout  |trường hợp           |
+   |----------|----------|---------------------|
+   |2029-05-11|2029-05-14|nằm giữa booking cũ |
+   |2029-05-10|2029-05-12|chung ngày nhận phòng|
+   |2029-05-13|2029-05-15|chung ngày trả phòng |
+
 * kiểm tra bị từ chối với status "409", không nhận được mã booking
 * kiểm tra lịch phòng "1" giữ nguyên
 
-## Khi ngày đặt bao gồm toàn bộ thời gian của booking cũ (TS049)
+## Khi ngày đặt bao gồm toàn bộ thời gian của booking cũ
 
-* tạo booking cho phòng "1" từ "2029-05-08" đến "2029-05-17"
+Booking cũ: phòng 1, từ 10/05 đến 15/05.
+Booking mới: phòng 1, ngày theo từng dòng trong bảng.
+
+* tạo booking lần lượt theo từng dòng
+
+   |checkin   |checkout  |trường hợp           |
+   |----------|----------|---------------------|
+   |2029-05-08|2029-05-17|dài hơn cả hai đầu   |
+   |2029-05-10|2029-05-17|chung ngày nhận phòng|
+   |2029-05-08|2029-05-15|chung ngày trả phòng |
+
 * kiểm tra bị từ chối với status "409", không nhận được mã booking
 * kiểm tra lịch phòng "1" giữ nguyên
 
-## Khi chỉ trùng 1 đêm với booking cũ (TS089)
+## Khi ngày đặt chỉ trùng 1 đêm với booking cũ
+
+Booking cũ: phòng 1, từ 10/05 đến 15/05.
+Đêm bị trùng: 10/05 ở lần đầu, 14/05 ở lần sau.
 
 * tạo booking lần lượt theo từng dòng
 
@@ -54,7 +88,11 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
 * kiểm tra bị từ chối với status "409", không nhận được mã booking
 * kiểm tra lịch phòng "1" giữ nguyên
 
-## Khi trùng lịch và gửi kèm mã booking cũ (TS090)
+## Khi ngày đặt trùng với booking cũ và gửi kèm mã booking cũ
+
+Booking cũ: phòng 1, từ 10/05 đến 15/05.
+Booking mới: phòng 1, từ 10/05 đến 15/05.
+Đêm bị trùng: 10/05 đến 14/05.
 
 * tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-15", gửi kèm mã booking cũ
 * kiểm tra bị từ chối với status "409", không nhận được mã booking

@@ -1,9 +1,9 @@
 ﻿# Chạy test rồi in đường dẫn báo cáo. Tài khoản admin chỉ dùng trong lần chạy này, không lưu lại.
-#   .\run-tests.ps1                 chạy tất cả
-#   .\run-tests.ps1 -Scenario TS018 chỉ chạy một scenario
-#   .\run-tests.ps1 -Tags fail       chạy một nhóm theo tag
-#   .\run-tests.ps1 -NoAdmin        không đăng nhập admin, bỏ qua TS054, TS068, TS069
-param([string]$Scenario, [string]$Tags, [switch]$NoAdmin)
+#   .\run-tests.ps1                        chạy tất cả
+#   .\run-tests.ps1 -Spec specs/get_room   chỉ chạy một thư mục, một file, hoặc một scenario (file:số dòng)
+#   .\run-tests.ps1 -Tags fail             chạy một nhóm theo tag
+#   .\run-tests.ps1 -NoAdmin               không đăng nhập admin, bỏ qua các scenario phải xem booking bằng quyền admin
+param([string]$Spec, [string]$Tags, [switch]$NoAdmin)
 
 Set-Location $PSScriptRoot
 
@@ -15,18 +15,8 @@ $env:MAVEN_OPTS = "-Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -Dstderr.encodi
 $gaugeFolder = "$env:APPDATA\npm\node_modules\@getgauge\cli\bin"
 if (Test-Path "$gaugeFolder\gauge.exe") { $env:Path = "$gaugeFolder;$env:Path" }
 
-# Tìm scenario theo mã ghi trong ngoặc ở tên scenario
-if ($Scenario) {
-    $found = Get-ChildItem specs -Recurse -Filter *.spec | Select-String -SimpleMatch "($Scenario)" | Select-Object -First 1
-    if (-not $found) {
-        Write-Host "Không có scenario $Scenario trong thư mục specs"
-        exit 1
-    }
-    $specPath = (Resolve-Path $found.Path -Relative).Substring(2) -replace "\\", "/"
-}
-
 # Chạy chưa đủ thì ghi báo cáo chỗ khác, để không ghi đè báo cáo đầy đủ
-$reportFolder = if ($Scenario -or $Tags -or $NoAdmin) { "target\report" } else { "reports" }
+$reportFolder = if ($Spec -or $Tags -or $NoAdmin) { "target\report" } else { "reports" }
 
 try {
     $env:gauge_reports_dir = $reportFolder
@@ -39,7 +29,7 @@ try {
         $env:BOOKING_ADMIN_PASSWORD = (New-Object System.Net.NetworkCredential("", $password)).Password
     }
     $arguments = @("-q", "test-compile", "gauge:execute")
-    if ($Scenario) { $arguments += "-DspecsDir=${specPath}:$($found.LineNumber)" }
+    if ($Spec) { $arguments += "-DspecsDir=$Spec" }
     if ($Tags) { $arguments += "-Dtags=$Tags" }
     & .\mvnw.cmd @arguments
     $result = $LASTEXITCODE

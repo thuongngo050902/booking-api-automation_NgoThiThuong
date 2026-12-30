@@ -32,13 +32,13 @@
    
   <div class="report_chart">
     <div class="chart">
-      <svg id="pie-chart" data-results="6,8,0" data-total="14">
+      <svg id="pie-chart" data-results="10,15,0" data-total="25">
         <path class="status failed" />
-        <path class="shadow failed" data-status="failed"><title>Failed: 6/14</title></path>
+        <path class="shadow failed" data-status="failed"><title>Failed: 10/25</title></path>
         <path class="status passed" />
-        <path class="shadow passed" data-status="passed"><title>Passed: 8/14</title></path>
+        <path class="shadow passed" data-status="passed"><title>Passed: 15/25</title></path>
         <path class="status skipped" />
-        <path class="shadow skipped" data-status="skipped"><title>Skipped: 0/14</title></path>
+        <path class="shadow skipped" data-status="skipped"><title>Skipped: 0/25</title></path>
       </svg>
     </div>
   </div>
@@ -46,15 +46,15 @@
    
   <div class="report_test-results">
     <div class="report_test-result specs">
-        <div class="total-specs" title="Filter all specs"><span class="txt">Total specs</span><span class="value">14</span></div>
-        <div class="fail spec-filter" data-status="failed" title="Filter failed specs"><span class="value">6</span></div>
-        <div class="pass spec-filter" data-status="passed" title="Filter passed specs"><span class="value">8</span></div>
+        <div class="total-specs" title="Filter all specs"><span class="txt">Total specs</span><span class="value">25</span></div>
+        <div class="fail spec-filter" data-status="failed" title="Filter failed specs"><span class="value">10</span></div>
+        <div class="pass spec-filter" data-status="passed" title="Filter passed specs"><span class="value">15</span></div>
         <div class="skip spec-filter" data-status="skipped" title="Filter skipped specs"><span class="value">0</span></div>
     </div>
     <div class="report_test-result scenarios">
-        <div class="total-scenarios"><span class="txt">Total scenario</span><span class="value">42</span></div>
-        <div class="fail scenario-stats" data-status="failed"><span class="value">9</span></div>
-        <div class="pass scenario-stats" data-status="passed"><span class="value">33</span></div>
+        <div class="total-scenarios"><span class="txt">Total scenario</span><span class="value">79</span></div>
+        <div class="fail scenario-stats" data-status="failed"><span class="value">18</span></div>
+        <div class="pass scenario-stats" data-status="passed"><span class="value">61</span></div>
         <div class="skip scenario-stats" data-status="skipped"><span class="value">0</span></div>
     </div>
   </div>
@@ -69,15 +69,15 @@
     
     <li>
       <label>Success Rate </label>
-      <span>57%</span>
+      <span>60%</span>
     </li>
     <li>
       <label>Total Time </label>
-      <span>00:01:35</span>
+      <span>00:03:16</span>
     </li>
     <li>
       <label>Generated On </label>
-      <span>Dec 30, 2026 at 10:21am</span>
+      <span>Dec 30, 2026 at 2:27pm</span>
     </li>
   </ul>
 
@@ -114,38 +114,11 @@
       <div id="listOfSpecifications">
         <ul id="scenarios" class="spec-list">
         
-          <a href="create_booking_success_beside_old_booking.html">
+          <a href="../get_room/get_room_failed.html">
             
               <li class="failed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Tạo booking thành công</span>
-              <span id="time" class="time">00:00:07</span>
-            </li>
-          </a>
-          
-          <a href="create_booking_failed_with_date_conflict.html" aria-current="page">
-            
-              <li class="failed spec-name selected">
-            
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
-              <span id="time" class="time">00:00:21</span>
-            </li>
-          </a>
-          
-          <a href="create_booking_failed_with_invalid_guest.html">
-            
-              <li class="failed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
-              <span id="time" class="time">00:00:18</span>
-            </li>
-          </a>
-          
-          <a href="create_booking_failed_with_room_not_found.html">
-            
-              <li class="failed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
+              <span id="scenarioName" class="scenarioname">Tra cứu phòng thất bại</span>
               <span id="time" class="time">00:00:01</span>
             </li>
           </a>
@@ -155,16 +128,151 @@
               <li class="failed spec-name">
             
               <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt thấy phòng 1</span>
+              <span id="time" class="time">00:00:11</span>
+            </li>
+          </a>
+          
+          <a href="../integration/booking_flow_failed.html">
+            
+              <li class="failed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại và không lưu booking nào</span>
+              <span id="time" class="time">00:00:02</span>
+            </li>
+          </a>
+          
+          <a href="create_booking_failed_with_invalid_dates.html">
+            
+              <li class="failed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
+              <span id="time" class="time">00:00:15</span>
+            </li>
+          </a>
+          
+          <a href="create_booking_failed_with_room_not_found.html">
+            
+              <li class="failed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
+              <span id="time" class="time">00:00:02</span>
+            </li>
+          </a>
+          
+          <a href="validation_request_body.html">
+            
+              <li class="failed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
+              <span id="time" class="time">00:00:17</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_unavailable/get_booking_unavailable_failed.html">
+            
+              <li class="failed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt thất bại</span>
               <span id="time" class="time">00:00:05</span>
             </li>
           </a>
           
-          <a href="../get_room/get_room_failed.html">
+          <a href="create_booking_success_beside_old_booking.html">
             
               <li class="failed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Tra cứu phòng thất bại</span>
-              <span id="time" class="time">00:00:00</span>
+              <span id="scenarioName" class="scenarioname">Tạo booking thành công</span>
+              <span id="time" class="time">00:00:08</span>
+            </li>
+          </a>
+          
+          <a href="create_booking_failed_with_date_conflict.html" aria-current="page">
+            
+              <li class="failed spec-name selected">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
+              <span id="time" class="time">00:00:23</span>
+            </li>
+          </a>
+          
+          <a href="create_booking_failed_with_invalid_guest.html">
+            
+              <li class="failed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
+              <span id="time" class="time">00:00:23</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_by_room/get_booking_by_room_success.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Xem booking của phòng thành công</span>
+              <span id="time" class="time">00:00:02</span>
+            </li>
+          </a>
+          
+          <a href="validation_request_header.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
+              <span id="time" class="time">00:00:03</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_summary/get_booking_summary_failed.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tra cứu lịch phòng thất bại</span>
+              <span id="time" class="time">00:00:01</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_unavailable/get_booking_unavailable_success_many_rooms.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt thấy đủ các phòng</span>
+              <span id="time" class="time">00:00:03</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_by_id/get_booking_by_id_failed.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Xem booking thất bại</span>
+              <span id="time" class="time">00:00:09</span>
+            </li>
+          </a>
+          
+          <a href="create_booking_success.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thành công</span>
+              <span id="time" class="time">00:00:16</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_unavailable/get_booking_unavailable_success_no_room.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt không thấy phòng nào</span>
+              <span id="time" class="time">00:00:01</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_by_room/get_booking_all_rooms_success.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Xem booking của tất cả phòng thành công</span>
+              <span id="time" class="time">00:00:03</span>
             </li>
           </a>
           
@@ -177,48 +285,30 @@
             </li>
           </a>
           
-          <a href="../get_booking_summary/get_booking_summary_success.html">
+          <a href="../integration/booking_flow.html">
             
               <li class="passed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Tra cứu lịch phòng thành công</span>
-              <span id="time" class="time">00:00:01</span>
+              <span id="scenarioName" class="scenarioname">Integration test: dữ liệu khớp giữa các API</span>
+              <span id="time" class="time">00:00:15</span>
             </li>
           </a>
           
-          <a href="create_booking_failed_with_invalid_dates.html">
+          <a href="../get_booking_unavailable/get_booking_unavailable_success_beside_old_booking.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt không thấy phòng 1</span>
+              <span id="time" class="time">00:00:04</span>
+            </li>
+          </a>
+          
+          <a href="../integration/booking_flow_failed_room_taken.html">
             
               <li class="passed spec-name">
             
               <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
-              <span id="time" class="time">00:00:06</span>
-            </li>
-          </a>
-          
-          <a href="create_booking_success.html">
-            
-              <li class="passed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tạo booking thành công</span>
-              <span id="time" class="time">00:00:11</span>
-            </li>
-          </a>
-          
-          <a href="../get_booking_by_id/get_booking_by_id_failed.html">
-            
-              <li class="passed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Xem booking thất bại</span>
-              <span id="time" class="time">00:00:01</span>
-            </li>
-          </a>
-          
-          <a href="../get_booking_by_room/get_booking_by_room_failed.html">
-            
-              <li class="passed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Xem booking của phòng thất bại</span>
-              <span id="time" class="time">00:00:00</span>
+              <span id="time" class="time">00:00:02</span>
             </li>
           </a>
           
@@ -227,16 +317,25 @@
               <li class="passed spec-name">
             
               <span id="scenarioName" class="scenarioname">Xem booking thành công</span>
-              <span id="time" class="time">00:00:01</span>
+              <span id="time" class="time">00:00:02</span>
             </li>
           </a>
           
-          <a href="../integration/booking_flow.html">
+          <a href="../get_booking_by_room/get_booking_by_room_failed.html">
             
               <li class="passed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Integration test: dữ liệu khớp giữa các API</span>
-              <span id="time" class="time">00:00:10</span>
+              <span id="scenarioName" class="scenarioname">Xem booking của phòng thất bại</span>
+              <span id="time" class="time">00:00:02</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_summary/get_booking_summary_success.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tra cứu lịch phòng thành công</span>
+              <span id="time" class="time">00:00:01</span>
             </li>
           </a>
           
@@ -268,7 +367,7 @@
               <i class="fa fa-clipboard" aria-hidden="true" title="Copy to Clipboard"></i>
           </button>
         </div>
-        <span class="time">00:00:21</span>
+        <span class="time">00:00:23</span>
       </div>
 
 	
@@ -306,12 +405,11 @@
     <div class="content">
     
   
-  <span><p>Nhóm: trùng lịch với booking cũ.
-Quy tắc R1: ngày nhận và ngày trả bắt buộc, ngày trả phải sau ngày nhận và không tính là một đêm.
-Quy tắc R2: phòng phải tồn tại, và không nhận hai booking có chung đêm ở.
-Quy tắc R4: bị từ chối thì không có booking mới, lịch phòng giữ nguyên.
-Status 409 nghĩa là không đặt được vì trùng lịch.
-Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt kết quả mong đợi.</p>
+  <span><p>Các trường hợp khách đặt phòng 1 vào những ngày đã có người đặt trước. Booking cũ là booking của người đặt trước.
+Phòng đã có người đặt thì khách khác không đặt được, dù chỉ trùng một đêm.
+Ngày trả phòng không tính là một đêm.</p>
+
+<p>Mỗi dòng trong bảng là một lần đặt phòng.</p>
 </span>
   
   
@@ -329,7 +427,7 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
 
 	
   <div class="scenario-head">
-    <h3 class="head borderBottom">Khi trùng lịch và gửi kèm mã booking cũ (TS090)</h3>
+    <h3 class="head borderBottom">Khi ngày đặt trùng với booking cũ và gửi kèm mã booking cũ</h3>
     
     <span class="time">00:00:02</span>
 
@@ -716,9 +814,9 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
     
     <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
     
-    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận</td></tr>
+    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận phòng</td></tr>
     
-    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả</td></tr>
+    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả phòng</td></tr>
     
   </tbody>
 </table>
@@ -819,7 +917,7 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
         <div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;}}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:11,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:11}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:14,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:14}</code></p>
  </div>
       </div>
     </div>
@@ -1451,7 +1549,12 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
   
     
   
-    <span></span>
+    <span><p>Booking cũ: phòng 1, từ <sup>10</sup>⁄<sub>05</sub> đến <sup>15</sup>⁄<sub>05</sub>.</p>
+
+<p>Booking mới: phòng 1, từ <sup>10</sup>⁄<sub>05</sub> đến <sup>15</sup>⁄<sub>05</sub>.</p>
+
+<p>Đêm bị trùng: <sup>10</sup>⁄<sub>05</sub> đến <sup>14</sup>⁄<sub>05</sub>.</p>
+</span>
   
 
   
@@ -1773,9 +1876,9 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
     
     <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
     
-    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận</td></tr>
+    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận phòng</td></tr>
     
-    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả</td></tr>
+    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả phòng</td></tr>
     
   </tbody>
 </table>
@@ -1956,8 +2059,8 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:11}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:12,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:12}</code></p>
+        <div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:14}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:15,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:15}</code></p>
  </div>
       </div>
     </div>
@@ -2079,9 +2182,9 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
     <div class="exception-container">
       <div class="exception">
         <h4 class="error-message">
-          <pre>org.assertj.core.api.SoftAssertionError: <br/>The following assertion failed:<br/>1) [response: POST /api/booking/ → HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:12,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:12}] <br/>expected: 409<br/> but was: 201<br/>at CheckSteps.lambda$checkStatus$0(CheckSteps.java:32)<br/></pre>
+          <pre>org.assertj.core.api.SoftAssertionError: <br/>The following assertion failed:<br/>1) [response: POST /api/booking/ → HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:15,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:15}] <br/>expected: 409<br/> but was: 201<br/>at CheckSteps.lambda$0(CheckSteps.java:32)<br/></pre>
         </h4>
-        <pre class="stacktrace">org.assertj.core.api.SoftAssertionError: <br/>The following assertion failed:<br/>1) [response: POST /api/booking/ → HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:12,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:12}] <br/>expected: 409<br/> but was: 201<br/>at CheckSteps.lambda$checkStatus$0(CheckSteps.java:32)<br/><br/>	at org.assertj.core.error.AssertionErrorCreator.multipleSoftAssertionsError(AssertionErrorCreator.java:102)<br/>	at org.assertj.core.api.AbstractSoftAssertions.assertAll(AbstractSoftAssertions.java:41)<br/>	at org.assertj.core.api.AbstractSoftAssertions.assertAll(AbstractSoftAssertions.java:46)<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:135)<br/>	at booking.steps.CheckSteps.checkStatus(CheckSteps.java:30)<br/>	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)<br/>	at java.base/java.lang.reflect.Method.invoke(Method.java:565)<br/>	at com.thoughtworks.gauge.execution.MethodExecutor.execute(MethodExecutor.java:31)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.executeStepMethod(StepExecutionStage.java:66)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.executeStep(StepExecutionStage.java:59)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.execute(StepExecutionStage.java:41)<br/>	at com.thoughtworks.gauge.execution.ExecutionPipeline.start(ExecutionPipeline.java:19)<br/>	at com.thoughtworks.gauge.processor.ExecuteStepProcessor.process(ExecuteStepProcessor.java:40)<br/>	at com.thoughtworks.gauge.RunnerServiceHandler.lambda$executeStep$7(RunnerServiceHandler.java:166)<br/>	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)<br/>	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)<br/>	at java.base/java.lang.Thread.run(Thread.java:1474)<br/></pre>
+        <pre class="stacktrace">org.assertj.core.api.SoftAssertionError: <br/>The following assertion failed:<br/>1) [response: POST /api/booking/ → HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:15,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:15}] <br/>expected: 409<br/> but was: 201<br/>at CheckSteps.lambda$0(CheckSteps.java:32)<br/><br/>	at org.assertj.core.error.AssertionErrorCreator.multipleSoftAssertionsError(AssertionErrorCreator.java:102)<br/>	at org.assertj.core.api.AbstractSoftAssertions.assertAll(AbstractSoftAssertions.java:41)<br/>	at org.assertj.core.api.AbstractSoftAssertions.assertAll(AbstractSoftAssertions.java:46)<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:193)<br/>	at booking.steps.CheckSteps.checkStatus(CheckSteps.java:30)<br/>	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)<br/>	at java.base/java.lang.reflect.Method.invoke(Method.java:565)<br/>	at com.thoughtworks.gauge.execution.MethodExecutor.execute(MethodExecutor.java:31)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.executeStepMethod(StepExecutionStage.java:66)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.executeStep(StepExecutionStage.java:59)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.execute(StepExecutionStage.java:41)<br/>	at com.thoughtworks.gauge.execution.ExecutionPipeline.start(ExecutionPipeline.java:19)<br/>	at com.thoughtworks.gauge.processor.ExecuteStepProcessor.process(ExecuteStepProcessor.java:40)<br/>	at com.thoughtworks.gauge.RunnerServiceHandler.lambda$executeStep$7(RunnerServiceHandler.java:166)<br/>	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)<br/>	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)<br/>	at java.base/java.lang.Thread.run(Thread.java:1474)<br/></pre>
       </div>
       
         
@@ -2178,9 +2281,9 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
     <div class="exception-container">
       <div class="exception">
         <h4 class="error-message">
-          <pre>org.assertj.core.api.SoftAssertionError: <br/>The following assertion failed:<br/>1) response: $.bookingid (mã booking) phải là any, not exist. Thực tế: 12<br/>at CheckSteps.lambda$checkBody$0(CheckSteps.java:54)<br/></pre>
+          <pre>org.assertj.core.api.SoftAssertionError: <br/>The following assertion failed:<br/>1) response: $.bookingid (mã booking) phải là any, not exist. Thực tế: 15<br/>at CheckSteps.lambda$3(CheckSteps.java:63)<br/></pre>
         </h4>
-        <pre class="stacktrace">org.assertj.core.api.SoftAssertionError: <br/>The following assertion failed:<br/>1) response: $.bookingid (mã booking) phải là any, not exist. Thực tế: 12<br/>at CheckSteps.lambda$checkBody$0(CheckSteps.java:54)<br/><br/>	at org.assertj.core.error.AssertionErrorCreator.multipleSoftAssertionsError(AssertionErrorCreator.java:102)<br/>	at org.assertj.core.api.AbstractSoftAssertions.assertAll(AbstractSoftAssertions.java:41)<br/>	at org.assertj.core.api.AbstractSoftAssertions.assertAll(AbstractSoftAssertions.java:46)<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:135)<br/>	at booking.steps.CheckSteps.checkBody(CheckSteps.java:45)<br/>	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)<br/>	at java.base/java.lang.reflect.Method.invoke(Method.java:565)<br/>	at com.thoughtworks.gauge.execution.MethodExecutor.execute(MethodExecutor.java:31)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.executeStepMethod(StepExecutionStage.java:66)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.executeStep(StepExecutionStage.java:59)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.execute(StepExecutionStage.java:41)<br/>	at com.thoughtworks.gauge.execution.ExecutionPipeline.start(ExecutionPipeline.java:19)<br/>	at com.thoughtworks.gauge.processor.ExecuteStepProcessor.process(ExecuteStepProcessor.java:40)<br/>	at com.thoughtworks.gauge.RunnerServiceHandler.lambda$executeStep$7(RunnerServiceHandler.java:166)<br/>	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)<br/>	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)<br/>	at java.base/java.lang.Thread.run(Thread.java:1474)<br/></pre>
+        <pre class="stacktrace">org.assertj.core.api.SoftAssertionError: <br/>The following assertion failed:<br/>1) response: $.bookingid (mã booking) phải là any, not exist. Thực tế: 15<br/>at CheckSteps.lambda$3(CheckSteps.java:63)<br/><br/>	at org.assertj.core.error.AssertionErrorCreator.multipleSoftAssertionsError(AssertionErrorCreator.java:102)<br/>	at org.assertj.core.api.AbstractSoftAssertions.assertAll(AbstractSoftAssertions.java:41)<br/>	at org.assertj.core.api.AbstractSoftAssertions.assertAll(AbstractSoftAssertions.java:46)<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:193)<br/>	at booking.steps.CheckSteps.checkBody(CheckSteps.java:54)<br/>	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)<br/>	at java.base/java.lang.reflect.Method.invoke(Method.java:565)<br/>	at com.thoughtworks.gauge.execution.MethodExecutor.execute(MethodExecutor.java:31)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.executeStepMethod(StepExecutionStage.java:66)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.executeStep(StepExecutionStage.java:59)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.execute(StepExecutionStage.java:41)<br/>	at com.thoughtworks.gauge.execution.ExecutionPipeline.start(ExecutionPipeline.java:19)<br/>	at com.thoughtworks.gauge.processor.ExecuteStepProcessor.process(ExecuteStepProcessor.java:40)<br/>	at com.thoughtworks.gauge.RunnerServiceHandler.lambda$executeStep$7(RunnerServiceHandler.java:166)<br/>	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)<br/>	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)<br/>	at java.base/java.lang.Thread.run(Thread.java:1474)<br/></pre>
       </div>
       
         
@@ -2619,7 +2722,7 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
 
 	
   <div class="scenario-head">
-    <h3 class="head borderBottom">Khi trùng hoàn toàn với booking cũ (TS045)</h3>
+    <h3 class="head borderBottom">Khi ngày đặt trùng hoàn toàn với booking cũ</h3>
     
     <span class="time">00:00:04</span>
 
@@ -3006,9 +3109,9 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
     
     <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
     
-    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận</td></tr>
+    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận phòng</td></tr>
     
-    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả</td></tr>
+    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả phòng</td></tr>
     
   </tbody>
 </table>
@@ -3109,7 +3212,7 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
         <div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;}}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:5,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:5}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:7,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:7}</code></p>
  </div>
       </div>
     </div>
@@ -3741,7 +3844,12 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
   
     
   
-    <span></span>
+    <span><p>Booking cũ: phòng 1, từ <sup>10</sup>⁄<sub>05</sub> đến <sup>15</sup>⁄<sub>05</sub>.</p>
+
+<p>Booking mới: phòng 1, từ <sup>10</sup>⁄<sub>05</sub> đến <sup>15</sup>⁄<sub>05</sub>.</p>
+
+<p>Đêm bị trùng: <sup>10</sup>⁄<sub>05</sub> đến <sup>14</sup>⁄<sub>05</sub>.</p>
+</span>
   
 
   
@@ -4057,9 +4165,9 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
     
     <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
     
-    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận</td></tr>
+    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận phòng</td></tr>
     
-    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả</td></tr>
+    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả phòng</td></tr>
     
   </tbody>
 </table>
@@ -4794,7 +4902,7 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
 
 	
   <div class="scenario-head">
-    <h3 class="head borderBottom">Khi trùng những đêm đầu của booking cũ (TS046)</h3>
+    <h3 class="head borderBottom">Khi ngày đặt trùng những đêm đầu của booking cũ</h3>
     
     <span class="time">00:00:03</span>
 
@@ -5181,9 +5289,9 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
     
     <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
     
-    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận</td></tr>
+    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận phòng</td></tr>
     
-    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả</td></tr>
+    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả phòng</td></tr>
     
   </tbody>
 </table>
@@ -5284,7 +5392,7 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
         <div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;}}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:6,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:6}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:8,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:8}</code></p>
  </div>
       </div>
     </div>
@@ -5916,7 +6024,12 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
   
     
   
-    <span></span>
+    <span><p>Booking cũ: phòng 1, từ <sup>10</sup>⁄<sub>05</sub> đến <sup>15</sup>⁄<sub>05</sub>.</p>
+
+<p>Booking mới: phòng 1, từ 08/05 đến <sup>12</sup>⁄<sub>05</sub>.</p>
+
+<p>Đêm bị trùng: <sup>10</sup>⁄<sub>05</sub> và <sup>11</sup>⁄<sub>05</sub>.</p>
+</span>
   
 
   
@@ -6232,9 +6345,9 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
     
     <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
     
-    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-08</td><td>ngày nhận</td></tr>
+    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-08</td><td>ngày nhận phòng</td></tr>
     
-    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-12</td><td>ngày trả</td></tr>
+    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-12</td><td>ngày trả phòng</td></tr>
     
   </tbody>
 </table>
@@ -6969,9 +7082,9 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
 
 	
   <div class="scenario-head">
-    <h3 class="head borderBottom">Khi trùng những đêm cuối của booking cũ (TS047)</h3>
+    <h3 class="head borderBottom">Khi ngày đặt trùng những đêm cuối của booking cũ</h3>
     
-    <span class="time">00:00:02</span>
+    <span class="time">00:00:03</span>
 
 	
   
@@ -7356,9 +7469,9 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
     
     <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
     
-    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận</td></tr>
+    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận phòng</td></tr>
     
-    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả</td></tr>
+    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả phòng</td></tr>
     
   </tbody>
 </table>
@@ -7459,7 +7572,7 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
         <div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;}}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:7,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:7}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:9,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:9}</code></p>
  </div>
       </div>
     </div>
@@ -8091,7 +8204,12 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
   
     
   
-    <span></span>
+    <span><p>Booking cũ: phòng 1, từ <sup>10</sup>⁄<sub>05</sub> đến <sup>15</sup>⁄<sub>05</sub>.</p>
+
+<p>Booking mới: phòng 1, từ <sup>13</sup>⁄<sub>05</sub> đến <sup>17</sup>⁄<sub>05</sub>.</p>
+
+<p>Đêm bị trùng: <sup>13</sup>⁄<sub>05</sub> và <sup>14</sup>⁄<sub>05</sub>.</p>
+</span>
   
 
   
@@ -8407,9 +8525,9 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
     
     <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
     
-    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-13</td><td>ngày nhận</td></tr>
+    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-13</td><td>ngày nhận phòng</td></tr>
     
-    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-17</td><td>ngày trả</td></tr>
+    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-17</td><td>ngày trả phòng</td></tr>
     
   </tbody>
 </table>
@@ -9144,7 +9262,7 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
 
 	
   <div class="scenario-head">
-    <h3 class="head borderBottom">Khi ngày đặt nằm trong thời gian của booking cũ (TS048)</h3>
+    <h3 class="head borderBottom">Khi ngày đặt nằm trong thời gian của booking cũ</h3>
     
     <span class="time">00:00:03</span>
 
@@ -9171,2181 +9289,6 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
   
   
     <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:02</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-    
-      <span>
-         đã có booking từ 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-10"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-15"</span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:02</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        tạo booking cho phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-    
-      <span>
-         từ 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-10"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-15"</span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        chuẩn bị booking hợp lệ cho phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-    
-      <span>
-         từ 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-10"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-15"</span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        khởi tạo request
-      </span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        với headers 
-      </span>
-    
-  
-    
-      <div class="inline-table">
-        <div>
-          <table>
-  <tr>
-    <th>key</th><th>value</th>
-  </tr>
-  <tbody>
-    
-    <tr><td>Content-Type</td><td>application/json</td></tr>
-    
-  </tbody>
-</table>
-
-        </div>
-      </div>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        với json body 
-      </span>
-    
-  
-    
-      <div class="inline-table">
-        <div>
-          <table>
-  <tr>
-    <th>path</th><th>type</th><th>value</th><th>ghi chú</th>
-  </tr>
-  <tbody>
-    
-    <tr><td>$.roomid</td><td>number</td><td>1</td><td>mã phòng</td></tr>
-    
-    <tr><td>$.firstname</td><td>string</td><td>Testan</td><td>tên</td></tr>
-    
-    <tr><td>$.lastname</td><td>string</td><td>Nguyenqc</td><td>họ</td></tr>
-    
-    <tr><td>$.email</td><td>string</td><td>qc.test@example.com</td><td>email</td></tr>
-    
-    <tr><td>$.phone</td><td>string</td><td>01234567890</td><td>số điện thoại</td></tr>
-    
-    <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
-    
-    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận</td></tr>
-    
-    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả</td></tr>
-    
-  </tbody>
-</table>
-
-        </div>
-      </div>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:02</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        gửi request 
-      </span>
-    
-  
-    
-      <span class="parameter">"POST"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"/api/booking/"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-    <div class="message-container">
-      <i class="fa fa-minus-square" aria-hidden="true"></i>
-      <div class="messages">
-        <div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;}}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:8,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:8}</code></p>
- </div>
-      </div>
-    </div>
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        kiểm tra status bằng 
-      </span>
-    
-  
-    
-      <span class="parameter">"201"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        lưu giá trị body 
-      </span>
-    
-  
-    
-      <span class="parameter">"$.bookingid"</span>
-    
-  
-    
-      <span>
-         vào 
-      </span>
-    
-  
-    
-      <span class="parameter">":SC_oldBookingId"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-    </div>
-  
-    <div class="context-step">
-      
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        ghi lại lịch phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        tra cứu lịch phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        khởi tạo request
-      </span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        với query params 
-      </span>
-    
-  
-    
-      <div class="inline-table">
-        <div>
-          <table>
-  <tr>
-    <th>key</th><th>value</th><th>ghi chú</th>
-  </tr>
-  <tbody>
-    
-    <tr><td>roomid</td><td>1</td><td>mã phòng</td></tr>
-    
-  </tbody>
-</table>
-
-        </div>
-      </div>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        gửi request 
-      </span>
-    
-  
-    
-      <span class="parameter">"GET"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"/api/booking/summary"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-    <div class="message-container">
-      <i class="fa fa-minus-square" aria-hidden="true"></i>
-      <div class="messages">
-        <div class="step-message"><p>GET /api/booking/summary?roomid=1 → HTTP 200</p>
- </div>
-      </div>
-    </div>
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        kiểm tra status bằng 
-      </span>
-    
-  
-    
-      <span class="parameter">"200"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        lưu lịch trong response làm lịch cũ của phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-    </div>
-  
-  
-    
-  
-    <span></span>
-  
-
-  
-    
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        tạo booking cho phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-    
-      <span>
-         từ 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-11"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-14"</span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        chuẩn bị booking hợp lệ cho phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-    
-      <span>
-         từ 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-11"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-14"</span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        khởi tạo request
-      </span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        với headers 
-      </span>
-    
-  
-    
-      <div class="inline-table">
-        <div>
-          <table>
-  <tr>
-    <th>key</th><th>value</th>
-  </tr>
-  <tbody>
-    
-    <tr><td>Content-Type</td><td>application/json</td></tr>
-    
-  </tbody>
-</table>
-
-        </div>
-      </div>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        với json body 
-      </span>
-    
-  
-    
-      <div class="inline-table">
-        <div>
-          <table>
-  <tr>
-    <th>path</th><th>type</th><th>value</th><th>ghi chú</th>
-  </tr>
-  <tbody>
-    
-    <tr><td>$.roomid</td><td>number</td><td>1</td><td>mã phòng</td></tr>
-    
-    <tr><td>$.firstname</td><td>string</td><td>Testan</td><td>tên</td></tr>
-    
-    <tr><td>$.lastname</td><td>string</td><td>Nguyenqc</td><td>họ</td></tr>
-    
-    <tr><td>$.email</td><td>string</td><td>qc.test@example.com</td><td>email</td></tr>
-    
-    <tr><td>$.phone</td><td>string</td><td>01234567890</td><td>số điện thoại</td></tr>
-    
-    <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
-    
-    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-11</td><td>ngày nhận</td></tr>
-    
-    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-14</td><td>ngày trả</td></tr>
-    
-  </tbody>
-</table>
-
-        </div>
-      </div>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        gửi request 
-      </span>
-    
-  
-    
-      <span class="parameter">"POST"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"/api/booking/"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-    <div class="message-container">
-      <i class="fa fa-minus-square" aria-hidden="true"></i>
-      <div class="messages">
-        <div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-11&#34;,&#34;checkout&#34;:&#34;2029-05-14&#34;}}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 409</code></p>
- </div>
-      </div>
-    </div>
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        kiểm tra bị từ chối với status 
-      </span>
-    
-  
-    
-      <span class="parameter">"409"</span>
-    
-  
-    
-      <span>
-        , không nhận được mã booking
-      </span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        kiểm tra status bằng 
-      </span>
-    
-  
-    
-      <span class="parameter">"409"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        kiểm tra body response thỏa các điều kiện trong bảng 
-      </span>
-    
-  
-    
-      <div class="inline-table">
-        <div>
-          <table>
-  <tr>
-    <th>path</th><th>type</th><th>expression</th><th>ghi chú</th>
-  </tr>
-  <tbody>
-    
-    <tr><td>$.bookingid</td><td>any</td><td>not exist</td><td>mã booking</td></tr>
-    
-  </tbody>
-</table>
-
-        </div>
-      </div>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        kiểm tra lịch phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-    
-      <span>
-         giữ nguyên
-      </span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        tra cứu lịch phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        khởi tạo request
-      </span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        với query params 
-      </span>
-    
-  
-    
-      <div class="inline-table">
-        <div>
-          <table>
-  <tr>
-    <th>key</th><th>value</th><th>ghi chú</th>
-  </tr>
-  <tbody>
-    
-    <tr><td>roomid</td><td>1</td><td>mã phòng</td></tr>
-    
-  </tbody>
-</table>
-
-        </div>
-      </div>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        gửi request 
-      </span>
-    
-  
-    
-      <span class="parameter">"GET"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"/api/booking/summary"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-    <div class="message-container">
-      <i class="fa fa-minus-square" aria-hidden="true"></i>
-      <div class="messages">
-        <div class="step-message"><p>GET /api/booking/summary?roomid=1 → HTTP 200</p>
- </div>
-      </div>
-    </div>
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        kiểm tra lịch trong response giống lịch cũ của phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-  
-  
-
-  
-  
-
-  
-  
-
-  
-	
-	</div>
-
-      
-        
-        
-	
-  
-    <div class="scenario-container passed">
-      
-  
-
-	
-  <div class="scenario-head">
-    <h3 class="head borderBottom">Khi ngày đặt bao gồm toàn bộ thời gian của booking cũ (TS049)</h3>
-    
-    <span class="time">00:00:02</span>
-
-	
-  
-
-	</div>
-  
-  
-
-  
-  
-
-  
-	
-
-  
-    <div class="context-step">
-      
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
       <span class="time">Execution Time : 00:00:01</span>
     </h5>
   
@@ -11706,2184 +9649,9 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
     
     <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
     
-    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận</td></tr>
+    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận phòng</td></tr>
     
-    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả</td></tr>
-    
-  </tbody>
-</table>
-
-        </div>
-      </div>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:01</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        gửi request 
-      </span>
-    
-  
-    
-      <span class="parameter">"POST"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"/api/booking/"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-    <div class="message-container">
-      <i class="fa fa-minus-square" aria-hidden="true"></i>
-      <div class="messages">
-        <div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;}}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:9,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:9}</code></p>
- </div>
-      </div>
-    </div>
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        kiểm tra status bằng 
-      </span>
-    
-  
-    
-      <span class="parameter">"201"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        lưu giá trị body 
-      </span>
-    
-  
-    
-      <span class="parameter">"$.bookingid"</span>
-    
-  
-    
-      <span>
-         vào 
-      </span>
-    
-  
-    
-      <span class="parameter">":SC_oldBookingId"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-    </div>
-  
-    <div class="context-step">
-      
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        ghi lại lịch phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        tra cứu lịch phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        khởi tạo request
-      </span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        với query params 
-      </span>
-    
-  
-    
-      <div class="inline-table">
-        <div>
-          <table>
-  <tr>
-    <th>key</th><th>value</th><th>ghi chú</th>
-  </tr>
-  <tbody>
-    
-    <tr><td>roomid</td><td>1</td><td>mã phòng</td></tr>
-    
-  </tbody>
-</table>
-
-        </div>
-      </div>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        gửi request 
-      </span>
-    
-  
-    
-      <span class="parameter">"GET"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"/api/booking/summary"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-    <div class="message-container">
-      <i class="fa fa-minus-square" aria-hidden="true"></i>
-      <div class="messages">
-        <div class="step-message"><p>GET /api/booking/summary?roomid=1 → HTTP 200</p>
- </div>
-      </div>
-    </div>
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        kiểm tra status bằng 
-      </span>
-    
-  
-    
-      <span class="parameter">"200"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        lưu lịch trong response làm lịch cũ của phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-    </div>
-  
-  
-    
-  
-    <span></span>
-  
-
-  
-    
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        tạo booking cho phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-    
-      <span>
-         từ 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-08"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-17"</span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        chuẩn bị booking hợp lệ cho phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-    
-      <span>
-         từ 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-08"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-17"</span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        khởi tạo request
-      </span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        với headers 
-      </span>
-    
-  
-    
-      <div class="inline-table">
-        <div>
-          <table>
-  <tr>
-    <th>key</th><th>value</th>
-  </tr>
-  <tbody>
-    
-    <tr><td>Content-Type</td><td>application/json</td></tr>
-    
-  </tbody>
-</table>
-
-        </div>
-      </div>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        với json body 
-      </span>
-    
-  
-    
-      <div class="inline-table">
-        <div>
-          <table>
-  <tr>
-    <th>path</th><th>type</th><th>value</th><th>ghi chú</th>
-  </tr>
-  <tbody>
-    
-    <tr><td>$.roomid</td><td>number</td><td>1</td><td>mã phòng</td></tr>
-    
-    <tr><td>$.firstname</td><td>string</td><td>Testan</td><td>tên</td></tr>
-    
-    <tr><td>$.lastname</td><td>string</td><td>Nguyenqc</td><td>họ</td></tr>
-    
-    <tr><td>$.email</td><td>string</td><td>qc.test@example.com</td><td>email</td></tr>
-    
-    <tr><td>$.phone</td><td>string</td><td>01234567890</td><td>số điện thoại</td></tr>
-    
-    <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
-    
-    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-08</td><td>ngày nhận</td></tr>
-    
-    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-17</td><td>ngày trả</td></tr>
-    
-  </tbody>
-</table>
-
-        </div>
-      </div>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        gửi request 
-      </span>
-    
-  
-    
-      <span class="parameter">"POST"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"/api/booking/"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-    <div class="message-container">
-      <i class="fa fa-minus-square" aria-hidden="true"></i>
-      <div class="messages">
-        <div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-08&#34;,&#34;checkout&#34;:&#34;2029-05-17&#34;}}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 409</code></p>
- </div>
-      </div>
-    </div>
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        kiểm tra bị từ chối với status 
-      </span>
-    
-  
-    
-      <span class="parameter">"409"</span>
-    
-  
-    
-      <span>
-        , không nhận được mã booking
-      </span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        kiểm tra status bằng 
-      </span>
-    
-  
-    
-      <span class="parameter">"409"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        kiểm tra body response thỏa các điều kiện trong bảng 
-      </span>
-    
-  
-    
-      <div class="inline-table">
-        <div>
-          <table>
-  <tr>
-    <th>path</th><th>type</th><th>expression</th><th>ghi chú</th>
-  </tr>
-  <tbody>
-    
-    <tr><td>$.bookingid</td><td>any</td><td>not exist</td><td>mã booking</td></tr>
-    
-  </tbody>
-</table>
-
-        </div>
-      </div>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        kiểm tra lịch phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-    
-      <span>
-         giữ nguyên
-      </span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        tra cứu lịch phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        khởi tạo request
-      </span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        với query params 
-      </span>
-    
-  
-    
-      <div class="inline-table">
-        <div>
-          <table>
-  <tr>
-    <th>key</th><th>value</th><th>ghi chú</th>
-  </tr>
-  <tbody>
-    
-    <tr><td>roomid</td><td>1</td><td>mã phòng</td></tr>
-    
-  </tbody>
-</table>
-
-        </div>
-      </div>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        gửi request 
-      </span>
-    
-  
-    
-      <span class="parameter">"GET"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"/api/booking/summary"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-    <div class="message-container">
-      <i class="fa fa-minus-square" aria-hidden="true"></i>
-      <div class="messages">
-        <div class="step-message"><p>GET /api/booking/summary?roomid=1 → HTTP 200</p>
- </div>
-      </div>
-    </div>
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        kiểm tra lịch trong response giống lịch cũ của phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-  </div>
-
-  
-
-  
-  
-
-  
-  
-
-  
-  
-
-  
-	
-	</div>
-
-      
-        
-        
-	
-  
-    <div class="scenario-container passed">
-      
-  
-
-	
-  <div class="scenario-head">
-    <h3 class="head borderBottom">Khi chỉ trùng 1 đêm với booking cũ (TS089)</h3>
-    
-    <span class="time">00:00:02</span>
-
-	
-  
-
-	</div>
-  
-  
-
-  
-  
-
-  
-	
-
-  
-    <div class="context-step">
-      
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:01</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-    
-      <span>
-         đã có booking từ 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-10"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-15"</span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:01</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        tạo booking cho phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-    
-      <span>
-         từ 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-10"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-15"</span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step concept">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  <i class="fa fa-plus-square" aria-hidden="true"></i>
-  
-  
-    
-      <span>
-        chuẩn bị booking hợp lệ cho phòng 
-      </span>
-    
-  
-    
-      <span class="parameter">"1"</span>
-    
-  
-    
-      <span>
-         từ 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-10"</span>
-    
-  
-    
-      <span>
-         đến 
-      </span>
-    
-  
-    
-      <span class="parameter">"2029-05-15"</span>
-    
-  
-  </div>
-
-  </li></ul></div></div>
-  <div class="concept-steps">
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        khởi tạo request
-      </span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        với headers 
-      </span>
-    
-  
-    
-      <div class="inline-table">
-        <div>
-          <table>
-  <tr>
-    <th>key</th><th>value</th>
-  </tr>
-  <tbody>
-    
-    <tr><td>Content-Type</td><td>application/json</td></tr>
-    
-  </tbody>
-</table>
-
-        </div>
-      </div>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        với json body 
-      </span>
-    
-  
-    
-      <div class="inline-table">
-        <div>
-          <table>
-  <tr>
-    <th>path</th><th>type</th><th>value</th><th>ghi chú</th>
-  </tr>
-  <tbody>
-    
-    <tr><td>$.roomid</td><td>number</td><td>1</td><td>mã phòng</td></tr>
-    
-    <tr><td>$.firstname</td><td>string</td><td>Testan</td><td>tên</td></tr>
-    
-    <tr><td>$.lastname</td><td>string</td><td>Nguyenqc</td><td>họ</td></tr>
-    
-    <tr><td>$.email</td><td>string</td><td>qc.test@example.com</td><td>email</td></tr>
-    
-    <tr><td>$.phone</td><td>string</td><td>01234567890</td><td>số điện thoại</td></tr>
-    
-    <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
-    
-    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận</td></tr>
-    
-    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả</td></tr>
+    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả phòng</td></tr>
     
   </tbody>
 </table>
@@ -14616,7 +10384,4420 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
   
     
   
+    <span><p>Booking cũ: phòng 1, từ <sup>10</sup>⁄<sub>05</sub> đến <sup>15</sup>⁄<sub>05</sub>.</p>
+
+<p>Booking mới: phòng 1, ngày theo từng dòng trong bảng.</p>
+</span>
+  
+
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:01</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        tạo booking lần lượt theo từng dòng 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>checkin</th><th>checkout</th><th>trường hợp</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>2029-05-11</td><td>2029-05-14</td><td>nằm giữa booking cũ</td></tr>
+    
+    <tr><td>2029-05-10</td><td>2029-05-12</td><td>chung ngày nhận phòng</td></tr>
+    
+    <tr><td>2029-05-13</td><td>2029-05-15</td><td>chung ngày trả phòng</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        chuẩn bị booking hợp lệ cho phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+    
+      <span>
+         từ 
+      </span>
+    
+  
+    
+      <span class="parameter">"2029-05-10"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"2029-05-13"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        khởi tạo request
+      </span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        với headers 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>key</th><th>value</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>Content-Type</td><td>application/json</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        với json body 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>path</th><th>type</th><th>value</th><th>ghi chú</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>$.roomid</td><td>number</td><td>1</td><td>mã phòng</td></tr>
+    
+    <tr><td>$.firstname</td><td>string</td><td>Testan</td><td>tên</td></tr>
+    
+    <tr><td>$.lastname</td><td>string</td><td>Nguyenqc</td><td>họ</td></tr>
+    
+    <tr><td>$.email</td><td>string</td><td>qc.test@example.com</td><td>email</td></tr>
+    
+    <tr><td>$.phone</td><td>string</td><td>01234567890</td><td>số điện thoại</td></tr>
+    
+    <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
+    
+    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận phòng</td></tr>
+    
+    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-13</td><td>ngày trả phòng</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:01</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        gửi request 
+      </span>
+    
+  
+    
+      <span class="parameter">"POST"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"/api/booking/"</span>
+    
+  
+    
+      <span>
+         lần lượt theo từng dòng 
+      </span>
+    
+  
+    
+      
+  <span class="modal-link">&lt;bảng&gt;</span>
+    <div class="modal">
+      <h2 class="modal-title">bảng</h2>
+      <span class="close">&times;</span>
+      <div class="modal-content">
+        <pre>checkin,checkout,trường hợp<br/>2029-05-11,2029-05-14,nằm giữa booking cũ<br/>2029-05-10,2029-05-12,chung ngày nhận phòng<br/>2029-05-13,2029-05-15,chung ngày trả phòng</pre>
+      </div>
+    </div>
+
+    
+  
+  </div>
+
+  
+    
+    
+  
+    <div class="message-container">
+      <i class="fa fa-minus-square" aria-hidden="true"></i>
+      <div class="messages">
+        <div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-11&#34;,&#34;checkout&#34;:&#34;2029-05-14&#34;}}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 409</code></p>
+ </div><div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-12&#34;}}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 409</code></p>
+ </div><div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-13&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;}}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 409</code></p>
+ </div>
+      </div>
+    </div>
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
     <span></span>
+  
+
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        kiểm tra bị từ chối với status 
+      </span>
+    
+  
+    
+      <span class="parameter">"409"</span>
+    
+  
+    
+      <span>
+        , không nhận được mã booking
+      </span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra status bằng 
+      </span>
+    
+  
+    
+      <span class="parameter">"409"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra body response thỏa các điều kiện trong bảng 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>path</th><th>type</th><th>expression</th><th>ghi chú</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>$.bookingid</td><td>any</td><td>not exist</td><td>mã booking</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        kiểm tra lịch phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+    
+      <span>
+         giữ nguyên
+      </span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        tra cứu lịch phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        khởi tạo request
+      </span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        với query params 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>key</th><th>value</th><th>ghi chú</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>roomid</td><td>1</td><td>mã phòng</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        gửi request 
+      </span>
+    
+  
+    
+      <span class="parameter">"GET"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"/api/booking/summary"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+    <div class="message-container">
+      <i class="fa fa-minus-square" aria-hidden="true"></i>
+      <div class="messages">
+        <div class="step-message"><p>GET /api/booking/summary?roomid=1 → HTTP 200</p>
+ </div>
+      </div>
+    </div>
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra lịch trong response giống lịch cũ của phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+	
+	</div>
+
+      
+        
+        
+	
+  
+    <div class="scenario-container passed">
+      
+  
+
+	
+  <div class="scenario-head">
+    <h3 class="head borderBottom">Khi ngày đặt bao gồm toàn bộ thời gian của booking cũ</h3>
+    
+    <span class="time">00:00:03</span>
+
+	
+  
+
+	</div>
+  
+  
+
+  
+  
+
+  
+	
+
+  
+    <div class="context-step">
+      
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:01</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+    
+      <span>
+         đã có booking từ 
+      </span>
+    
+  
+    
+      <span class="parameter">"2029-05-10"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"2029-05-15"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:01</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        tạo booking cho phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+    
+      <span>
+         từ 
+      </span>
+    
+  
+    
+      <span class="parameter">"2029-05-10"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"2029-05-15"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        chuẩn bị booking hợp lệ cho phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+    
+      <span>
+         từ 
+      </span>
+    
+  
+    
+      <span class="parameter">"2029-05-10"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"2029-05-15"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        khởi tạo request
+      </span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        với headers 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>key</th><th>value</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>Content-Type</td><td>application/json</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        với json body 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>path</th><th>type</th><th>value</th><th>ghi chú</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>$.roomid</td><td>number</td><td>1</td><td>mã phòng</td></tr>
+    
+    <tr><td>$.firstname</td><td>string</td><td>Testan</td><td>tên</td></tr>
+    
+    <tr><td>$.lastname</td><td>string</td><td>Nguyenqc</td><td>họ</td></tr>
+    
+    <tr><td>$.email</td><td>string</td><td>qc.test@example.com</td><td>email</td></tr>
+    
+    <tr><td>$.phone</td><td>string</td><td>01234567890</td><td>số điện thoại</td></tr>
+    
+    <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
+    
+    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận phòng</td></tr>
+    
+    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả phòng</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:01</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        gửi request 
+      </span>
+    
+  
+    
+      <span class="parameter">"POST"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"/api/booking/"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+    <div class="message-container">
+      <i class="fa fa-minus-square" aria-hidden="true"></i>
+      <div class="messages">
+        <div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;}}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:11,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:11}</code></p>
+ </div>
+      </div>
+    </div>
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra status bằng 
+      </span>
+    
+  
+    
+      <span class="parameter">"201"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        lưu giá trị body 
+      </span>
+    
+  
+    
+      <span class="parameter">"$.bookingid"</span>
+    
+  
+    
+      <span>
+         vào 
+      </span>
+    
+  
+    
+      <span class="parameter">":SC_oldBookingId"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+    </div>
+  
+    <div class="context-step">
+      
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        ghi lại lịch phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        tra cứu lịch phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        khởi tạo request
+      </span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        với query params 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>key</th><th>value</th><th>ghi chú</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>roomid</td><td>1</td><td>mã phòng</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        gửi request 
+      </span>
+    
+  
+    
+      <span class="parameter">"GET"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"/api/booking/summary"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+    <div class="message-container">
+      <i class="fa fa-minus-square" aria-hidden="true"></i>
+      <div class="messages">
+        <div class="step-message"><p>GET /api/booking/summary?roomid=1 → HTTP 200</p>
+ </div>
+      </div>
+    </div>
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra status bằng 
+      </span>
+    
+  
+    
+      <span class="parameter">"200"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        lưu lịch trong response làm lịch cũ của phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+    </div>
+  
+  
+    
+  
+    <span><p>Booking cũ: phòng 1, từ <sup>10</sup>⁄<sub>05</sub> đến <sup>15</sup>⁄<sub>05</sub>.</p>
+
+<p>Booking mới: phòng 1, ngày theo từng dòng trong bảng.</p>
+</span>
+  
+
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:01</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        tạo booking lần lượt theo từng dòng 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>checkin</th><th>checkout</th><th>trường hợp</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>2029-05-08</td><td>2029-05-17</td><td>dài hơn cả hai đầu</td></tr>
+    
+    <tr><td>2029-05-10</td><td>2029-05-17</td><td>chung ngày nhận phòng</td></tr>
+    
+    <tr><td>2029-05-08</td><td>2029-05-15</td><td>chung ngày trả phòng</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        chuẩn bị booking hợp lệ cho phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+    
+      <span>
+         từ 
+      </span>
+    
+  
+    
+      <span class="parameter">"2029-05-10"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"2029-05-13"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        khởi tạo request
+      </span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        với headers 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>key</th><th>value</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>Content-Type</td><td>application/json</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        với json body 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>path</th><th>type</th><th>value</th><th>ghi chú</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>$.roomid</td><td>number</td><td>1</td><td>mã phòng</td></tr>
+    
+    <tr><td>$.firstname</td><td>string</td><td>Testan</td><td>tên</td></tr>
+    
+    <tr><td>$.lastname</td><td>string</td><td>Nguyenqc</td><td>họ</td></tr>
+    
+    <tr><td>$.email</td><td>string</td><td>qc.test@example.com</td><td>email</td></tr>
+    
+    <tr><td>$.phone</td><td>string</td><td>01234567890</td><td>số điện thoại</td></tr>
+    
+    <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
+    
+    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận phòng</td></tr>
+    
+    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-13</td><td>ngày trả phòng</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:01</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        gửi request 
+      </span>
+    
+  
+    
+      <span class="parameter">"POST"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"/api/booking/"</span>
+    
+  
+    
+      <span>
+         lần lượt theo từng dòng 
+      </span>
+    
+  
+    
+      
+  <span class="modal-link">&lt;bảng&gt;</span>
+    <div class="modal">
+      <h2 class="modal-title">bảng</h2>
+      <span class="close">&times;</span>
+      <div class="modal-content">
+        <pre>checkin,checkout,trường hợp<br/>2029-05-08,2029-05-17,dài hơn cả hai đầu<br/>2029-05-10,2029-05-17,chung ngày nhận phòng<br/>2029-05-08,2029-05-15,chung ngày trả phòng</pre>
+      </div>
+    </div>
+
+    
+  
+  </div>
+
+  
+    
+    
+  
+    <div class="message-container">
+      <i class="fa fa-minus-square" aria-hidden="true"></i>
+      <div class="messages">
+        <div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-08&#34;,&#34;checkout&#34;:&#34;2029-05-17&#34;}}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 409</code></p>
+ </div><div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-17&#34;}}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 409</code></p>
+ </div><div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-08&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;}}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 409</code></p>
+ </div>
+      </div>
+    </div>
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    <span></span>
+  
+
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        kiểm tra bị từ chối với status 
+      </span>
+    
+  
+    
+      <span class="parameter">"409"</span>
+    
+  
+    
+      <span>
+        , không nhận được mã booking
+      </span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra status bằng 
+      </span>
+    
+  
+    
+      <span class="parameter">"409"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra body response thỏa các điều kiện trong bảng 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>path</th><th>type</th><th>expression</th><th>ghi chú</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>$.bookingid</td><td>any</td><td>not exist</td><td>mã booking</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        kiểm tra lịch phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+    
+      <span>
+         giữ nguyên
+      </span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        tra cứu lịch phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        khởi tạo request
+      </span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        với query params 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>key</th><th>value</th><th>ghi chú</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>roomid</td><td>1</td><td>mã phòng</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        gửi request 
+      </span>
+    
+  
+    
+      <span class="parameter">"GET"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"/api/booking/summary"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+    <div class="message-container">
+      <i class="fa fa-minus-square" aria-hidden="true"></i>
+      <div class="messages">
+        <div class="step-message"><p>GET /api/booking/summary?roomid=1 → HTTP 200</p>
+ </div>
+      </div>
+    </div>
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra lịch trong response giống lịch cũ của phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+	
+	</div>
+
+      
+        
+        
+	
+  
+    <div class="scenario-container passed">
+      
+  
+
+	
+  <div class="scenario-head">
+    <h3 class="head borderBottom">Khi ngày đặt chỉ trùng 1 đêm với booking cũ</h3>
+    
+    <span class="time">00:00:03</span>
+
+	
+  
+
+	</div>
+  
+  
+
+  
+  
+
+  
+	
+
+  
+    <div class="context-step">
+      
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:01</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+    
+      <span>
+         đã có booking từ 
+      </span>
+    
+  
+    
+      <span class="parameter">"2029-05-10"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"2029-05-15"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:01</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        tạo booking cho phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+    
+      <span>
+         từ 
+      </span>
+    
+  
+    
+      <span class="parameter">"2029-05-10"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"2029-05-15"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        chuẩn bị booking hợp lệ cho phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+    
+      <span>
+         từ 
+      </span>
+    
+  
+    
+      <span class="parameter">"2029-05-10"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"2029-05-15"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        khởi tạo request
+      </span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        với headers 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>key</th><th>value</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>Content-Type</td><td>application/json</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        với json body 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>path</th><th>type</th><th>value</th><th>ghi chú</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>$.roomid</td><td>number</td><td>1</td><td>mã phòng</td></tr>
+    
+    <tr><td>$.firstname</td><td>string</td><td>Testan</td><td>tên</td></tr>
+    
+    <tr><td>$.lastname</td><td>string</td><td>Nguyenqc</td><td>họ</td></tr>
+    
+    <tr><td>$.email</td><td>string</td><td>qc.test@example.com</td><td>email</td></tr>
+    
+    <tr><td>$.phone</td><td>string</td><td>01234567890</td><td>số điện thoại</td></tr>
+    
+    <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
+    
+    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận phòng</td></tr>
+    
+    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-15</td><td>ngày trả phòng</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:01</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        gửi request 
+      </span>
+    
+  
+    
+      <span class="parameter">"POST"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"/api/booking/"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+    <div class="message-container">
+      <i class="fa fa-minus-square" aria-hidden="true"></i>
+      <div class="messages">
+        <div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;}}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-15&#34;},&#34;bookingid&#34;:12,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:12}</code></p>
+ </div>
+      </div>
+    </div>
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra status bằng 
+      </span>
+    
+  
+    
+      <span class="parameter">"201"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        lưu giá trị body 
+      </span>
+    
+  
+    
+      <span class="parameter">"$.bookingid"</span>
+    
+  
+    
+      <span>
+         vào 
+      </span>
+    
+  
+    
+      <span class="parameter">":SC_oldBookingId"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+    </div>
+  
+    <div class="context-step">
+      
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        ghi lại lịch phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        tra cứu lịch phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        khởi tạo request
+      </span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        với query params 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>key</th><th>value</th><th>ghi chú</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>roomid</td><td>1</td><td>mã phòng</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        gửi request 
+      </span>
+    
+  
+    
+      <span class="parameter">"GET"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"/api/booking/summary"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+    <div class="message-container">
+      <i class="fa fa-minus-square" aria-hidden="true"></i>
+      <div class="messages">
+        <div class="step-message"><p>GET /api/booking/summary?roomid=1 → HTTP 200</p>
+ </div>
+      </div>
+    </div>
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra status bằng 
+      </span>
+    
+  
+    
+      <span class="parameter">"200"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        lưu lịch trong response làm lịch cũ của phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"1"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+    </div>
+  
+  
+    
+  
+    <span><p>Booking cũ: phòng 1, từ <sup>10</sup>⁄<sub>05</sub> đến <sup>15</sup>⁄<sub>05</sub>.</p>
+
+<p>Đêm bị trùng: <sup>10</sup>⁄<sub>05</sub> ở lần đầu, <sup>14</sup>⁄<sub>05</sub> ở lần sau.</p>
+</span>
   
 
   
@@ -14928,9 +15109,9 @@ Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt k
     
     <tr><td>$.depositpaid</td><td>bool</td><td>false</td><td>đặt cọc</td></tr>
     
-    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận</td></tr>
+    <tr><td>$.bookingdates.checkin</td><td>string</td><td>2029-05-10</td><td>ngày nhận phòng</td></tr>
     
-    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-13</td><td>ngày trả</td></tr>
+    <tr><td>$.bookingdates.checkout</td><td>string</td><td>2029-05-13</td><td>ngày trả phòng</td></tr>
     
   </tbody>
 </table>

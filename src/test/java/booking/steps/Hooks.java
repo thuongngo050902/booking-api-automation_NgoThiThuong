@@ -24,7 +24,9 @@ public class Hooks {
     /** Sau mỗi scenario, kể cả khi Fail: xóa các booking do chính scenario đó tạo. */
     @AfterScenario
     public void deleteCreatedBookings() {
-        List<Integer> bookingIds = ScenarioState.current().createdBookingIds;
+        List<Integer> bookingIds = ScenarioState.current().created.stream()
+                .map(exchange -> exchange.response().bookingId())
+                .toList();
         if (bookingIds.isEmpty()) {
             return;
         }

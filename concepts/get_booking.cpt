@@ -74,7 +74,7 @@ Token là phần sau chữ "token=" trong header Set-Cookie, hoặc field "token
 * gửi request "GET" đến "/api/booking/"
 
 # kiểm tra thông tin booking giống lúc tạo
-So phòng, tên, họ, đặt cọc, ngày nhận, ngày trả. Response không có email và số điện thoại.
+So phòng, tên, họ, đặt cọc, ngày nhận phòng, ngày trả phòng. Response không có email và số điện thoại.
 
 * kiểm tra body response thỏa các điều kiện trong bảng
 
@@ -90,12 +90,121 @@ So phòng, tên, họ, đặt cọc, ngày nhận, ngày trả. Response không 
 # kiểm tra kết quả xem booking có đủ thông tin, đúng kiểu dữ liệu
 * kiểm tra body response thỏa các điều kiện trong bảng
 
-   |path                   |type  |expression|ghi chú                   |
-   |-----------------------|------|----------|--------------------------|
-   |$.bookingid            |number|not null  |mã booking                |
-   |$.roomid               |number|not null  |mã phòng                  |
-   |$.firstname            |string|not empty |tên                       |
-   |$.lastname             |string|not empty |họ                        |
-   |$.depositpaid          |bool  |not null  |đặt cọc                   |
-   |$.bookingdates.checkin |date  |not null  |ngày nhận, dạng YYYY-MM-DD|
-   |$.bookingdates.checkout|date  |not null  |ngày trả, dạng YYYY-MM-DD |
+   |path                   |type  |expression|ghi chú                         |
+   |-----------------------|------|----------|--------------------------------|
+   |$.bookingid            |number|not null  |mã booking                      |
+   |$.roomid               |number|not null  |mã phòng                        |
+   |$.firstname            |string|not empty |tên                             |
+   |$.lastname             |string|not empty |họ                              |
+   |$.depositpaid          |bool  |not null  |đặt cọc                         |
+   |$.bookingdates.checkin |date  |not null  |ngày nhận phòng, dạng YYYY-MM-DD|
+   |$.bookingdates.checkout|date  |not null  |ngày trả phòng, dạng YYYY-MM-DD |
+
+# xem booking có mã <mã booking>
+* khởi tạo request
+* với headers
+
+   |key   |value          |ghi chú    |
+   |------|---------------|-----------|
+   |Cookie|token=:SC_token|token admin|
+
+* gửi request "GET" đến "/api/booking/{bookingid}" với path params
+
+   |name     |value       |ghi chú   |
+   |---------|------------|----------|
+   |bookingid|<mã booking>|mã booking|
+
+# xem booking theo mã booking vừa nhận, gửi sai method POST
+API này chỉ nhận method GET.
+* khởi tạo request
+* gửi request "POST" đến "/api/booking/{bookingid}" với path params
+
+   |name     |value        |ghi chú            |
+   |---------|-------------|-------------------|
+   |bookingid|:SC_bookingId|mã booking vừa nhận|
+
+# xem booking của tất cả phòng
+Không gửi roomid thì hệ thống trả về booking của mọi phòng.
+* khởi tạo request
+* với headers
+
+   |key   |value          |ghi chú    |
+   |------|---------------|-----------|
+   |Cookie|token=:SC_token|token admin|
+
+* gửi request "GET" đến "/api/booking/"
+
+# kiểm tra danh sách có đủ các booking vừa tạo, thông tin giống lúc tạo
+* kiểm tra danh sách "$.bookings" có đủ các booking vừa tạo, mỗi booking đúng một lần, giống thông tin lúc tạo
+
+# đăng xuất admin
+Đăng xuất xong thì token vừa nhận không dùng được nữa.
+* khởi tạo request
+* với headers
+
+   |key         |value           |
+   |------------|----------------|
+   |Content-Type|application/json|
+
+* với json body
+
+   |path   |type  |value    |ghi chú                 |
+   |-------|------|---------|------------------------|
+   |$.token|string|:SC_token|token nhận khi đăng nhập|
+
+* gửi request "POST" đến "/api/auth/logout"
+* kiểm tra status bằng "200"
+
+# xem booking theo mã booking vừa nhận, gửi token sai
+* khởi tạo request
+* với headers
+
+   |key   |value         |ghi chú  |
+   |------|--------------|---------|
+   |Cookie|token=saitoken|token sai|
+
+* gửi request "GET" đến "/api/booking/{bookingid}" với path params
+
+   |name     |value        |ghi chú            |
+   |---------|-------------|-------------------|
+   |bookingid|:SC_bookingId|mã booking vừa nhận|
+
+# xem booking theo mã booking vừa nhận, gửi token đã đăng xuất
+Gửi giống lúc xem bình thường, chỉ khác là token này đã đăng xuất trước đó.
+* xem booking theo mã booking vừa nhận
+
+# xem các booking của phòng <mã phòng>, gửi token sai
+* khởi tạo request
+* với headers
+
+   |key   |value         |ghi chú  |
+   |------|--------------|---------|
+   |Cookie|token=saitoken|token sai|
+
+* với query params
+
+   |key   |value     |ghi chú |
+   |------|----------|--------|
+   |roomid|<mã phòng>|mã phòng|
+
+* gửi request "GET" đến "/api/booking/"
+
+# xem các booking của phòng <mã phòng>, gửi token đã đăng xuất
+Gửi giống lúc xem bình thường, chỉ khác là token này đã đăng xuất trước đó.
+* xem các booking của phòng <mã phòng>
+
+# kiểm tra mọi booking trong danh sách đều của phòng <mã phòng>, đủ thông tin, đúng kiểu dữ liệu
+* kiểm tra mọi phần tử của danh sách "$.bookings" thỏa các điều kiện trong bảng
+
+   |path                   |type  |expression|ghi chú                         |
+   |-----------------------|------|----------|--------------------------------|
+   |$.roomid               |number|<mã phòng>|mã phòng                        |
+   |$.bookingid            |number|not null  |mã booking                      |
+   |$.firstname            |string|not null  |tên                             |
+   |$.lastname             |string|not null  |họ                              |
+   |$.depositpaid          |bool  |not null  |đặt cọc                         |
+   |$.bookingdates.checkin |date  |not null  |ngày nhận phòng, dạng YYYY-MM-DD|
+   |$.bookingdates.checkout|date  |not null  |ngày trả phòng, dạng YYYY-MM-DD |
+
+# kiểm tra số booking trong danh sách bằng số khoảng ngày trong lịch phòng <mã phòng>
+* kiểm tra số phần tử của danh sách "$.bookings" bằng số khoảng ngày trong lịch cũ của phòng <mã phòng>
