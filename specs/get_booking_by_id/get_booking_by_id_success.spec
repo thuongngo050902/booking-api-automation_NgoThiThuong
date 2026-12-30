@@ -1,13 +1,11 @@
 # Xem booking thành công
 
+tags: api, get-booking-by-id, success
+
 Chỉ admin mới xem được booking của khách. Token là mã nhận được khi đăng nhập admin.
 Thông tin được so gồm phòng, tên, họ, đặt cọc, ngày nhận, ngày trả. Hệ thống không trả về email và số điện thoại nên không so được hai thông tin này.
 
-tags: get-booking-by-id
-
 ## Khi có token admin và booking tồn tại (TS054)
-
-tags: TS054, admin
 
 * đăng nhập admin
 * tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-13"

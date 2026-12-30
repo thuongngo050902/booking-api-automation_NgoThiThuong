@@ -1,5 +1,8 @@
-# Tạo booking thất bại (thông tin khách không hợp lệ)
+# Tạo booking thất bại
 
+tags: api, create-booking, guest, fail, R3, R4
+
+Nhóm: thông tin khách không hợp lệ.
 Quy tắc R3: tên, họ, email và số điện thoại bắt buộc và phải hợp lệ.
 Tên dài 3 đến 18 ký tự, họ 3 đến 30, số điện thoại 11 đến 21. Email phải đúng định dạng.
 Quy tắc R4: bị từ chối thì không có booking mới, lịch phòng giữ nguyên.
@@ -7,13 +10,9 @@ Status 400 nghĩa là thông tin gửi lên thiếu hoặc sai.
 Mỗi dòng trong bảng là một lần gửi, lần nào cũng phải đạt kết quả mong đợi.
 Thông tin không ghi trong bảng đều hợp lệ.
 
-tags: create-booking, R3, R4
-
 * ghi lại lịch phòng "1"
 
 ## Khi thiếu hoặc để trống tên (TS021)
-
-tags: TS021
 
 * tạo booking nhiều lần, mỗi lần chỉ đổi một field
 
@@ -28,8 +27,6 @@ tags: TS021
 
 ## Khi thiếu hoặc để trống họ (TS022)
 
-tags: TS022
-
 * tạo booking nhiều lần, mỗi lần chỉ đổi một field
 
    |field   |value    |trường hợp         |
@@ -42,8 +39,6 @@ tags: TS022
 * kiểm tra lịch phòng "1" giữ nguyên
 
 ## Khi thiếu hoặc để trống email (TS023)
-
-tags: TS023
 
 * tạo booking nhiều lần, mỗi lần chỉ đổi một field
 
@@ -58,8 +53,6 @@ tags: TS023
 
 ## Khi thiếu hoặc để trống số điện thoại (TS024)
 
-tags: TS024
-
 * tạo booking nhiều lần, mỗi lần chỉ đổi một field
 
    |field|value    |trường hợp                    |
@@ -72,8 +65,6 @@ tags: TS024
 * kiểm tra lịch phòng "1" giữ nguyên
 
 ## Khi tên, họ hoặc số điện thoại quá ngắn (TS025)
-
-tags: TS025
 
 * tạo booking nhiều lần, mỗi lần chỉ đổi một field
 
@@ -88,8 +79,6 @@ tags: TS025
 
 ## Khi tên, họ hoặc số điện thoại quá dài (TS026)
 
-tags: TS026
-
 * tạo booking nhiều lần, mỗi lần chỉ đổi một field
 
    |field    |value                          |trường hợp                |
@@ -102,8 +91,6 @@ tags: TS026
 * kiểm tra lịch phòng "1" giữ nguyên
 
 ## Khi email sai định dạng (TS027)
-
-tags: TS027
 
 * tạo booking nhiều lần, mỗi lần chỉ đổi một field
 

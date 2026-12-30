@@ -3,6 +3,7 @@ package booking.steps;
 import booking.support.RoomCalendar;
 import booking.support.ScenarioState;
 import booking.support.Stay;
+import com.thoughtworks.gauge.Gauge;
 import com.thoughtworks.gauge.Step;
 import com.thoughtworks.gauge.Table;
 
@@ -46,15 +47,16 @@ public class CalendarSteps {
 
     /**
      * So lịch trước và sau.
-     * Trang web dùng chung, người khác có thể đặt phòng ở ngày khác đúng lúc test chạy.
-     * Vì vậy cả lịch chỉ kiểm booking cũ còn đủ, còn những ngày scenario dùng thì phải khớp chính xác.
+     * Trang web dùng chung, người khác có thể đặt hoặc hủy phòng ở ngày khác đúng lúc test chạy.
+     * Vì vậy chỉ những ngày scenario dùng mới phải khớp chính xác, ngày khác bị mất booking thì ghi vào report.
      */
     private static void checkCalendarAdded(String room, List<Stay> added) {
         ScenarioState state = ScenarioState.current();
         List<Stay> before = state.calendarBefore.get(room);
         assertThat(before).as("lịch cũ của phòng %s, cần step \"ghi lại lịch phòng\" trước đó", room).isNotNull();
         List<Stay> after = RoomCalendar.parse(state.latestResponse());
-        assertThat(after).as("booking cũ của phòng %s phải còn đủ", room).containsAll(before);
+        before.stream().filter(stay -> !state.dates.isUsed(stay) && !after.contains(stay)).forEach(stay ->
+                Gauge.writeMessage("Phòng " + room + " mất booking " + stay + ", có thể do người khác hủy"));
 
         List<Stay> expected = new ArrayList<>(added);
         before.stream().filter(state.dates::isUsed).forEach(expected::add);

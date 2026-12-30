@@ -90,21 +90,34 @@ powershell -ExecutionPolicy Bypass -File .\run-tests.ps1
 Thêm vào cuối lệnh:
 
 - `-NoAdmin`: không dùng tài khoản admin.
-- `-Tags TS018`: chỉ chạy một scenario hoặc một nhóm, ví dụ `smoke`, `R2`.
+- `-Scenario TS018`: chỉ chạy một scenario.
+- `-Tags fail`: chỉ chạy một nhóm theo tag.
 
-Hai cách này ghi báo cáo vào `target/report`, không ghi đè báo cáo đầy đủ trong `reports/`.
+Ba cách này ghi báo cáo vào `target/report`, không ghi đè báo cáo đầy đủ trong `reports/`.
 
 Script hỏi tài khoản admin của trang web và chỉ dùng trong lần chạy đó. TS054, TS068, TS069 và phần tự xóa booking cần tài khoản này. Không có thì ba scenario được bỏ qua (Skipped) và booking đã tạo không được xóa.
 
-Trên macOS, Linux: khai báo biến môi trường `BOOKING_ADMIN_USERNAME`, `BOOKING_ADMIN_PASSWORD` rồi chạy `sh mvnw -q test-compile gauge:execute`. Chạy một nhóm: `gauge_reports_dir=target/report sh mvnw -q test-compile gauge:execute -Dtags=TS018`.
+Trên macOS, Linux: khai báo biến môi trường `BOOKING_ADMIN_USERNAME`, `BOOKING_ADMIN_PASSWORD` rồi chạy `sh mvnw -q test-compile gauge:execute`. Chạy một nhóm: `gauge_reports_dir=target/report sh mvnw -q test-compile gauge:execute -Dtags=fail`.
 
 Lệnh kết thúc bằng lỗi build khi có scenario Fail.
+
+Tag nằm ở một dòng dưới tên mỗi file spec, áp dụng cho mọi scenario trong file:
+
+| Tag | Nghĩa |
+|---|---|
+| `api` | Kiểm thử API |
+| `create-booking`, `get-room`, `get-booking-summary`, `get-booking-unavailable`, `get-booking-by-id`, `get-booking-by-room` | API được kiểm |
+| `integration` | Kiểm dữ liệu giữa nhiều API |
+| `success`, `fail` | Kết quả mong đợi: thành công hoặc bị từ chối |
+| `conflict`, `dates`, `guest`, `room` | Lý do bị từ chối: trùng lịch, thời gian lưu trú, thông tin khách, phòng không tồn tại |
+| `R1` đến `R4` | Quy tắc đặt phòng |
+| `smoke` | Scenario cơ bản, chạy trước để biết hệ thống còn hoạt động |
 
 ## Chạy lại nhiều lần
 
 - Ngày trong spec là ngày mẫu. Nếu đã có người đặt, mọi ngày trong scenario được dời cùng một số ngày sang khoảng còn trống. Scenario gửi nhiều lần thì mỗi lần dùng một khoảng trống khác. Ngày thật được ghi trong báo cáo.
 - Sau mỗi scenario, booking vừa tạo được xóa nếu có tài khoản admin.
-- Trang web dùng chung, nên bước kiểm tra lịch phòng bỏ qua booking mới của người khác ở ngày khác. Booking cũ của phòng vẫn phải còn đủ.
+- Trang web dùng chung, nên bước kiểm tra lịch phòng chỉ so những ngày scenario dùng. Ngày khác có booking bị mất thì báo cáo ghi lại, không tính là Fail, vì có thể do người khác hủy.
 - Trang web có lúc bị xóa dữ liệu hoặc trả 500. Scenario Fail mà không nằm trong bảng bug bên dưới thì đọc báo cáo và chạy lại scenario đó trước khi kết luận.
 
 ## Scenario Fail do bug của hệ thống
