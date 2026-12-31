@@ -44,7 +44,7 @@ tags: api, create-booking, dates, fail, R1, R4
 
 ## Khi ngày nhận phòng đã qua
 
-// Đề không ghi rõ, em hiểu là phải từ chối đặt phòng cho ngày đã qua.
+// Ngày đã qua thì không ở được nữa, nên hệ thống phải từ chối.
 // Nếu ngày này đã có người đặt thì bỏ qua scenario, vì không biết bị từ chối do ngày đã qua hay do trùng lịch.
 
 * bỏ qua scenario nếu phòng "1" đã có người đặt từ "2024-11-01" đến "2024-11-03"
