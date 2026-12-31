@@ -8,6 +8,7 @@ public record Stay(String checkin, String checkout) {
         return checkin.compareTo(other.checkout) < 0 && other.checkin.compareTo(checkout) < 0;
     }
 
+    /** Cách ghi khoảng ngày trong report. */
     @Override
     public String toString() {
         return checkin + " đến " + checkout;

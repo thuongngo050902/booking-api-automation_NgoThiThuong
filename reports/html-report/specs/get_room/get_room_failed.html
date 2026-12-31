@@ -32,13 +32,13 @@
    
   <div class="report_chart">
     <div class="chart">
-      <svg id="pie-chart" data-results="10,15,0" data-total="25">
+      <svg id="pie-chart" data-results="12,15,0" data-total="27">
         <path class="status failed" />
-        <path class="shadow failed" data-status="failed"><title>Failed: 10/25</title></path>
+        <path class="shadow failed" data-status="failed"><title>Failed: 12/27</title></path>
         <path class="status passed" />
-        <path class="shadow passed" data-status="passed"><title>Passed: 15/25</title></path>
+        <path class="shadow passed" data-status="passed"><title>Passed: 15/27</title></path>
         <path class="status skipped" />
-        <path class="shadow skipped" data-status="skipped"><title>Skipped: 0/25</title></path>
+        <path class="shadow skipped" data-status="skipped"><title>Skipped: 0/27</title></path>
       </svg>
     </div>
   </div>
@@ -46,15 +46,15 @@
    
   <div class="report_test-results">
     <div class="report_test-result specs">
-        <div class="total-specs" title="Filter all specs"><span class="txt">Total specs</span><span class="value">25</span></div>
-        <div class="fail spec-filter" data-status="failed" title="Filter failed specs"><span class="value">10</span></div>
+        <div class="total-specs" title="Filter all specs"><span class="txt">Total specs</span><span class="value">27</span></div>
+        <div class="fail spec-filter" data-status="failed" title="Filter failed specs"><span class="value">12</span></div>
         <div class="pass spec-filter" data-status="passed" title="Filter passed specs"><span class="value">15</span></div>
         <div class="skip spec-filter" data-status="skipped" title="Filter skipped specs"><span class="value">0</span></div>
     </div>
     <div class="report_test-result scenarios">
-        <div class="total-scenarios"><span class="txt">Total scenario</span><span class="value">79</span></div>
-        <div class="fail scenario-stats" data-status="failed"><span class="value">18</span></div>
-        <div class="pass scenario-stats" data-status="passed"><span class="value">61</span></div>
+        <div class="total-scenarios"><span class="txt">Total scenario</span><span class="value">83</span></div>
+        <div class="fail scenario-stats" data-status="failed"><span class="value">20</span></div>
+        <div class="pass scenario-stats" data-status="passed"><span class="value">63</span></div>
         <div class="skip scenario-stats" data-status="skipped"><span class="value">0</span></div>
     </div>
   </div>
@@ -69,15 +69,15 @@
     
     <li>
       <label>Success Rate </label>
-      <span>60%</span>
+      <span>55%</span>
     </li>
     <li>
       <label>Total Time </label>
-      <span>00:03:16</span>
+      <span>00:03:35</span>
     </li>
     <li>
       <label>Generated On </label>
-      <span>Dec 30, 2026 at 2:27pm</span>
+      <span>Dec 31, 2026 at 8:05am</span>
     </li>
   </ul>
 
@@ -114,6 +114,69 @@
       <div id="listOfSpecifications">
         <ul id="scenarios" class="spec-list">
         
+          <a href="../get_booking_unavailable/get_booking_unavailable_failed.html">
+            
+              <li class="failed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt thất bại</span>
+              <span id="time" class="time">00:00:06</span>
+            </li>
+          </a>
+          
+          <a href="../create_booking/create_booking_failed_with_invalid_dates.html">
+            
+              <li class="failed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại (ngày không hợp lệ)</span>
+              <span id="time" class="time">00:00:17</span>
+            </li>
+          </a>
+          
+          <a href="../integration/booking_flow_failed.html">
+            
+              <li class="failed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại và không lưu booking nào</span>
+              <span id="time" class="time">00:00:04</span>
+            </li>
+          </a>
+          
+          <a href="../create_booking/create_booking_failed_with_room_not_found.html">
+            
+              <li class="failed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại (phòng không tồn tại)</span>
+              <span id="time" class="time">00:00:02</span>
+            </li>
+          </a>
+          
+          <a href="../create_booking/create_booking_failed_with_date_conflict.html">
+            
+              <li class="failed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại (trùng lịch)</span>
+              <span id="time" class="time">00:00:25</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_by_room/get_booking_by_room_failed.html">
+            
+              <li class="failed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Xem booking của phòng thất bại</span>
+              <span id="time" class="time">00:00:02</span>
+            </li>
+          </a>
+          
+          <a href="../create_booking/validation_request_body.html">
+            
+              <li class="failed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại (body không hợp lệ)</span>
+              <span id="time" class="time">00:00:18</span>
+            </li>
+          </a>
+          
           <a href="get_room_failed.html" aria-current="page">
             
               <li class="failed spec-name selected">
@@ -123,75 +186,12 @@
             </li>
           </a>
           
-          <a href="../get_booking_unavailable/get_booking_unavailable_success.html">
-            
-              <li class="failed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt thấy phòng 1</span>
-              <span id="time" class="time">00:00:11</span>
-            </li>
-          </a>
-          
-          <a href="../integration/booking_flow_failed.html">
-            
-              <li class="failed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại và không lưu booking nào</span>
-              <span id="time" class="time">00:00:02</span>
-            </li>
-          </a>
-          
-          <a href="../create_booking/create_booking_failed_with_invalid_dates.html">
-            
-              <li class="failed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
-              <span id="time" class="time">00:00:15</span>
-            </li>
-          </a>
-          
-          <a href="../create_booking/create_booking_failed_with_room_not_found.html">
-            
-              <li class="failed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
-              <span id="time" class="time">00:00:02</span>
-            </li>
-          </a>
-          
-          <a href="../create_booking/validation_request_body.html">
-            
-              <li class="failed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
-              <span id="time" class="time">00:00:17</span>
-            </li>
-          </a>
-          
-          <a href="../get_booking_unavailable/get_booking_unavailable_failed.html">
-            
-              <li class="failed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt thất bại</span>
-              <span id="time" class="time">00:00:05</span>
-            </li>
-          </a>
-          
           <a href="../create_booking/create_booking_success_beside_old_booking.html">
             
               <li class="failed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Tạo booking thành công</span>
-              <span id="time" class="time">00:00:08</span>
-            </li>
-          </a>
-          
-          <a href="../create_booking/create_booking_failed_with_date_conflict.html">
-            
-              <li class="failed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
-              <span id="time" class="time">00:00:23</span>
+              <span id="scenarioName" class="scenarioname">Tạo booking thành công (sát ngày booking cũ)</span>
+              <span id="time" class="time">00:00:09</span>
             </li>
           </a>
           
@@ -199,35 +199,53 @@
             
               <li class="failed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
-              <span id="time" class="time">00:00:23</span>
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại (thông tin khách không hợp lệ)</span>
+              <span id="time" class="time">00:00:26</span>
             </li>
           </a>
           
-          <a href="../get_booking_by_room/get_booking_by_room_success.html">
+          <a href="../get_booking_unavailable/get_booking_unavailable_success.html">
             
-              <li class="passed spec-name">
+              <li class="failed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Xem booking của phòng thành công</span>
-              <span id="time" class="time">00:00:02</span>
-            </li>
-          </a>
-          
-          <a href="../create_booking/validation_request_header.html">
-            
-              <li class="passed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
-              <span id="time" class="time">00:00:03</span>
+              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt thấy phòng 1</span>
+              <span id="time" class="time">00:00:13</span>
             </li>
           </a>
           
           <a href="../get_booking_summary/get_booking_summary_failed.html">
             
-              <li class="passed spec-name">
+              <li class="failed spec-name">
             
               <span id="scenarioName" class="scenarioname">Tra cứu lịch phòng thất bại</span>
               <span id="time" class="time">00:00:01</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_unavailable/get_booking_unavailable_success_beside_old_booking.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt không thấy phòng 1</span>
+              <span id="time" class="time">00:00:05</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_by_room/get_booking_by_room_success_no_booking.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Xem booking của phòng không thấy booking nào</span>
+              <span id="time" class="time">00:00:00</span>
+            </li>
+          </a>
+          
+          <a href="../integration/booking_flow_failed_room_taken.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại (khách khác vừa đặt)</span>
+              <span id="time" class="time">00:00:03</span>
             </li>
           </a>
           
@@ -240,12 +258,12 @@
             </li>
           </a>
           
-          <a href="../get_booking_by_id/get_booking_by_id_failed.html">
+          <a href="../integration/booking_flow.html">
             
               <li class="passed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Xem booking thất bại</span>
-              <span id="time" class="time">00:00:09</span>
+              <span id="scenarioName" class="scenarioname">Integration test: dữ liệu khớp giữa các API</span>
+              <span id="time" class="time">00:00:18</span>
             </li>
           </a>
           
@@ -254,25 +272,7 @@
               <li class="passed spec-name">
             
               <span id="scenarioName" class="scenarioname">Tạo booking thành công</span>
-              <span id="time" class="time">00:00:16</span>
-            </li>
-          </a>
-          
-          <a href="../get_booking_unavailable/get_booking_unavailable_success_no_room.html">
-            
-              <li class="passed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt không thấy phòng nào</span>
-              <span id="time" class="time">00:00:01</span>
-            </li>
-          </a>
-          
-          <a href="../get_booking_by_room/get_booking_all_rooms_success.html">
-            
-              <li class="passed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Xem booking của tất cả phòng thành công</span>
-              <span id="time" class="time">00:00:03</span>
+              <span id="time" class="time">00:00:18</span>
             </li>
           </a>
           
@@ -285,30 +285,66 @@
             </li>
           </a>
           
-          <a href="../integration/booking_flow.html">
+          <a href="../get_booking_summary/get_booking_summary_success_no_booking.html">
             
               <li class="passed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Integration test: dữ liệu khớp giữa các API</span>
-              <span id="time" class="time">00:00:15</span>
+              <span id="scenarioName" class="scenarioname">Tra cứu lịch phòng không thấy ngày nào được đặt</span>
+              <span id="time" class="time">00:00:00</span>
             </li>
           </a>
           
-          <a href="../get_booking_unavailable/get_booking_unavailable_success_beside_old_booking.html">
+          <a href="../get_booking_by_id/get_booking_by_id_failed.html">
             
               <li class="passed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt không thấy phòng 1</span>
+              <span id="scenarioName" class="scenarioname">Xem booking thất bại</span>
+              <span id="time" class="time">00:00:09</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_by_room/get_booking_all_rooms_success.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Xem booking của tất cả phòng thành công</span>
+              <span id="time" class="time">00:00:03</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_summary/get_booking_summary_success.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tra cứu lịch phòng thành công</span>
+              <span id="time" class="time">00:00:02</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_by_room/get_booking_by_room_success.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Xem booking của phòng thành công</span>
+              <span id="time" class="time">00:00:03</span>
+            </li>
+          </a>
+          
+          <a href="../create_booking/validation_request_header.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại (sai Content-Type hoặc method)</span>
               <span id="time" class="time">00:00:04</span>
             </li>
           </a>
           
-          <a href="../integration/booking_flow_failed_room_taken.html">
+          <a href="../get_booking_unavailable/get_booking_unavailable_success_no_room.html">
             
               <li class="passed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
-              <span id="time" class="time">00:00:02</span>
+              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt không thấy phòng nào</span>
+              <span id="time" class="time">00:00:01</span>
             </li>
           </a>
           
@@ -318,24 +354,6 @@
             
               <span id="scenarioName" class="scenarioname">Xem booking thành công</span>
               <span id="time" class="time">00:00:02</span>
-            </li>
-          </a>
-          
-          <a href="../get_booking_by_room/get_booking_by_room_failed.html">
-            
-              <li class="passed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Xem booking của phòng thất bại</span>
-              <span id="time" class="time">00:00:02</span>
-            </li>
-          </a>
-          
-          <a href="../get_booking_summary/get_booking_summary_success.html">
-            
-              <li class="passed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tra cứu lịch phòng thành công</span>
-              <span id="time" class="time">00:00:01</span>
             </li>
           </a>
           
@@ -399,7 +417,10 @@
     <div class="content">
     
   
-  <span><p>Phòng 999999 không có trong hệ thống.</p>
+  <span><p>// Phòng 999999 không có trong hệ thống.
+// Mã phòng là một phần của URL (/api/room/1), nên mã viết sai cũng là không tìm thấy phòng.
+// Theo source code, chỉ mã abc và -1 có kèm thông báo lỗi, các mã khác thì không.
+// Status 404: không tìm thấy phòng. Status 405: gửi sai method.</p>
 </span>
   
   
@@ -438,7 +459,8 @@
   
     
   
-    <span></span>
+    <span><p>// BUG-08: tra cứu phòng 999999 bị lỗi 500.</p>
+</span>
   
 
   
@@ -623,7 +645,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p>GET /api/room/999999 → HTTP 500</p>
+        <div class="step-message"><p><code>GET /api/room/999999 → HTTP 500 {&#34;timestamp&#34;:&#34;2026-12-31T01:08:57.116Z&#34;,&#34;status&#34;:500,&#34;error&#34;:&#34;Internal Server Error&#34;,&#34;path&#34;:&#34;/room/999999&#34;}</code></p>
  </div>
       </div>
     </div>
@@ -703,9 +725,9 @@
     <div class="exception-container">
       <div class="exception">
         <h4 class="error-message">
-          <pre>org.assertj.core.api.SoftAssertionError: <br/>The following assertion failed:<br/>1) [response: GET /api/room/999999 → HTTP 500 {&#34;timestamp&#34;:&#34;2026-12-30T07:30:01.710Z&#34;,&#34;status&#34;:500,&#34;error&#34;:&#34;Internal Server Error&#34;,&#34;path&#34;:&#34;/room/999999&#34;}] <br/>expected: 404<br/> but was: 500<br/>at CheckSteps.lambda$0(CheckSteps.java:32)<br/></pre>
+          <pre>Đúng ra status 404. Thực tế status 500.</pre>
         </h4>
-        <pre class="stacktrace">org.assertj.core.api.SoftAssertionError: <br/>The following assertion failed:<br/>1) [response: GET /api/room/999999 → HTTP 500 {&#34;timestamp&#34;:&#34;2026-12-30T07:30:01.710Z&#34;,&#34;status&#34;:500,&#34;error&#34;:&#34;Internal Server Error&#34;,&#34;path&#34;:&#34;/room/999999&#34;}] <br/>expected: 404<br/> but was: 500<br/>at CheckSteps.lambda$0(CheckSteps.java:32)<br/><br/>	at org.assertj.core.error.AssertionErrorCreator.multipleSoftAssertionsError(AssertionErrorCreator.java:102)<br/>	at org.assertj.core.api.AbstractSoftAssertions.assertAll(AbstractSoftAssertions.java:41)<br/>	at org.assertj.core.api.AbstractSoftAssertions.assertAll(AbstractSoftAssertions.java:46)<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:193)<br/>	at booking.steps.CheckSteps.checkStatus(CheckSteps.java:30)<br/>	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)<br/>	at java.base/java.lang.reflect.Method.invoke(Method.java:565)<br/>	at com.thoughtworks.gauge.execution.MethodExecutor.execute(MethodExecutor.java:31)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.executeStepMethod(StepExecutionStage.java:66)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.executeStep(StepExecutionStage.java:59)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.execute(StepExecutionStage.java:41)<br/>	at com.thoughtworks.gauge.execution.ExecutionPipeline.start(ExecutionPipeline.java:19)<br/>	at com.thoughtworks.gauge.processor.ExecuteStepProcessor.process(ExecuteStepProcessor.java:40)<br/>	at com.thoughtworks.gauge.RunnerServiceHandler.lambda$executeStep$7(RunnerServiceHandler.java:166)<br/>	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)<br/>	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)<br/>	at java.base/java.lang.Thread.run(Thread.java:1474)<br/></pre>
+        <pre class="stacktrace">Đúng ra status 404. Thực tế status 500.<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:235)<br/>	at booking.steps.CheckSteps.checkStatus(CheckSteps.java:29)<br/></pre>
       </div>
       
         
@@ -763,7 +785,7 @@
   
     
       <span>
-        kiểm tra chỉ có thông báo lỗi, không có thông tin phòng
+        kiểm tra không có thông tin phòng
       </span>
     
   
@@ -803,84 +825,7 @@
   
     
       <span>
-        kiểm tra header 
-      </span>
-    
-  
-    
-      <span class="parameter">"Content-Type"</span>
-    
-  
-    
-      <span>
-         chứa 
-      </span>
-    
-  
-    
-      <span class="parameter">"application/json"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        kiểm tra body response thỏa các điều kiện trong bảng 
+        kiểm tra body response đúng với các điều kiện trong bảng 
       </span>
     
   
@@ -892,8 +837,6 @@
     <th>path</th><th>type</th><th>expression</th><th>ghi chú</th>
   </tr>
   <tbody>
-    
-    <tr><td>$.error</td><td>string</td><td>not empty</td><td>nội dung báo lỗi</td></tr>
     
     <tr><td>$.roomid</td><td>any</td><td>not exist</td><td>mã phòng</td></tr>
     
@@ -987,7 +930,8 @@
   
     
   
-    <span></span>
+    <span><p>// BUG-08: tra cứu phòng 0 bị lỗi 500.</p>
+</span>
   
 
   
@@ -1172,7 +1116,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p>GET /api/room/abc → HTTP 404</p>
+        <div class="step-message"><p><code>GET /api/room/abc → HTTP 404 {&#34;timestamp&#34;:&#34;2026-12-31T01:08:57.376Z&#34;,&#34;status&#34;:404,&#34;error&#34;:&#34;Not Found&#34;,&#34;path&#34;:&#34;/room/abc&#34;}</code></p>
  </div>
       </div>
     </div>
@@ -1294,7 +1238,7 @@
   
     
       <span>
-        kiểm tra chỉ có thông báo lỗi, không có thông tin phòng
+        kiểm tra có thông báo lỗi
       </span>
     
   
@@ -1411,7 +1355,7 @@
   
     
       <span>
-        kiểm tra body response thỏa các điều kiện trong bảng 
+        kiểm tra body response đúng với các điều kiện trong bảng 
       </span>
     
   
@@ -1424,7 +1368,123 @@
   </tr>
   <tbody>
     
-    <tr><td>$.error</td><td>string</td><td>not empty</td><td>nội dung báo lỗi</td></tr>
+    <tr><td>$.error</td><td>string</td><td>not empty</td><td>tên lỗi</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        kiểm tra không có thông tin phòng
+      </span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra body response đúng với các điều kiện trong bảng 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>path</th><th>type</th><th>expression</th><th>ghi chú</th>
+  </tr>
+  <tbody>
     
     <tr><td>$.roomid</td><td>any</td><td>not exist</td><td>mã phòng</td></tr>
     
@@ -1655,7 +1715,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p>GET /api/room/0 → HTTP 500</p>
+        <div class="step-message"><p><code>GET /api/room/0 → HTTP 500 {&#34;timestamp&#34;:&#34;2026-12-31T01:08:57.612Z&#34;,&#34;status&#34;:500,&#34;error&#34;:&#34;Internal Server Error&#34;,&#34;path&#34;:&#34;/room/0&#34;}</code></p>
  </div>
       </div>
     </div>
@@ -1735,9 +1795,9 @@
     <div class="exception-container">
       <div class="exception">
         <h4 class="error-message">
-          <pre>org.assertj.core.api.SoftAssertionError: <br/>The following assertion failed:<br/>1) [response: GET /api/room/0 → HTTP 500 {&#34;timestamp&#34;:&#34;2026-12-30T07:30:02.303Z&#34;,&#34;status&#34;:500,&#34;error&#34;:&#34;Internal Server Error&#34;,&#34;path&#34;:&#34;/room/0&#34;}] <br/>expected: 404<br/> but was: 500<br/>at CheckSteps.lambda$0(CheckSteps.java:32)<br/></pre>
+          <pre>Đúng ra status 404. Thực tế status 500.</pre>
         </h4>
-        <pre class="stacktrace">org.assertj.core.api.SoftAssertionError: <br/>The following assertion failed:<br/>1) [response: GET /api/room/0 → HTTP 500 {&#34;timestamp&#34;:&#34;2026-12-30T07:30:02.303Z&#34;,&#34;status&#34;:500,&#34;error&#34;:&#34;Internal Server Error&#34;,&#34;path&#34;:&#34;/room/0&#34;}] <br/>expected: 404<br/> but was: 500<br/>at CheckSteps.lambda$0(CheckSteps.java:32)<br/><br/>	at org.assertj.core.error.AssertionErrorCreator.multipleSoftAssertionsError(AssertionErrorCreator.java:102)<br/>	at org.assertj.core.api.AbstractSoftAssertions.assertAll(AbstractSoftAssertions.java:41)<br/>	at org.assertj.core.api.AbstractSoftAssertions.assertAll(AbstractSoftAssertions.java:46)<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:193)<br/>	at booking.steps.CheckSteps.checkStatus(CheckSteps.java:30)<br/>	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)<br/>	at java.base/java.lang.reflect.Method.invoke(Method.java:565)<br/>	at com.thoughtworks.gauge.execution.MethodExecutor.execute(MethodExecutor.java:31)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.executeStepMethod(StepExecutionStage.java:66)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.executeStep(StepExecutionStage.java:59)<br/>	at com.thoughtworks.gauge.execution.StepExecutionStage.execute(StepExecutionStage.java:41)<br/>	at com.thoughtworks.gauge.execution.ExecutionPipeline.start(ExecutionPipeline.java:19)<br/>	at com.thoughtworks.gauge.processor.ExecuteStepProcessor.process(ExecuteStepProcessor.java:40)<br/>	at com.thoughtworks.gauge.RunnerServiceHandler.lambda$executeStep$7(RunnerServiceHandler.java:166)<br/>	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1090)<br/>	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:614)<br/>	at java.base/java.lang.Thread.run(Thread.java:1474)<br/></pre>
+        <pre class="stacktrace">Đúng ra status 404. Thực tế status 500.<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:235)<br/>	at booking.steps.CheckSteps.checkStatus(CheckSteps.java:29)<br/></pre>
       </div>
       
         
@@ -1795,7 +1855,7 @@
   
     
       <span>
-        kiểm tra chỉ có thông báo lỗi, không có thông tin phòng
+        kiểm tra không có thông tin phòng
       </span>
     
   
@@ -1835,84 +1895,7 @@
   
     
       <span>
-        kiểm tra header 
-      </span>
-    
-  
-    
-      <span class="parameter">"Content-Type"</span>
-    
-  
-    
-      <span>
-         chứa 
-      </span>
-    
-  
-    
-      <span class="parameter">"application/json"</span>
-    
-  
-  </div>
-
-  
-    
-    
-  
-
-    
-    
-  
-
-  
-  
-  
-  
-
-  
-  
-
-  
-	</li></ul></div></div>
-  
-    
-  
-
-  
-
-  
-    
-  
-    
-  
-  <div class="step">
-  
-  
-    <h5 class="execution-time">
-      <span class="time">Execution Time : 00:00:00</span>
-    </h5>
-  
-  <div class="step-info passed">
-  
-  <ul>
-    <li class="step">
-      <div class="step-txt">
-
-
-  
-  
-
-  
-  
-
-  
-
-  
-  
-  
-    
-      <span>
-        kiểm tra body response thỏa các điều kiện trong bảng 
+        kiểm tra body response đúng với các điều kiện trong bảng 
       </span>
     
   
@@ -1924,8 +1907,6 @@
     <th>path</th><th>type</th><th>expression</th><th>ghi chú</th>
   </tr>
   <tbody>
-    
-    <tr><td>$.error</td><td>string</td><td>not empty</td><td>nội dung báo lỗi</td></tr>
     
     <tr><td>$.roomid</td><td>any</td><td>not exist</td><td>mã phòng</td></tr>
     
@@ -2156,7 +2137,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p>GET /api/room/-1 → HTTP 404</p>
+        <div class="step-message"><p><code>GET /api/room/-1 → HTTP 404 {&#34;timestamp&#34;:&#34;2026-12-31T01:08:57.852Z&#34;,&#34;status&#34;:404,&#34;error&#34;:&#34;Not Found&#34;,&#34;path&#34;:&#34;/room/-1&#34;}</code></p>
  </div>
       </div>
     </div>
@@ -2278,7 +2259,7 @@
   
     
       <span>
-        kiểm tra chỉ có thông báo lỗi, không có thông tin phòng
+        kiểm tra có thông báo lỗi
       </span>
     
   
@@ -2395,7 +2376,7 @@
   
     
       <span>
-        kiểm tra body response thỏa các điều kiện trong bảng 
+        kiểm tra body response đúng với các điều kiện trong bảng 
       </span>
     
   
@@ -2408,7 +2389,123 @@
   </tr>
   <tbody>
     
-    <tr><td>$.error</td><td>string</td><td>not empty</td><td>nội dung báo lỗi</td></tr>
+    <tr><td>$.error</td><td>string</td><td>not empty</td><td>tên lỗi</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        kiểm tra không có thông tin phòng
+      </span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra body response đúng với các điều kiện trong bảng 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>path</th><th>type</th><th>expression</th><th>ghi chú</th>
+  </tr>
+  <tbody>
     
     <tr><td>$.roomid</td><td>any</td><td>not exist</td><td>mã phòng</td></tr>
     
@@ -2687,10 +2784,195 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p>GET /api/room/1 → HTTP 200</p>
+        <div class="step-message"><p><code>GET /api/room/1 → HTTP 200 {&#34;accessible&#34;:true,&#34;description&#34;:&#34;Aenean porttitor mauris sit amet lacinia molestie. In posuere accumsan aliquet. Maecenas sit amet nisl massa. Interdum et malesuada fames ac ante.&#34;,&#34;features&#34;:[&#34;TV&#34;,&#34;WiFi&#34;,&#34;Safe&#34;],&#34;image&#34;:&#34;/images/room1.jpg&#34;,&#34;roomName&#34;:&#34;101&#34;,&#34;roomPrice&#34;:100,&#34;roomid&#34;:1,&#34;type&#34;:&#34;Single&#34;}</code></p>
  </div>
       </div>
     </div>
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        kiểm tra kết quả tra cứu thành công với status 
+      </span>
+    
+  
+    
+      <span class="parameter">"200"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra status bằng 
+      </span>
+    
+  
+    
+      <span class="parameter">"200"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra header 
+      </span>
+    
+  
+    
+      <span class="parameter">"Content-Type"</span>
+    
+  
+    
+      <span>
+         chứa 
+      </span>
+    
+  
+    
+      <span class="parameter">"application/json"</span>
+    
+  
+  </div>
+
+  
+    
+    
   
 
     
@@ -2856,8 +3138,12 @@
   
     
       <span>
-        , gửi sai method POST
+        , gửi sai method 
       </span>
+    
+  
+    
+      <span class="parameter">"POST"</span>
     
   
   </div>
@@ -3010,7 +3296,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p>POST /api/room/1 → HTTP 405</p>
+        <div class="step-message"><p><code>POST /api/room/1 → HTTP 405 {&#34;timestamp&#34;:&#34;2026-12-31T01:08:58.332Z&#34;,&#34;status&#34;:405,&#34;error&#34;:&#34;Method Not Allowed&#34;,&#34;path&#34;:&#34;/room/1&#34;}</code></p>
  </div>
       </div>
     </div>
@@ -3105,6 +3391,201 @@
   
     
   
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        kiểm tra có thông báo lỗi
+      </span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra header 
+      </span>
+    
+  
+    
+      <span class="parameter">"Content-Type"</span>
+    
+  
+    
+      <span>
+         chứa 
+      </span>
+    
+  
+    
+      <span class="parameter">"application/json"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra body response đúng với các điều kiện trong bảng 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>path</th><th>type</th><th>expression</th><th>ghi chú</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>$.error</td><td>string</td><td>not empty</td><td>tên lỗi</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
 
   
 
@@ -3332,7 +3813,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p>GET /api/room/1 → HTTP 200</p>
+        <div class="step-message"><p><code>GET /api/room/1 → HTTP 200 {&#34;accessible&#34;:true,&#34;description&#34;:&#34;Aenean porttitor mauris sit amet lacinia molestie. In posuere accumsan aliquet. Maecenas sit amet nisl massa. Interdum et malesuada fames ac ante.&#34;,&#34;features&#34;:[&#34;TV&#34;,&#34;WiFi&#34;,&#34;Safe&#34;],&#34;image&#34;:&#34;/images/room1.jpg&#34;,&#34;roomName&#34;:&#34;101&#34;,&#34;roomPrice&#34;:100,&#34;roomid&#34;:1,&#34;type&#34;:&#34;Single&#34;}</code></p>
  </div>
       </div>
     </div>

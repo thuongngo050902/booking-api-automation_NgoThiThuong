@@ -1,190 +1,103 @@
-# Kiểm thử tự động API đặt phòng khách sạn
+# Automation test API đặt phòng khách sạn
 
-Bài tập tuần 4, Automation Testing bằng Gauge và Java.
-Hệ thống được kiểm thử: https://automationintesting.online
-
-## Phạm vi kiểm thử
-
-Em chọn API Automation Testing. Từ 91 Test Scenario của tuần 3, em tự động hóa 79 scenario:
-
-| Nhóm | Scenario | Số lượng |
-|---|---|---|
-| Tra cứu phòng | TS001, TS002, TS003, TS077 | 4 |
-| Tra cứu lịch phòng | TS004, TS006, TS080 | 3 |
-| Tra cứu phòng đã được đặt | TS007 đến TS015, TS081 đến TS084 | 13 |
-| Tạo booking thành công | TS018, TS019, TS020, TS028, TS031, TS032, TS042, TS043, TS044, TS085 | 10 |
-| Tạo booking thất bại vì thông tin khách | TS021 đến TS027, TS086 | 8 |
-| Tạo booking thất bại vì ngày nhận phòng, ngày trả phòng | TS033 đến TS038, TS088 | 7 |
-| Tạo booking thất bại vì trùng với booking cũ | TS045 đến TS049, TS089, TS090 | 7 |
-| Tạo booking thất bại vì phòng không tồn tại | TS039 | 1 |
-| Tạo booking thất bại vì body, Content-Type hoặc method | TS029, TS030, TS040, TS041, TS050 đến TS053, TS087 | 9 |
-| Xem booking theo mã booking | TS054 đến TS057, TS091, TS092 | 6 |
-| Xem booking của phòng | TS058, TS060, TS061, TS093 | 4 |
-| Dữ liệu khớp giữa các API | TS068 đến TS072, TS097, TS098 | 7 |
-
-Em chọn scenario có kết quả mong đợi rõ ràng, tự chuẩn bị được dữ liệu và chạy lại được nhiều lần. 79 scenario này phủ đủ 6 API và 4 quy tắc đặt phòng bên dưới.
-
-12 scenario chưa tự động hóa:
-
-| Scenario | Lý do |
-|---|---|
-| TS016, TS017, TS078, TS079, TS094, TS095 | Đề và Swagger chưa quy định kết quả mong đợi |
-| TS005, TS059 | Cần phòng chưa có ai đặt, nhưng cả 3 phòng trên trang đều đã có booking của người khác |
-| TS073, TS074, TS075 | Phần gọi API giống TS027, TS037, TS045. Phần khác là kiểm database, em không có quyền truy cập |
-| TS076 | Hai khách đặt cùng lúc: hai request có thể tới lệch nhau, nên Pass vẫn chưa chứng minh được hệ thống xử lý đúng |
-
-TS001, TS002... là mã scenario ở bài tuần 3. Spec không ghi mã này, muốn biết mã nào là scenario nào thì xem [docs/test-scenarios.md](docs/test-scenarios.md): đủ 91 scenario, kết quả và file spec của từng cái.
-
-Quy tắc đặt phòng:
-
-- R1: ngày nhận phòng và ngày trả phòng bắt buộc, ngày trả phòng phải sau ngày nhận phòng và không tính là một đêm
-- R2: phòng phải tồn tại, và không nhận hai booking có chung đêm ở
-- R3: tên, họ, email và số điện thoại bắt buộc và phải hợp lệ
-- R4: đặt thành công thì thông tin được lưu đúng, lịch phòng có thêm những ngày vừa đặt; bị từ chối thì không có booking mới, lịch phòng giữ nguyên
-
-Status dùng trong các spec. Swagger chỉ mô tả mã 200. Các mã còn lại lấy theo source code của hệ thống như bài tuần 3. Chỗ nào source code không xử lý, như TS038, TS039, TS098, thì chọn theo nghĩa của mã trong chuẩn HTTP:
-
-- 200, 201: thành công, 201 là đã tạo booking
-- 400: thông tin gửi lên thiếu hoặc sai
-- 403: không có quyền xem
-- 404: không tìm thấy phòng hoặc booking
-- 405: gửi sai method
-- 409: trùng lịch, hoặc ngày trả phòng không sau ngày nhận phòng, hoặc ngày nhận phòng đã qua
-- 415: gửi sai Content-Type
-
-## Giới hạn
-
-- TS068, TS097, TS098: chưa đối chiếu database vì em không có quyền truy cập, chỉ kiểm qua API.
-- TS056, TS061: tuần 3 dùng token đã hết hạn. Ở đây dùng token đã đăng xuất để không phải chờ hết hạn.
-- TS015: chỉ kiểm mã lỗi thuộc nhóm 4xx, vì Swagger không ghi mã cụ thể khi ngày sai định dạng.
-- TS038: đề không ghi rõ ngày nhận phòng đã qua thì xử lý thế nào. Em lấy theo thực tế là phải từ chối.
-- API không trả về email và số điện thoại, nên hai thông tin này không so được sau khi đặt.
+Bài tập tuần 4, Automation Testing bằng Gauge và Java. Phạm vi: API.
+Hệ thống được test: https://automationintesting.online
 
 ## Kết quả
 
-Chạy đủ 79 scenario ngày 30/12/2026: **61 Pass, 18 Fail, 0 Skipped**.
+**Kết luận: chưa nên release**, vì còn 5 bug sai yêu cầu đặt phòng của đề (BUG-01 đến BUG-05).
 
-18 scenario Fail do 11 bug của hệ thống, xem [danh sách bug](#scenario-fail-do-bug-của-hệ-thống). Báo cáo Gauge: tải repo về rồi mở `reports/html-report/index.html`. Số "Success Rate" trong báo cáo tính theo file spec, một file có một scenario Fail thì cả file tính là Fail.
+Tự động hóa **83/91** Test Scenario của tuần 3. Chạy đủ ngày 31/12/2026: **63 Pass (75.9%), 20 Fail (24.1%), 0 Skipped**. TS078 và TS095 mới chạy mã phòng `abc`, chưa chạy mã 0 và -1.
 
-## Cấu trúc
+| API | Thư mục trong `specs/` | Scenario | Pass | Fail | % Pass |
+|---|---|---|---|---|---|
+| Tra cứu phòng: `GET /api/room/{roomid}` | `get_room` | 4 | 2 | 2 | 50% |
+| Tra cứu lịch phòng: `GET /api/booking/summary` | `get_booking_summary` | 5 | 4 | 1 | 80% |
+| Tra cứu phòng đã được đặt: `GET /api/booking/unavailable` | `get_booking_unavailable` | 13 | 8 | 5 | 62% |
+| Tạo booking: `POST /api/booking/` | `create_booking` | 42 | 32 | 10 | 76% |
+| Xem booking theo mã: `GET /api/booking/{bookingid}` | `get_booking_by_id` | 6 | 6 | 0 | 100% |
+| Xem booking của phòng: `GET /api/booking/?roomid=` | `get_booking_by_room` | 6 | 5 | 1 | 83% |
+| Dữ liệu khớp giữa các API | `integration` | 7 | 6 | 1 | 86% |
+
+| Báo cáo | Dùng để |
+|---|---|
+| [docs/test-report.md](docs/test-report.md) | **Đọc file này trước.** Kết luận, danh sách bug, kết quả thực tế của từng scenario, và cách tái hiện từng bug |
+| `reports/html-report/index.html` | Báo cáo do Gauge sinh ra, làm bằng chứng cho lần chạy. Tải repo về rồi mở |
+
+Trong báo cáo Gauge, màu đỏ là Fail và màu xanh là Pass. Scenario tên "… thất bại" màu xanh nghĩa là hệ thống từ chối đúng. "Success Rate" ở trang đầu tính theo số file spec, không theo số scenario.
+
+## Bug tìm thấy
+
+20 scenario Fail do 12 bug của hệ thống. Em giữ nguyên kết quả mong đợi, không sửa để test Pass.
+
+| Bug | Hệ thống đang làm sai | Đúng ra |
+|---|---|---|
+| [BUG-01](docs/test-report.md#bug-01) | Đặt trùng lịch được khi gửi kèm mã booking của booking cũ | 409, không tạo booking |
+| [BUG-02](docs/test-report.md#bug-02) | Đặt được phòng không tồn tại | 404, không tạo booking |
+| [BUG-03](docs/test-report.md#bug-03) | Tra cứu bị sót phòng đã được đặt khi ngày tra cứu chỉ trùng một phần booking | 200, danh sách có phòng đã được đặt |
+| [BUG-04](docs/test-report.md#bug-04) | Không đặt được phòng khi ngày trả phòng trùng ngày nhận phòng của booking đã có | 201, tạo được booking |
+| [BUG-05](docs/test-report.md#bug-05) | Không gửi email hoặc số điện thoại vẫn đặt được phòng | 400, không tạo booking |
+
+Còn 7 bug khác: dữ liệu khác Swagger vẫn đặt được phòng ([BUG-06](docs/test-report.md#bug-06), [BUG-07](docs/test-report.md#bug-07)), hệ thống trả lỗi 500 thay vì 400 hoặc 404 ([BUG-08](docs/test-report.md#bug-08), [BUG-09](docs/test-report.md#bug-09), [BUG-10](docs/test-report.md#bug-10), [BUG-11](docs/test-report.md#bug-11)), và đặt được phòng cho ngày đã qua ([BUG-13](docs/test-report.md#bug-13)). Riêng BUG-09 còn có nguy cơ SQL injection, cần dev xác nhận trước khi release. Chi tiết ở [docs/test-report.md](docs/test-report.md#danh-sách-bug).
+
+## Cách đọc
+
+Dòng `#` ghép với dòng `##` thành một Test Scenario: "Tạo booking thất bại khi ngày đặt trùng hoàn toàn với booking cũ". Phần trong ngoặc chỉ để phân biệt các file, bỏ qua khi ghép. Riêng `booking_flow.spec`, mỗi dòng `##` đã là một câu đầy đủ.
+
+Các bước `*` nằm trước dòng `##` đầu tiên là precondition, chạy trước mỗi scenario trong file. Dòng `//` là ghi chú cho người đọc, không chạy. Dòng `// BUG-…` cho biết scenario đang Fail vì bug nào. Mỗi scenario độc lập: booking vừa tạo được xóa khi chạy xong, nên nhiều scenario dùng lại cùng những ngày đó. Đây là ngày mẫu, được dời sang ngày khác nếu đã có người đặt.
+
+Ví dụ trong [create_booking_failed_with_date_conflict.spec](specs/create_booking/create_booking_failed_with_date_conflict.spec):
 
 ```text
-specs/       kịch bản, viết bằng lời thường, mỗi API một thư mục
-concepts/    mỗi câu trong kịch bản gọi API nào, gửi gì, kiểm gì
-env/         địa chỉ hệ thống
-docs/        danh sách 91 Test Scenario tuần 3 và file spec tương ứng
-src/test/java/booking/
-  api/       gửi request, đọc response
-  steps/     code của từng step dùng trong concept và spec
-  support/   trạng thái của scenario, lịch phòng, ngày, đăng nhập
-reports/     báo cáo của Gauge
+# Tạo booking thất bại (trùng lịch)
+
+* phòng "1" đã có booking từ "2029-05-10" đến "2029-05-15"
+* ghi lại lịch phòng "1"
+
+## Khi ngày đặt trùng hoàn toàn với booking cũ
+
+* tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-15"
+* kiểm tra bị từ chối với status "409", không nhận được mã booking
+* kiểm tra lịch phòng "1" giữ nguyên
 ```
 
-Mỗi thư mục trong `specs/` là một API, tên thư mục đặt theo API đó:
+- `ghi lại lịch phòng`: nhớ lịch hiện tại để cuối scenario so lại, không thay đổi gì trên hệ thống.
+- `R1` đến `R4`: quy tắc của đề. R1 là ngày nhận và trả phòng, R2 là phòng và trùng lịch, R3 là thông tin khách, R4 là lưu đúng khi thành công và không lưu gì khi bị từ chối.
+- `status`: mã hệ thống trả về. Mã 2xx là thành công, 4xx là bị từ chối, 500 là hệ thống gặp lỗi khi xử lý. Nghĩa từng mã ở [docs/notes.md](docs/notes.md#căn-cứ-của-kết-quả-mong-đợi).
+- `method`: loại request, GET là xem, POST là tạo mới. `body`: phần thông tin gửi lên khi đặt phòng.
+- `field`: một ô thông tin, như tên hoặc email. `token`: mã nhận được khi đăng nhập admin.
+- Mã `abc` nằm trong URL, như `/api/room/abc`, thì mong đợi 404. Mã `abc` gửi kèm để lọc, như `?roomid=abc`, thì mong đợi 400.
 
-| Thư mục | API | Dùng để |
-|---|---|---|
-| `get_room` | `GET /api/room/{roomid}` | Tra cứu phòng |
-| `get_booking_summary` | `GET /api/booking/summary?roomid=` | Tra cứu lịch phòng: ngày nào đã có người đặt |
-| `get_booking_unavailable` | `GET /api/booking/unavailable` | Tra cứu danh sách phòng đã được đặt trong những ngày cần tìm |
-| `create_booking` | `POST /api/booking/` | Tạo booking |
-| `get_booking_by_id` | `GET /api/booking/{bookingid}` | Xem một booking theo mã booking |
-| `get_booking_by_room` | `GET /api/booking/?roomid=` | Xem các booking của một phòng |
-| `integration` | Nhiều API | Kiểm tra dữ liệu khớp giữa các API |
-
-## Cách đọc spec
-
-Dòng `#` ở đầu file ghép với từng dòng `##` thành một câu Test Scenario. Ví dụ "Tạo booking thất bại" và "Khi thiếu ngày nhận phòng" đọc là "Tạo booking thất bại khi thiếu ngày nhận phòng". Các bước nằm trước `##` đầu tiên được chạy trước mỗi scenario trong file.
-
-Trong `specs/create_booking`, file có `failed_with_...` là bị từ chối vì lý do đó, `validation_request_body` và `validation_request_header` là gửi sai body, Content-Type hoặc method.
-
-## Cách đọc concept
-
-Đọc file trong `concepts/` là đủ thông tin để tự gửi lại request bằng Postman. Ví dụ câu `tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-13"` nằm trong [create_booking.cpt](concepts/create_booking.cpt).
-
-| Trong concept | Nghĩa |
+| Muốn xem | Mở |
 |---|---|
-| `gửi request "POST" đến "/api/booking/"` | Gửi POST đến https://automationintesting.online/api/booking/ |
-| `<mã phòng>` | Tham số, lấy giá trị từ câu gọi concept |
-| `$.bookingdates.checkin` | Field `checkin` nằm trong `bookingdates` của JSON |
-| `:SC_bookingId` | Giá trị đã lưu ở bước trước của cùng scenario |
-| `:ENV_BOOKING_ADMIN_USERNAME` | Giá trị lấy từ biến môi trường |
-| `not null`, `not empty`, `not exist` | Phải có giá trị, phải là chữ không rỗng, phải không có field này |
+| Kiểm tra trường hợp nào | `specs/` |
+| Gọi API nào, gửi gì, kiểm tra field nào | `concepts/`. Lịch phòng và danh sách phòng đã được đặt nằm ở `room_calendar.cpt` |
+| Code gửi request và so kết quả | `src/test/java/booking/steps/`: `ApiSteps` gửi request, `CheckSteps` so response, `CalendarSteps` so lịch phòng |
+| Request đã gửi và response thật | `reports/html-report/specs/`, file cùng tên với spec. Bấm vào từng bước để mở. Response đăng nhập và xem booking được che, vì có token hoặc thông tin khách |
 
-Mọi request đều gửi kèm header `Accept: application/json`. Đường dẫn có dấu `/` ở cuối bị chuyển hướng 308, khi gửi bằng tay cần giữ nguyên method và body.
+## Chạy test
 
-## Cài đặt
-
-1. Tải repo về và mở terminal trong thư mục project.
-2. Cài JDK 17 trở lên, đặt biến môi trường `JAVA_HOME`.
-3. Cài Gauge theo https://docs.gauge.org/getting_started/installing-gauge.html
-4. Cài plugin:
+Cần JDK 17 trở lên và [Gauge](https://docs.gauge.org/getting_started/installing-gauge.html). Không cần cài Maven.
 
 ```shell
 gauge install java
 gauge install html-report
 ```
 
-Không cần cài Maven, project có sẵn `mvnw`. Dòng `"mvn": executable file not found` khi chạy không ảnh hưởng kết quả.
-
-## Chạy test
-
-Trên Windows, chạy tất cả:
+Trên Windows:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\run-tests.ps1
 ```
 
-Thêm vào cuối lệnh:
+Chạy đủ mất khoảng 4 phút và ghi đè báo cáo trong `reports/`. Lỡ ghi đè bằng một lần chạy hỏng thì lấy lại bằng `git checkout -- reports`. Có scenario Fail thì lệnh kết thúc bằng lỗi build, đây là bình thường. Xem kết quả trong báo cáo.
 
-- `-NoAdmin`: không dùng tài khoản admin.
-- `-Spec specs/get_room`: chỉ chạy một thư mục. Ghi đường dẫn file để chạy một file, thêm `:số dòng` của scenario để chạy một scenario, ví dụ `-Spec specs/get_room/get_room_failed.spec:7`.
-- `-Tags fail`: chỉ chạy một nhóm theo tag.
+Script hỏi tài khoản admin, chỉ dùng trong lần chạy đó và không lưu lại. Đã khai báo sẵn biến `BOOKING_ADMIN_USERNAME`, `BOOKING_ADMIN_PASSWORD` thì không hỏi. Đây là tài khoản demo công khai, ghi trong README của [source code hệ thống](https://github.com/mwinteringham/restful-booker-platform). Thêm vào cuối lệnh:
 
-Ba cách này ghi báo cáo vào `target/report`, không ghi đè báo cáo đầy đủ trong `reports/`.
+- `-NoAdmin`: không cần tài khoản. 11 scenario xem booking bị bỏ qua, và booking do test tạo không được xóa khỏi trang.
+- `-Spec specs/get_room`: chỉ chạy một thư mục hoặc một file. Nhiều thư mục thì viết `"specs/get_room,specs/integration"`. Thêm `:số dòng` sau tên file để chạy một scenario.
+- `-Tags smoke`: chỉ chạy một nhóm. `smoke` gồm 2 scenario kiểm tra nhanh: tra cứu phòng và tạo booking.
 
-Script hỏi tài khoản admin của trang web và chỉ dùng trong lần chạy đó. TS054, TS056, TS057, TS058, TS061, TS068, TS069, TS091, TS093 và phần tự xóa booking cần tài khoản này. Không có thì 9 scenario đó được bỏ qua (Skipped) và booking đã tạo không được xóa.
+Muốn chạy với hệ thống ở URL khác thì sửa `base_url` trong `env/default/default.properties`. Hệ thống đó phải có đủ API phòng, booking và đăng nhập ở `/api/...`, có phòng 1, 2, 3, không có phòng 888888 và 999999.
 
-Trên macOS, Linux: khai báo biến môi trường `BOOKING_ADMIN_USERNAME`, `BOOKING_ADMIN_PASSWORD` rồi chạy `sh mvnw -q test-compile gauge:execute`. Chạy một nhóm: `gauge_reports_dir=target/report sh mvnw -q test-compile gauge:execute -Dtags=fail`.
-
-Lệnh kết thúc bằng lỗi build khi có scenario Fail.
-
-Tag nằm ở một dòng dưới tên mỗi file spec, áp dụng cho mọi scenario trong file:
-
-| Tag | Nghĩa |
-|---|---|
-| `api` | Kiểm thử API |
-| `create-booking`, `get-room`, `get-booking-summary`, `get-booking-unavailable`, `get-booking-by-id`, `get-booking-by-room` | API được kiểm |
-| `integration` | Kiểm dữ liệu giữa nhiều API |
-| `success`, `fail` | Kết quả mong đợi: thành công hoặc bị từ chối |
-| `conflict`, `dates`, `guest`, `room` | Lý do bị từ chối: trùng với booking cũ, ngày nhận phòng và ngày trả phòng, thông tin khách, phòng không tồn tại |
-| `request-body`, `request-header` | Lý do bị từ chối: body sai, hoặc Content-Type, method sai |
-| `R1` đến `R4` | Quy tắc đặt phòng |
-| `smoke` | Scenario cơ bản, chạy trước để biết hệ thống còn hoạt động |
-
-## Chạy lại nhiều lần
-
-- Ngày trong spec là ngày mẫu. Nếu đã có người đặt, mọi ngày trong scenario được dời cùng một số ngày sang khoảng còn trống. Scenario gửi nhiều lần thì mỗi lần dùng một khoảng trống khác. Ngày thật được ghi trong báo cáo.
-- Sau mỗi scenario, booking vừa tạo được xóa nếu có tài khoản admin.
-- Trang web dùng chung, nên bước kiểm tra lịch phòng chỉ so những ngày scenario dùng. Ngày khác có booking bị mất thì báo cáo ghi lại, không tính là Fail, vì có thể do người khác hủy.
-- Trang web có lúc bị xóa dữ liệu hoặc trả 500. Scenario Fail mà không nằm trong bảng bug bên dưới thì đọc báo cáo và chạy lại scenario đó trước khi kết luận.
-
-## Scenario Fail do bug của hệ thống
-
-Có 18 scenario Fail, đều do bug đã ghi ở tuần 3. Em giữ nguyên kết quả mong đợi, không sửa để test Pass.
-
-| Bug | Mô tả | Scenario |
-|---|---|---|
-| BUG-01 | Gửi kèm mã booking cũ thì đặt trùng lịch được | TS090 |
-| BUG-02 | Đặt được phòng không tồn tại | TS039, TS098 |
-| BUG-03 | Tra cứu bị sót phòng khi ngày tra cứu chỉ trùng một phần booking | TS008, TS009, TS010, TS081 |
-| BUG-04 | Không đặt được phòng khi trả phòng đúng ngày khách sau nhận phòng | TS043 |
-| BUG-05 | Thiếu email hoặc số điện thoại vẫn đặt được phòng | TS023, TS024 |
-| BUG-06 | Thiếu thông tin đặt cọc, hoặc đặt cọc là số, vẫn đặt được phòng | TS029, TS030 |
-| BUG-07 | Tên, họ, số điện thoại gửi kiểu số vẫn đặt được phòng | TS087 |
-| BUG-08 | Tra cứu phòng không tồn tại trả 500 thay vì 404 | TS002, TS003 |
-| BUG-10 | Tra cứu với ngày sai định dạng trả 500 thay vì mã lỗi 4xx | TS015 |
-| BUG-11 | Không gửi phần ngày trả 500 thay vì 400 | TS088 |
-| BUG-13 | Đặt được phòng cho ngày đã qua | TS038 |
-
-Mã bug lấy theo danh sách bug tuần 3. BUG-09 và BUG-12 nằm ở các scenario chưa tự động hóa.
+Căn cứ chọn mã lỗi, cách chuẩn bị và dọn dữ liệu, giới hạn, cách chạy trên macOS và Linux: [docs/notes.md](docs/notes.md).

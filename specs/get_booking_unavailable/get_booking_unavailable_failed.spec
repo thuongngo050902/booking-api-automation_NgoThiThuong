@@ -2,8 +2,8 @@
 
 tags: api, get-booking-unavailable, fail
 
-Muốn tra cứu thì phải gửi đủ ngày nhận phòng và ngày trả phòng, dạng YYYY-MM-DD, bằng method GET.
-Swagger không ghi mã lỗi khi ngày sai định dạng, nên trường hợp đó chỉ kiểm mã 4xx, tức là lỗi do người gửi.
+// Muốn tra cứu thì phải gửi đủ ngày nhận phòng và ngày trả phòng, dạng YYYY-MM-DD, bằng method GET.
+// Status 400: ngày thiếu hoặc sai. Status 405: gửi sai method.
 
 ## Khi thiếu ngày nhận phòng hoặc ngày trả phòng
 
@@ -17,11 +17,15 @@ Swagger không ghi mã lỗi khi ngày sai định dạng, nên trường hợp 
 ## Khi gửi sai method
 
 * ghi lại lịch phòng "1"
-* tra cứu danh sách phòng đã được đặt từ "2029-05-10" đến "2029-05-15", gửi sai method POST
+* tra cứu danh sách phòng đã được đặt từ "2029-05-10" đến "2029-05-15", gửi sai method "POST"
 * kiểm tra status bằng "405"
+* kiểm tra có thông báo lỗi
 * kiểm tra lịch phòng "1" giữ nguyên
 
 ## Khi ngày sai định dạng
+
+// BUG-10: ngày sai định dạng bị lỗi 500.
+// Mỗi dòng trong bảng là một lần tra cứu, lần nào cũng phải báo lỗi.
 
 * tra cứu danh sách phòng đã được đặt nhiều lần, mỗi dòng một cặp ngày
 
@@ -34,5 +38,5 @@ Swagger không ghi mã lỗi khi ngày sai định dạng, nên trường hợp 
    |10/05/2029|2029-05-15|ngày nhận phòng dạng DD/MM/YYYY|
    |2029-05-10|15/05/2029|ngày trả phòng dạng DD/MM/YYYY |
 
-* kiểm tra status là mã lỗi 4xx
+* kiểm tra status bằng "400"
 * kiểm tra có thông báo lỗi

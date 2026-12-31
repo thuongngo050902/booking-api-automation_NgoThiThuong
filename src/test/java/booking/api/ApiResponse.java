@@ -10,7 +10,7 @@ import java.net.http.HttpHeaders;
 /** Kết quả của một lần gọi API: đã gọi gì, hệ thống trả status nào, header và body gì. */
 public record ApiResponse(String request, int status, HttpHeaders headers, String body) {
 
-    /** Giá trị của header, hoặc chuỗi rỗng nếu không có. */
+    /** Giá trị của header, hoặc để trống nếu không có. */
     public String header(String name) {
         return headers.firstValue(name).orElse("");
     }
@@ -26,6 +26,7 @@ public record ApiResponse(String request, int status, HttpHeaders headers, Strin
         return id == null || id.isJsonNull() ? null : id.getAsInt();
     }
 
+    /** Đọc body thành JSON. Body không phải JSON thì coi như không có field nào, không làm dừng test. */
     private JsonElement json() {
         try {
             return JsonParser.parseString(body);
@@ -34,12 +35,30 @@ public record ApiResponse(String request, int status, HttpHeaders headers, Strin
         }
     }
 
-    /** Dùng trong report. Response đăng nhập có token nên không in body. */
+    /** Dùng trong report. Không in body có token, hoặc có thông tin booking của khách khác. */
     @Override
     public String toString() {
-        String content = request.contains("/auth/") ? "(không in vì có token)"
-                : body.isBlank() ? "(không có nội dung)"
-                : body.substring(0, Math.min(body.length(), 300));
-        return request + " → HTTP " + status + " " + content;
+        return request + " → HTTP " + status + " " + printableBody();
+    }
+
+    /** Phần body được phép in: tối đa 1000 ký tự, che nội dung nhạy cảm. */
+    private String printableBody() {
+        if (request.contains("/auth/")) {
+            return "(không in vì có token)";
+        }
+        if (status == 200 && hasGuestInfo()) {
+            return "(không in: API này trả về thông tin khách)";
+        }
+        if (body.isBlank()) {
+            return "(không có body)";
+        }
+        return body.length() <= 1000 ? body : body.substring(0, 1000) + "… (đã cắt bớt)";
+    }
+
+    /** API xem booking trả thông tin khách. Hai API tra cứu lịch thì không. */
+    private boolean hasGuestInfo() {
+        return request.startsWith("GET /api/booking/")
+                && !request.startsWith("GET /api/booking/summary")
+                && !request.startsWith("GET /api/booking/unavailable");
     }
 }

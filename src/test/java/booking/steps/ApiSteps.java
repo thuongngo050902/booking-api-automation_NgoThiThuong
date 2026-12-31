@@ -19,11 +19,13 @@ public class ApiSteps {
 
     // ---------- Chuẩn bị request ----------
 
+    /** Xóa header, query params, body cũ để bắt đầu một request mới. */
     @Step("khởi tạo request")
     public void startRequest() {
         ScenarioState.current().startRequest();
     }
 
+    /** Thêm header. Mỗi dòng của bảng là một header: key là tên, value là giá trị. */
     @Step("với headers <table>")
     public void withHeaders(Table table) {
         ScenarioState state = ScenarioState.current();
@@ -32,6 +34,14 @@ public class ApiSteps {
         }
     }
 
+    /** Token là mã nhận khi đăng nhập, gửi trong header Cookie: token=... để hệ thống biết là admin. */
+    @Step("với token <token> trong header Cookie")
+    public void withToken(String token) {
+        ScenarioState state = ScenarioState.current();
+        state.headers.put("Cookie", "token=" + state.valueOf(token));
+    }
+
+    /** Thêm query param vào sau path, ví dụ ?roomid=1. */
     @Step("với query params <table>")
     public void withQueryParams(Table table) {
         ScenarioState state = ScenarioState.current();
@@ -40,6 +50,7 @@ public class ApiSteps {
         }
     }
 
+    /** Ghép body JSON từ bảng, mỗi dòng là một field: path là vị trí, type là kiểu dữ liệu, value là giá trị. */
     @Step("với json body <table>")
     public void withJsonBody(Table table) {
         ScenarioState state = ScenarioState.current();
@@ -52,6 +63,7 @@ public class ApiSteps {
         }
     }
 
+    /** Lấy body hợp lệ đã chuẩn bị, chỉ đổi những field có trong bảng. */
     @Step("đổi các field trong json body <table>")
     public void changeJsonBody(Table table) {
         for (TableRow row : table.getTableRows()) {
@@ -61,13 +73,15 @@ public class ApiSteps {
 
     // ---------- Gửi ----------
 
+    /** Gửi request đã chuẩn bị. Kết quả được nhớ lại để các bước kiểm tra dùng. */
     @Step("gửi request <method> đến <url>")
     public void send(String method, String url) {
         ScenarioState state = ScenarioState.current();
         state.latest.clear();
-        state.send("response", method, url, state.body);
+        state.send(ScenarioState.SINGLE_REQUEST, method, url, state.body);
     }
 
+    /** Thay chỗ trống trong path rồi gửi, ví dụ /api/room/{roomid} thành /api/room/1. */
     @Step("gửi request <method> đến <url> với path params <table>")
     public void sendWithPathParams(String method, String url, Table table) {
         String path = url;
@@ -78,6 +92,7 @@ public class ApiSteps {
         send(method, path);
     }
 
+    /** Mỗi dòng của bảng là một lần gửi. Mỗi lần chỉ sai một field, nên bị từ chối là do đúng field đó. */
     @Step("gửi request <method> đến <url> nhiều lần, mỗi lần chỉ đổi một field <table>")
     public void sendChangingOneField(String method, String url, Table table) {
         ScenarioState state = ScenarioState.current();
@@ -91,6 +106,7 @@ public class ApiSteps {
         }
     }
 
+    /** Mỗi dòng của bảng là một lần gửi, đổi mọi field có trong dòng đó. */
     @Step("gửi request <method> đến <url> lần lượt theo từng dòng <table>")
     public void sendForEachRow(String method, String url, Table table) {
         ScenarioState state = ScenarioState.current();
@@ -106,6 +122,7 @@ public class ApiSteps {
         }
     }
 
+    /** Gửi body đúng từng chữ như trong bảng, dùng khi cố tình gửi JSON hỏng hoặc không gửi body. */
     @Step("gửi request <method> đến <url> lần lượt với từng body <table>")
     public void sendEachBody(String method, String url, Table table) {
         ScenarioState state = ScenarioState.current();
@@ -116,6 +133,7 @@ public class ApiSteps {
         }
     }
 
+    /** Mỗi dòng của bảng là một lần gửi, với query param lấy từ dòng đó. */
     @Step("gửi request <method> đến <url> nhiều lần, query params theo từng dòng <table>")
     public void sendWithQueryParamsOfEachRow(String method, String url, Table table) {
         ScenarioState state = ScenarioState.current();
@@ -133,6 +151,7 @@ public class ApiSteps {
 
     // ---------- Lưu giá trị để dùng ở step sau ----------
 
+    /** Nhớ một giá trị trong response cho bước sau, ví dụ mã booking vừa tạo. */
     @Step("lưu giá trị body <path> vào <variable>")
     public void saveBodyValue(String path, String variable) {
         ScenarioState state = ScenarioState.current();
@@ -143,6 +162,7 @@ public class ApiSteps {
         state.save(variable, value.getAsString());
     }
 
+    /** Nhớ cả response để so lại ở bước sau. */
     @Step("lưu toàn bộ body vào <variable>")
     public void saveBody(String variable) {
         ScenarioState state = ScenarioState.current();
@@ -151,6 +171,7 @@ public class ApiSteps {
 
     // ---------- Admin ----------
 
+    /** Không có tài khoản thì bỏ qua scenario (Skipped), không tính là Fail. */
     @Step("cần tài khoản admin")
     public void requireAdminAccount() {
         if (!TestConfig.hasAdminAccount()) {
@@ -158,6 +179,7 @@ public class ApiSteps {
         }
     }
 
+    /** Nhớ token, là mã nhận được khi đăng nhập, để gửi kèm các request cần quyền admin. */
     @Step("lưu token trong response vào <variable>")
     public void saveToken(String variable) {
         ScenarioState state = ScenarioState.current();
@@ -166,6 +188,7 @@ public class ApiSteps {
 
     // ---------- Phần dùng chung ----------
 
+    /** Đổi chữ trong bảng sang đúng kiểu JSON, ví dụ chữ 1 thành số 1. */
     private static JsonElement toJson(String type, String value) {
         return switch (type) {
             case "string" -> new JsonPrimitive(value);
@@ -191,6 +214,7 @@ public class ApiSteps {
 
     /** Đổi một field của body hợp lệ. Không ghi type thì giữ nguyên kiểu dữ liệu của field đó. */
     private static void changeField(JsonObject body, String field, String type, String value) {
+        // checkin và checkout nằm trong bookingdates, các field khác nằm ngay trong body.
         String path = field.startsWith("check") ? "$.bookingdates." + field : "$." + field;
         JsonElement current = JsonPath.find(body, path);
         if (current == null) {
@@ -205,6 +229,7 @@ public class ApiSteps {
         }
     }
 
+    /** Kiểu dữ liệu hiện tại của một field. */
     private static String typeOf(JsonElement value) {
         if (!value.isJsonPrimitive()) {
             return "object";

@@ -1,5 +1,5 @@
-Hệ thống: https://automationintesting.online. Đường dẫn trong file này ghép sau địa chỉ đó.
-Mọi request gửi kèm header Accept: application/json.
+// Hệ thống: https://automationintesting.online. Path trong file này ghép sau URL đó.
+// Mọi request gửi kèm header Accept: application/json.
 
 # tra cứu phòng <mã phòng>
 * khởi tạo request
@@ -10,7 +10,7 @@ Mọi request gửi kèm header Accept: application/json.
    |roomid|<mã phòng>|mã phòng|
 
 # kiểm tra có đủ thông tin của phòng <mã phòng>
-* kiểm tra body response thỏa các điều kiện trong bảng
+* kiểm tra body response đúng với các điều kiện trong bảng
 
    |path         |type  |expression|ghi chú          |
    |-------------|------|----------|-----------------|
@@ -23,17 +23,17 @@ Mọi request gửi kèm header Accept: application/json.
    |$.features   |array |not null  |tiện nghi        |
    |$.roomPrice  |number|not null  |giá phòng        |
 
-# kiểm tra chỉ có thông báo lỗi, không có thông tin phòng
-* kiểm tra header "Content-Type" chứa "application/json"
-* kiểm tra body response thỏa các điều kiện trong bảng
+# kiểm tra không có thông tin phòng
+// Theo source code, phòng không tồn tại thì response 404 không có body, nên ở đây không kiểm tra thông báo lỗi.
 
-   |path       |type  |expression|ghi chú         |
-   |-----------|------|----------|----------------|
-   |$.error    |string|not empty |nội dung báo lỗi|
-   |$.roomid   |any   |not exist |mã phòng        |
-   |$.roomName |any   |not exist |tên phòng       |
-   |$.type     |any   |not exist |loại phòng      |
-   |$.roomPrice|any   |not exist |giá phòng       |
+* kiểm tra body response đúng với các điều kiện trong bảng
+
+   |path       |type|expression|ghi chú   |
+   |-----------|----|----------|----------|
+   |$.roomid   |any |not exist |mã phòng  |
+   |$.roomName |any |not exist |tên phòng |
+   |$.type     |any |not exist |loại phòng|
+   |$.roomPrice|any |not exist |giá phòng |
 
 # ghi lại thông tin phòng vừa tra cứu
 * lưu toàn bộ body vào ":SC_roomBefore"
@@ -42,10 +42,10 @@ Mọi request gửi kèm header Accept: application/json.
 * tra cứu phòng <mã phòng>
 * kiểm tra toàn bộ body giống ":SC_roomBefore"
 
-# tra cứu phòng <mã phòng>, gửi sai method POST
-API này chỉ nhận method GET.
+# tra cứu phòng <mã phòng>, gửi sai method <method>
+// Dùng method mà path này không nhận, ví dụ POST. Không dùng DELETE hoặc PUT, vì hệ thống sẽ xóa hoặc sửa thật.
 * khởi tạo request
-* gửi request "POST" đến "/api/room/{roomid}" với path params
+* gửi request <method> đến "/api/room/{roomid}" với path params
 
    |name  |value     |ghi chú |
    |------|----------|--------|

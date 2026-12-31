@@ -37,7 +37,7 @@ public class Hooks {
         bookingIds.forEach(Hooks::deleteBooking);
     }
 
-    /** Xóa không được thì ghi vào report, không làm Fail scenario vì đây không phải phần cần kiểm. */
+    /** Xóa không được thì ghi vào report, không làm Fail scenario vì đây không phải phần cần kiểm tra. */
     private static void deleteBooking(int bookingId) {
         try {
             ApiResponse response = AdminSession.deleteBooking(bookingId);

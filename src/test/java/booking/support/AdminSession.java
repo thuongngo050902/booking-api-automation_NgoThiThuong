@@ -23,10 +23,12 @@ public final class AdminSession {
         return isDenied(sendLogin());
     }
 
+    /** Đăng nhập và nhớ token để dùng cho các lần xóa sau. */
     private static void logIn() {
         token = tokenFrom(sendLogin());
     }
 
+    /** Gửi request đăng nhập với tài khoản lấy từ environment variable. */
     private static ApiResponse sendLogin() {
         JsonObject account = new JsonObject();
         account.addProperty("username", TestConfig.adminUsername());
@@ -61,10 +63,12 @@ public final class AdminSession {
         throw new IllegalStateException("Đăng nhập admin không thành công. HTTP " + login.status());
     }
 
+    /** 401, 403: hệ thống không cho phép. */
     private static boolean isDenied(ApiResponse response) {
         return response.status() == 401 || response.status() == 403;
     }
 
+    /** Gửi request xóa kèm token. */
     private static ApiResponse sendDelete(int bookingId) {
         return ApiClient.send("DELETE", "/api/booking/" + bookingId, Map.of("Cookie", "token=" + token), null);
     }

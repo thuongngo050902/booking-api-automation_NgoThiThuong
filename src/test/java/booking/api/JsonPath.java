@@ -26,10 +26,12 @@ public final class JsonPath {
         parent(root, path).add(lastField(path), value);
     }
 
+    /** Bỏ một field khỏi JSON, dùng cho scenario không gửi field đó. */
     public static void remove(JsonObject root, String path) {
         parent(root, path).remove(lastField(path));
     }
 
+    /** Tìm object chứa field cuối, ví dụ bookingdates với path $.bookingdates.checkin. */
     private static JsonObject parent(JsonObject root, String path) {
         String[] fields = fields(path);
         JsonObject current = root;
@@ -42,10 +44,12 @@ public final class JsonPath {
         return current;
     }
 
+    /** Tên field cuối trong path, ví dụ checkin. */
     private static String lastField(String path) {
         return path.substring(path.lastIndexOf('.') + 1);
     }
 
+    /** Tách path thành từng field, ví dụ $.bookingdates.checkin thành bookingdates và checkin. */
     private static String[] fields(String path) {
         return path.equals("$") ? new String[0] : path.substring("$.".length()).split("\\.");
     }

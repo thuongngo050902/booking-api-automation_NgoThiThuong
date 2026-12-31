@@ -21,6 +21,9 @@ import java.util.stream.Collectors;
 /** Những gì các step trong cùng một scenario cần nhớ để dùng chung. Mỗi scenario có một bản riêng. */
 public final class ScenarioState {
 
+    /** Tên dùng khi một bước chỉ gửi một request, tức là không có nhiều trường hợp để phân biệt. */
+    public static final String SINGLE_REQUEST = "response";
+
     /** Một lần gửi request: trường hợp nào, body đã gửi, response nhận được. */
     public record Exchange(String name, JsonObject sent, ApiResponse response) {
     }
@@ -46,6 +49,7 @@ public final class ScenarioState {
     public final Map<String, List<Stay>> calendarBefore = new HashMap<>();
     private final Map<String, String> variables = new HashMap<>();
 
+    /** Bộ nhớ của scenario đang chạy. Scenario mới thì tạo bộ nhớ mới, nên không dính dữ liệu của scenario trước. */
     public static ScenarioState current() {
         ScenarioState state = (ScenarioState) ScenarioDataStore.get(KEY);
         if (state == null) {
@@ -55,6 +59,7 @@ public final class ScenarioState {
         return state;
     }
 
+    /** Xóa request cũ. */
     public void startRequest() {
         headers.clear();
         queryParams.clear();
@@ -73,6 +78,7 @@ public final class ScenarioState {
         send(name, method, path, body, null);
     }
 
+    /** Nơi mọi request của scenario đi qua: gửi, nhớ kết quả, nhớ booking đã tạo để dọn, ghi vào report. */
     private void send(String name, String method, String path, String actualBody, JsonObject sent) {
         String query = queryParams.entrySet().stream()
                 .map(param -> param.getKey() + "=" + param.getValue())
@@ -87,19 +93,24 @@ public final class ScenarioState {
             lastCreated = exchange;
             created.add(exchange);
         }
-        writeToReport(method + " " + actualPath, actualBody, response);
+        writeToReport(exchange, method + " " + actualPath, actualBody);
     }
 
-    /** Ghi request và status vào report. Chỉ in body khi tạo booking: đăng nhập có mật khẩu, API xem có dữ liệu người khác. */
-    private static void writeToReport(String request, String body, ApiResponse response) {
-        if (response.bookingId() == null && (body == null || request.contains("/auth/"))) {
-            Gauge.writeMessage(request + " → HTTP " + response.status());
+    /** Ghi request và response vào report. ApiResponse tự che token và thông tin khách. Đăng nhập thì không in body gửi đi vì có mật khẩu. */
+    private static void writeToReport(Exchange exchange, String request, String body) {
+        ApiResponse response = exchange.response();
+        if (!exchange.name().equals(SINGLE_REQUEST)) {
+            Gauge.writeMessage("Trường hợp: " + exchange.name());
+        }
+        if (body == null || request.startsWith("GET ") || request.contains("/auth/")) {
+            Gauge.writeMessage("`" + response + "`");
         } else {
             Gauge.writeMessage("`" + request + " " + body + "`");
             Gauge.writeMessage("`→ HTTP " + response.status() + " " + response.body() + "`");
         }
     }
 
+    /** Response của lần gửi gần nhất. */
     public ApiResponse latestResponse() {
         if (latest.isEmpty()) {
             throw new IllegalStateException("Chưa có step nào gửi request");
@@ -107,15 +118,17 @@ public final class ScenarioState {
         return latest.get(latest.size() - 1).response();
     }
 
+    /** Lưu một giá trị để bước sau dùng lại qua tên :SC_… */
     public void save(String variable, String value) {
         variables.put(variable, value);
     }
 
-    /** Đổi :SC_… thành giá trị đã lưu trong scenario, :ENV_… thành biến môi trường. Phần còn lại giữ nguyên. */
+    /** Đổi :SC_… thành giá trị đã lưu trong scenario, :ENV_… thành environment variable. Phần còn lại giữ nguyên. */
     public String valueOf(String text) {
         return VARIABLE.matcher(text).replaceAll(match -> Matcher.quoteReplacement(lookUp(match.group())));
     }
 
+    /** Tìm giá trị theo tên. Chưa có thì báo lỗi rõ ràng, không gửi giá trị trống. */
     private String lookUp(String name) {
         String value = name.startsWith(":ENV_")
                 ? System.getenv(name.substring(":ENV_".length()))

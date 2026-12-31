@@ -1,5 +1,5 @@
-Hệ thống: https://automationintesting.online. Đường dẫn trong file này ghép sau địa chỉ đó.
-Mọi request gửi kèm header Accept: application/json.
+// Hệ thống: https://automationintesting.online. Path trong file này ghép sau URL đó.
+// Mọi request gửi kèm header Accept: application/json.
 
 # tra cứu lịch phòng <mã phòng>
 * khởi tạo request
@@ -11,12 +11,17 @@ Mọi request gửi kèm header Accept: application/json.
 
 * gửi request "GET" đến "/api/booking/summary"
 
+# kiểm tra lịch vừa tra cứu không có ngày nào được đặt
+* kiểm tra danh sách "$.bookings" trống
+
 # ghi lại lịch phòng <mã phòng>
 * tra cứu lịch phòng <mã phòng>
 * kiểm tra status bằng "200"
 * lưu lịch trong response làm lịch cũ của phòng <mã phòng>
 
 # kiểm tra lịch phòng <mã phòng> giữ nguyên
+// Chỉ so những ngày scenario dùng, vì người khác vẫn có thể đặt phòng vào ngày khác.
+
 * tra cứu lịch phòng <mã phòng>
 * kiểm tra lịch trong response giống lịch cũ của phòng <mã phòng>
 
@@ -44,17 +49,17 @@ Mọi request gửi kèm header Accept: application/json.
 * gửi request "GET" đến "/api/booking/unavailable"
 
 # kiểm tra danh sách có phòng <mã phòng>
-* kiểm tra danh sách "$" có phần tử với "roomid" bằng <mã phòng>
+* kiểm tra danh sách "$" có item với "roomid" bằng <mã phòng>
 
 # kiểm tra danh sách không có phòng <mã phòng>
-* kiểm tra danh sách "$" không có phần tử với "roomid" bằng <mã phòng>
+* kiểm tra danh sách "$" không có item với "roomid" bằng <mã phòng>
 
 # tra cứu lịch phòng, không gửi mã phòng
 * khởi tạo request
 * gửi request "GET" đến "/api/booking/summary"
 
-# tra cứu lịch phòng <mã phòng>, gửi sai method POST
-API này chỉ nhận method GET.
+# tra cứu lịch phòng <mã phòng>, gửi sai method <method>
+// API này chỉ nhận method GET.
 * khởi tạo request
 * với query params
 
@@ -62,7 +67,7 @@ API này chỉ nhận method GET.
    |------|----------|--------|
    |roomid|<mã phòng>|mã phòng|
 
-* gửi request "POST" đến "/api/booking/summary"
+* gửi request <method> đến "/api/booking/summary"
 
 # tra cứu danh sách phòng đã được đặt, chỉ gửi ngày nhận phòng <ngày nhận phòng>
 * khởi tạo request
@@ -84,8 +89,8 @@ API này chỉ nhận method GET.
 
 * gửi request "GET" đến "/api/booking/unavailable"
 
-# tra cứu danh sách phòng đã được đặt từ <ngày nhận phòng> đến <ngày trả phòng>, gửi sai method POST
-API này chỉ nhận method GET.
+# tra cứu danh sách phòng đã được đặt từ <ngày nhận phòng> đến <ngày trả phòng>, gửi sai method <method>
+// API này chỉ nhận method GET.
 * khởi tạo request
 * với query params
 
@@ -94,21 +99,21 @@ API này chỉ nhận method GET.
    |checkin |<ngày nhận phòng>|ngày nhận phòng|
    |checkout|<ngày trả phòng> |ngày trả phòng |
 
-* gửi request "POST" đến "/api/booking/unavailable"
+* gửi request <method> đến "/api/booking/unavailable"
 
 # tra cứu danh sách phòng đã được đặt nhiều lần, mỗi dòng một cặp ngày <bảng>
-Mỗi dòng của bảng là một lần gửi.
+// Mỗi dòng của bảng là một lần gửi. Cột checkin, checkout là query param, cột trường hợp không gửi đi.
 * khởi tạo request
 * gửi request "GET" đến "/api/booking/unavailable" nhiều lần, query params theo từng dòng <bảng>
 
 # kiểm tra danh sách có phòng <mã phòng> đúng một lần
-* kiểm tra danh sách "$" có đúng "1" phần tử với "roomid" bằng <mã phòng>
+* kiểm tra danh sách "$" có đúng "1" item với "roomid" bằng <mã phòng>
 
 # kiểm tra danh sách không có phòng nào
 * kiểm tra danh sách "$" trống
 
 # kiểm tra mã phòng trong danh sách đều là số
-* kiểm tra mọi phần tử của danh sách "$" thỏa các điều kiện trong bảng
+* kiểm tra mọi item của danh sách "$" đúng với các điều kiện trong bảng
 
    |path    |type  |expression|ghi chú |
    |--------|------|----------|--------|

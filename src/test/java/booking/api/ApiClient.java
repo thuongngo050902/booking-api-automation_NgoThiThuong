@@ -11,11 +11,11 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Map;
 
-/** Nơi duy nhất gửi request đi. Đường dẫn, header và body do nơi gọi đưa vào. */
+/** Nơi duy nhất gửi request đi. Path, header và body do nơi gọi đưa vào. */
 public final class ApiClient {
 
     private static final Duration TIMEOUT = Duration.ofSeconds(30);
-    // Đường dẫn có dấu / ở cuối bị chuyển hướng 308 nên phải cho phép đi theo.
+    // Path có dấu / ở cuối bị redirect 308 nên phải cho phép đi theo.
     private static final HttpClient CLIENT = HttpClient.newBuilder()
             .followRedirects(HttpClient.Redirect.NORMAL)
             .connectTimeout(TIMEOUT)
