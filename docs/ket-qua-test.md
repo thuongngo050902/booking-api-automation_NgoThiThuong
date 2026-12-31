@@ -419,13 +419,3 @@ Cách tái hiện:
 | [TS076](../specs/integration/booking_flow_same_time.spec#L7) | Tạo booking chỉ thành công cho một khách khi hai khách cùng đặt một phòng cùng lúc | Cả 3 lần: một khách đặt được (201), khách còn lại bị từ chối (409), lịch phòng 1 chỉ thêm một khoảng ngày | ✅ Pass | [Ảnh](evidence/TS076.png) |
 | [TS097](../specs/integration/booking_flow.spec#L53) | Tạo booking thành công khi khách tra cứu thấy phòng 1 còn trống rồi đặt phòng đó | - Tra cứu phòng 1: trả 200<br>- Tra cứu danh sách phòng đã được đặt từ 2029-05-10 đến 2029-05-13: trả 200, danh sách không có phòng 1<br>- Tạo booking cho phòng 1 từ 2029-05-10 đến 2029-05-13: trả 201, có mã booking, thông tin trả về đúng như đã gửi, lịch phòng 1 chỉ thêm 2029-05-10 đến 2029-05-13, thông tin phòng 1 không đổi | ✅ Pass | [Ảnh](evidence/TS097.png) |
 | [TS098](../specs/integration/booking_flow_failed.spec#L10) | Tạo booking thất bại và không lưu booking nào khi phòng không tồn tại | Vẫn trả 201, tạo booking mã 135. Lịch phòng 999999 có thêm 2029-05-10 đến 2029-05-13 | ❌ **Fail** [BUG-02](#bug-02) | [Ảnh](evidence/TS098.png) |
-
-### Scenario không đưa vào bài này
-
-| Mã | Test Scenario | Lý do |
-|---|---|---|
-| TS005 | Tra cứu lịch phòng thành công khi phòng chưa có ai đặt | Mọi phòng trên trang đều có sẵn booking mẫu. Trường hợp danh sách trống đã kiểm tra ở TS079 |
-| TS059 | Xem booking của phòng thành công khi có token admin và phòng chưa có ai đặt | Mọi phòng trên trang đều có sẵn booking mẫu. Trường hợp danh sách trống đã kiểm tra ở TS094 |
-| TS073 | Tạo booking thất bại và lịch phòng giữ nguyên khi thông tin khách không hợp lệ | Gọi API và kiểm tra giống TS027. Phần khác là đối chiếu database, nằm ngoài phạm vi test API |
-| TS074 | Tạo booking thất bại và lịch phòng giữ nguyên khi ngày nhận, ngày trả không hợp lệ | Gọi API và kiểm tra giống TS037. Phần khác là đối chiếu database, nằm ngoài phạm vi test API |
-| TS075 | Tạo booking thất bại và lịch phòng giữ nguyên khi phòng bị trùng lịch | Gọi API và kiểm tra giống TS045. Phần khác là đối chiếu database, nằm ngoài phạm vi test API |
