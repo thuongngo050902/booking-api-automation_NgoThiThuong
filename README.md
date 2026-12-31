@@ -12,7 +12,7 @@ Báo cáo kết quả test kèm ảnh evidence: [PDF](docs/BaoCao_KetQuaTest_Tua
 
 **Kết luận: chưa nên release.**
 
-**86 scenario** tự động. Chạy đủ ngày 31/12/2026: **66 Pass (76.7%), 20 Fail (23.3%), 0 Skipped**. Tìm thấy **12 bug**, trong đó 5 bug sai yêu cầu của đề.
+**86 scenario** tự động. Chạy đủ ngày 31/12/2026: **66 Pass (76.7%), 20 Fail (23.3%), 0 Skipped**. Tìm thấy **12 bug**.
 
 | API | Scenario | Pass | Fail | % Pass | Spec |
 |---|---|---|---|---|---|
@@ -26,8 +26,8 @@ Báo cáo kết quả test kèm ảnh evidence: [PDF](docs/BaoCao_KetQuaTest_Tua
 
 | | |
 |---|---|
-| **Lý do** | Còn 5 bug sai yêu cầu của đề về ngày nhận và trả phòng (R1), phòng và trùng lịch (R2), thông tin khách (R3):<br>- BUG-01: đặt trùng lịch được khi gửi kèm mã booking cũ<br>- BUG-02: đặt được phòng không tồn tại<br>- BUG-03: tra cứu bị sót phòng đã được đặt<br>- BUG-04: không đặt được phòng khi trả phòng đúng ngày khách khác nhận phòng<br>- BUG-05: không gửi email hoặc số điện thoại vẫn đặt được |
-| **Đề xuất** | 1. Sửa trước khi release: BUG-01 đến BUG-05, vì sai yêu cầu của đề.<br>2. Dev kiểm tra trước khi release: BUG-09, vì có nguy cơ SQL injection.<br>3. Sửa sau: BUG-06, BUG-07, BUG-08, BUG-10, BUG-11, BUG-12.<br>Sửa xong chạy lại đủ 86 scenario. |
+| **Lý do** | Còn các bug ảnh hưởng tới việc đặt phòng:<br>- BUG-01: đặt trùng lịch được khi gửi kèm mã booking cũ<br>- BUG-02: đặt được phòng không tồn tại<br>- BUG-03: tra cứu bị sót phòng đã được đặt<br>- BUG-04: không đặt được phòng khi trả phòng đúng ngày khách khác nhận phòng<br>- BUG-05: không gửi email hoặc số điện thoại vẫn đặt được |
+| **Đề xuất** | 1. Sửa trước khi release: BUG-01 đến BUG-05.<br>2. Dev kiểm tra trước khi release: BUG-09, vì có nguy cơ SQL injection.<br>3. Sửa sau: BUG-06, BUG-07, BUG-08, BUG-10, BUG-11, BUG-12.<br>Sửa xong chạy lại đủ 86 scenario. |
 
 Kết quả chi tiết (từng scenario, ảnh evidence, request và response của từng bug): [docs/ket-qua-test.md](docs/ket-qua-test.md)
 
@@ -63,8 +63,8 @@ Kết quả chi tiết (từng scenario, ảnh evidence, request và response c�
 Cần JDK 17 trở lên và [Gauge](https://docs.gauge.org/getting_started/installing-gauge.html). Không cần cài Maven.
 
 ```shell
-git clone https://github.com/thuongngo050902/booking-api-automation.git
-cd booking-api-automation
+git clone https://github.com/thuongngo050902/booking-api-automation_NgoThiThuong.git
+cd booking-api-automation_NgoThiThuong
 gauge install java --version 1.0.5
 gauge install html-report
 ```
