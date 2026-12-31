@@ -1,5 +1,5 @@
-// Hệ thống: https://automationintesting.online. Path trong file này ghép sau URL đó.
-// Mọi request gửi kèm header Accept: application/json.
+Hệ thống: https://automationintesting.online. Path trong file này ghép sau URL đó.
+Mọi request gửi kèm header Accept: application/json.
 
 # tra cứu phòng <mã phòng>
 * khởi tạo request
@@ -24,7 +24,7 @@
    |$.roomPrice  |number|not null  |giá phòng        |
 
 # kiểm tra không có thông tin phòng
-// Theo source code, phòng không tồn tại thì response 404 không có body, nên ở đây không kiểm tra thông báo lỗi.
+Theo source code, phòng không tồn tại thì response 404 không có body, nên ở đây không kiểm tra thông báo lỗi.
 
 * kiểm tra body response đúng với các điều kiện trong bảng
 
@@ -43,7 +43,7 @@
 * kiểm tra toàn bộ body giống ":SC_roomBefore"
 
 # tra cứu phòng <mã phòng>, gửi sai method <method>
-// Dùng method mà path này không nhận, ví dụ POST. Không dùng DELETE hoặc PUT, vì hệ thống sẽ xóa hoặc sửa thật.
+Dùng method mà path này không nhận, ví dụ POST. Không dùng DELETE hoặc PUT, vì hệ thống sẽ xóa hoặc sửa thật.
 * khởi tạo request
 * gửi request <method> đến "/api/room/{roomid}" với path params
 

@@ -2,7 +2,7 @@
 
 tags: api, get-booking-by-room, success, R4
 
-// Danh sách phải có đủ booking của phòng, không lẫn phòng khác.
+Danh sách phải có đủ booking của phòng, không lẫn phòng khác.
 
 * đăng nhập admin
 * tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-13"

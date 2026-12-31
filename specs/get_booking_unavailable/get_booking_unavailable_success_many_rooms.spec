@@ -2,7 +2,7 @@
 
 tags: api, get-booking-unavailable, success, R2
 
-// Phòng có nhiều booking cũng chỉ xuất hiện một lần trong danh sách.
+Phòng có nhiều booking cũng chỉ xuất hiện một lần trong danh sách.
 
 * phòng "1" đã có booking từ "2029-05-10" đến "2029-05-13"
 * phòng "1" đã có booking từ "2029-05-14" đến "2029-05-17"

@@ -1,10 +1,10 @@
-// Hệ thống: https://automationintesting.online. Path trong file này ghép sau URL đó.
-// Mọi request gửi kèm header Accept: application/json.
-// Path có dấu / ở cuối bị redirect 308, gửi bằng curl thì thêm -L.
+Hệ thống: https://automationintesting.online. Path trong file này ghép sau URL đó.
+Mọi request gửi kèm header Accept: application/json.
+Path có dấu / ở cuối bị redirect 308, gửi bằng curl thì thêm -L.
 
 # đăng nhập admin
-// Tài khoản lấy từ environment variable, không ghi trong file.
-// Token là phần sau chữ "token=" trong header Set-Cookie, hoặc field "token" trong body.
+Tài khoản lấy từ environment variable, không ghi trong file.
+Token là phần sau chữ "token=" trong header Set-Cookie, hoặc field "token" trong body.
 
 * cần tài khoản admin
 * khởi tạo request
@@ -26,7 +26,7 @@
 * lưu token trong response vào ":SC_token"
 
 # đăng xuất admin
-// Đăng xuất xong thì token vừa nhận không dùng được nữa.
+Đăng xuất xong thì token vừa nhận không dùng được nữa.
 * khởi tạo request
 * với headers
 
@@ -92,7 +92,7 @@
    |bookingid|<mã booking>|mã booking|
 
 # xem booking theo mã booking vừa nhận, gửi sai method <method>
-// Dùng method mà path này không nhận, ví dụ POST. Không dùng DELETE hoặc PUT, vì hệ thống sẽ xóa hoặc sửa thật.
+Dùng method mà path này không nhận, ví dụ POST. Không dùng DELETE hoặc PUT, vì hệ thống sẽ xóa hoặc sửa thật.
 * khởi tạo request
 * gửi request <method> đến "/api/booking/{bookingid}" với path params
 
@@ -101,7 +101,7 @@
    |bookingid|:SC_bookingId|mã booking vừa nhận|
 
 # xem booking của tất cả phòng
-// Không gửi roomid thì hệ thống trả về booking của mọi phòng.
+Không gửi roomid thì hệ thống trả về booking của mọi phòng.
 * khởi tạo request
 * với token ":SC_token" trong header Cookie
 * gửi request "GET" đến "/api/booking/"
@@ -110,18 +110,18 @@
 * xem booking có mã ":SC_bookingId", gửi token "saitoken"
 
 # xem booking theo mã booking vừa nhận, gửi token đã đăng xuất
-// Gửi giống lúc xem bình thường, chỉ khác là token này đã đăng xuất trước đó.
+Gửi giống lúc xem bình thường, chỉ khác là token này đã đăng xuất trước đó.
 * xem booking theo mã booking vừa nhận
 
 # xem các booking của phòng <mã phòng>, gửi token sai
 * xem các booking của phòng <mã phòng>, gửi token "saitoken"
 
 # xem các booking của phòng <mã phòng>, gửi token đã đăng xuất
-// Gửi giống lúc xem bình thường, chỉ khác là token này đã đăng xuất trước đó.
+Gửi giống lúc xem bình thường, chỉ khác là token này đã đăng xuất trước đó.
 * xem các booking của phòng <mã phòng>
 
 # kiểm tra thông tin booking giống lúc tạo
-// So phòng, tên, họ, đặt cọc, ngày nhận phòng, ngày trả phòng. Response không có email và số điện thoại.
+So phòng, tên, họ, đặt cọc, ngày nhận phòng, ngày trả phòng. Response không có email và số điện thoại.
 
 * kiểm tra body response đúng với các điều kiện trong bảng
 

@@ -2,8 +2,8 @@
 
 tags: api, create-booking, success, R1, R3, R4
 
-// Bảng chỉ ghi phần thay đổi. Phần còn lại lấy theo scenario đầu tiên.
-// Email và số điện thoại không so được, vì hệ thống không trả về.
+Từ scenario thứ hai, bảng chỉ ghi phần thay đổi. Phần còn lại lấy theo scenario đầu tiên.
+Email và số điện thoại không so được, vì hệ thống không trả về.
 
 * ghi lại lịch phòng "1"
 

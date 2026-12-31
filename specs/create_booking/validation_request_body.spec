@@ -2,10 +2,9 @@
 
 tags: api, create-booking, request-body, fail, R1, R2, R3, R4
 
-// Status 400: thông tin thiếu hoặc sai.
-// Kiểu dữ liệu đúng: thông tin khách là chữ (string), đặt cọc là true hoặc false, mã phòng là số nguyên từ 1.
-// Bảng chỉ ghi phần thay đổi. Phần còn lại đều hợp lệ: phòng 1, từ ngày 10 đến ngày 13 tháng 5.
-// Riêng hai scenario cuối gửi body đúng như trong bảng.
+Kiểu dữ liệu đúng: thông tin khách là chữ (string), đặt cọc là true hoặc false, mã phòng là số nguyên từ 1.
+Bảng chỉ ghi phần thay đổi. Phần còn lại đều hợp lệ: phòng 1, từ ngày 10 đến ngày 13 tháng 5.
+Riêng hai scenario cuối gửi body đúng như trong bảng.
 
 * ghi lại lịch phòng "1"
 

@@ -2,7 +2,7 @@
 
 tags: integration, conflict, R2, R4
 
-// Thử 3 lần với 3 khoảng ngày khác nhau.
+Thử 3 lần với 3 khoảng ngày khác nhau.
 
 ## Khi hai khách cùng đặt một phòng cùng lúc
 

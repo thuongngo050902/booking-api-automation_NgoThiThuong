@@ -2,7 +2,7 @@
 
 tags: api, get-booking-unavailable, success, R1, R2
 
-// Ngày trả phòng không tính là một đêm, nên hai trường hợp dưới đây không trùng đêm nào.
+Ngày trả phòng không tính là một đêm, nên hai trường hợp dưới đây không trùng đêm nào.
 
 * phòng "1" đã có booking từ "2029-05-10" đến "2029-05-15"
 

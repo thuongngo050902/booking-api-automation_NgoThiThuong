@@ -2,7 +2,7 @@
 
 tags: integration, fail, R2, R4
 
-// Status 409: trùng lịch. Hệ thống phải kiểm tra lại lịch phòng lúc tạo booking.
+Lúc tra cứu phòng còn trống, nên hệ thống phải kiểm tra lại lịch phòng lúc tạo booking.
 
 ## Khi phòng vừa được khách khác đặt trong những ngày đó
 

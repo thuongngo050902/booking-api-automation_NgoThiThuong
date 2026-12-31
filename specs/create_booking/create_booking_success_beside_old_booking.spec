@@ -2,7 +2,7 @@
 
 tags: api, create-booking, success, R1, R2, R4
 
-// Ngày trả phòng không tính là một đêm, nên khách khác nhận phòng được trong ngày đó.
+Ngày trả phòng không tính là một đêm, nên khách khác nhận phòng được trong ngày đó.
 
 * phòng "1" đã có booking từ "2029-05-10" đến "2029-05-15"
 * ghi lại lịch phòng "1"

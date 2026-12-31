@@ -2,9 +2,8 @@
 
 tags: api, get-booking-by-id, fail
 
-// Status 403: không có quyền xem. Status 404: không tìm thấy booking. Status 405: gửi sai method.
-// Mã booking nằm trong URL, nên mã viết sai cũng trả 404.
-// Chỉ kiểm tra thông báo lỗi với mã abc và -1, vì theo source code, các mã khác không kèm thông báo lỗi.
+Mã booking nằm trong URL, nên mã không hợp lệ cũng mong đợi 404.
+Chỉ kiểm tra thông báo lỗi với mã abc và -1, vì theo source code, các mã khác không kèm thông báo lỗi.
 
 ## Khi không gửi token
 
@@ -39,7 +38,7 @@ tags: api, get-booking-by-id, fail
 
 ## Khi gửi sai method
 
-// Lần gửi sai method không được tạo thêm booking.
+Lần gửi sai method không được tạo thêm booking.
 
 * ghi lại lịch phòng "1"
 * tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-13"
@@ -51,8 +50,6 @@ tags: api, get-booking-by-id, fail
 * kiểm tra lịch phòng "1" chỉ thêm khoảng ngày "2029-05-10" đến "2029-05-13"
 
 ## Khi token không hợp lệ
-
-// Thử hai loại: token sai và token đã đăng xuất.
 
 * đăng nhập admin
 * đăng xuất admin

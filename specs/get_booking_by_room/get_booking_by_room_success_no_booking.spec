@@ -2,7 +2,7 @@
 
 tags: api, get-booking-by-room, success
 
-// Đề không nói rõ. Theo source code thì trả danh sách trống, không báo lỗi.
+Đề không nói rõ trường hợp này. Theo source code, hệ thống trả danh sách trống, không báo lỗi.
 
 * đăng nhập admin
 

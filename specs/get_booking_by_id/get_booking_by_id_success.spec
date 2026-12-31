@@ -2,7 +2,7 @@
 
 tags: api, get-booking-by-id, success, R4
 
-// Email và số điện thoại không so được, vì hệ thống không trả về.
+Email và số điện thoại không so được, vì hệ thống không trả về.
 
 * đăng nhập admin
 * tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-13"

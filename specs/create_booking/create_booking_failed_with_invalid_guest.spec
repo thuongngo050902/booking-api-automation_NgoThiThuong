@@ -2,9 +2,8 @@
 
 tags: api, create-booking, guest, fail, R3, R4
 
-// Status 400: thông tin thiếu hoặc sai.
-// Theo Swagger: tên 3 đến 18 ký tự, họ 3 đến 30 ký tự, số điện thoại 11 đến 21 ký tự.
-// Bảng chỉ ghi phần thay đổi. Phần còn lại đều hợp lệ: phòng 1, từ ngày 10 đến ngày 13 tháng 5.
+Theo Swagger: tên 3 đến 18 ký tự, họ 3 đến 30 ký tự, số điện thoại 11 đến 21 ký tự.
+Bảng chỉ ghi phần thay đổi. Phần còn lại đều hợp lệ: phòng 1, từ ngày 10 đến ngày 13 tháng 5.
 
 * ghi lại lịch phòng "1"
 

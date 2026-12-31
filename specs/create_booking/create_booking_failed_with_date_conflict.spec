@@ -2,15 +2,15 @@
 
 tags: api, create-booking, conflict, fail, R1, R2, R4
 
-// Status 409: trùng lịch, dù chỉ trùng một đêm.
-// Ngày trả phòng không tính là một đêm.
+Chỉ cần chung một đêm với booking cũ là trùng lịch.
+Ngày trả phòng không tính là một đêm, nên booking cũ gồm các đêm 10 đến 14 tháng 5.
 
 * phòng "1" đã có booking từ "2029-05-10" đến "2029-05-15"
 * ghi lại lịch phòng "1"
 
 ## Khi ngày đặt trùng hoàn toàn với booking cũ
 
-// Trùng từ đêm 10 đến đêm 14 tháng 5.
+Trùng từ đêm 10 đến đêm 14 tháng 5.
 
 * tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-15"
 * kiểm tra bị từ chối với status "409", không nhận được mã booking
@@ -18,7 +18,7 @@ tags: api, create-booking, conflict, fail, R1, R2, R4
 
 ## Khi ngày đặt trùng những đêm đầu của booking cũ
 
-// Trùng đêm 10 và đêm 11 tháng 5.
+Trùng đêm 10 và đêm 11 tháng 5.
 
 * tạo booking cho phòng "1" từ "2029-05-08" đến "2029-05-12"
 * kiểm tra bị từ chối với status "409", không nhận được mã booking
@@ -26,7 +26,7 @@ tags: api, create-booking, conflict, fail, R1, R2, R4
 
 ## Khi ngày đặt trùng những đêm cuối của booking cũ
 
-// Trùng đêm 13 và đêm 14 tháng 5.
+Trùng đêm 13 và đêm 14 tháng 5.
 
 * tạo booking cho phòng "1" từ "2029-05-13" đến "2029-05-17"
 * kiểm tra bị từ chối với status "409", không nhận được mã booking
@@ -72,7 +72,7 @@ tags: api, create-booking, conflict, fail, R1, R2, R4
 
 ## Khi ngày đặt trùng với booking cũ và có gửi kèm mã booking cũ
 
-// Đây là lần đặt mới, không phải sửa booking cũ.
+Gửi kèm mã booking cũ vẫn là đặt mới, không phải sửa booking cũ.
 
 * tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-15", gửi kèm mã booking cũ
 * kiểm tra bị từ chối với status "409", không nhận được mã booking

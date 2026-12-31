@@ -2,7 +2,7 @@
 
 tags: api, get-booking-summary, success, R2
 
-// Lịch phòng chỉ cho biết ngày đã có người đặt, không cho biết ai đặt.
+Lịch phòng chỉ cho biết ngày đã có người đặt, không cho biết ai đặt.
 
 * phòng "1" đã có booking từ "2029-05-10" đến "2029-05-13"
 

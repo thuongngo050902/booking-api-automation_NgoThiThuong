@@ -2,7 +2,7 @@
 
 tags: api, create-booking, request-header, fail, R4
 
-// Status 415: sai Content-Type, phải là application/json. Status 405: sai method, phải là POST.
+Request đúng dùng Content-Type application/json và method POST.
 
 * ghi lại lịch phòng "1"
 

@@ -23,7 +23,7 @@ Kết quả mong đợi lấy theo đề trước. [Swagger](https://automationi
 
 ## Dữ liệu
 
-- **Ngày trong spec là ngày mẫu.** Nếu đã có người đặt, mọi ngày trong scenario được dời cùng một số ngày sang khoảng trống. Ngày thật được ghi trong báo cáo.
+- **Ngày trong spec là ngày mẫu.** Nếu đã có người đặt, mọi ngày trong scenario được dời cùng một số ngày sang khoảng trống. Bảng `field | value` gửi nhiều lần thì mỗi lần dùng một khoảng ngày khác. Ngày thật được ghi trong báo cáo.
 - **Tự dọn.** Sau mỗi scenario, booking vừa tạo được xóa. Chạy `-NoAdmin` thì không xóa được.
 - **Trang web dùng chung.** Lịch phòng chỉ được so trong những ngày scenario dùng, để không Fail vì booking của người khác.
 
@@ -40,9 +40,9 @@ Kết quả mong đợi lấy theo đề trước. [Swagger](https://automationi
 
 ## Giới hạn
 
-- Trang web dùng chung nên TS050, TS051, TS058, TS080, TS082 có thể Fail nếu người khác đặt phòng đúng lúc chạy. Bốn scenario đầu có tag `retry`: Fail thì tự chạy lại, tổng cộng tối đa 3 lần.
+- Trang web dùng chung nên scenario nào tạo booking cũng có thể Fail nếu người khác đặt đúng khoảng ngày đó trong lúc chạy. TS050, TS051, TS058, TS080, TS082 dễ bị nhất, vì so cả lịch hoặc cả danh sách. Bốn scenario đầu có tag `retry`: Fail thì tự chạy lại, tổng cộng tối đa 3 lần.
 - TS038 dùng ngày cố định, nên được bỏ qua (Skipped) nếu ngày đó đã có booking.
-- TS016, TS017 chạy ở những ngày chưa ai đặt. TS012, TS013 cần chạy lại sau khi sửa BUG-03, vì bug này cũng làm phòng bị sót khỏi danh sách.
+- TS016, TS017 chạy ở những ngày chưa ai đặt, nên chỉ xác nhận hệ thống không báo lỗi. TS012, TS013 phải chạy lại sau khi sửa BUG-03, vì bug này cũng làm phòng bị sót khỏi danh sách.
 - TS076 gửi hai request gần như cùng lúc, thử 3 lần, nên không loại trừ hết lỗi đặt cùng lúc.
 - Hệ thống không trả về email và số điện thoại sau khi đặt, nên hai thông tin này không so được.
 - Thông báo lỗi chỉ kiểm tra field `error` không để trống. Bài test qua API, không đối chiếu database.

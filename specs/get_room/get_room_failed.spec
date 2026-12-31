@@ -2,9 +2,8 @@
 
 tags: api, get-room, fail, R2
 
-// Status 404: không tìm thấy phòng. Status 405: gửi sai method.
-// Mã phòng nằm trong URL, nên mã viết sai cũng trả 404.
-// Chỉ kiểm tra thông báo lỗi với mã abc và -1, vì theo source code, các mã khác không kèm thông báo lỗi.
+Mã phòng nằm trong URL, nên mã không hợp lệ cũng mong đợi 404.
+Chỉ kiểm tra thông báo lỗi với mã abc và -1, vì theo source code, các mã khác không kèm thông báo lỗi.
 
 ## Khi phòng không tồn tại
 

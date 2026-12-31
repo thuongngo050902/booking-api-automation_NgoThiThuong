@@ -2,8 +2,6 @@
 
 tags: api, get-booking-summary, fail
 
-// Status 400: mã phòng thiếu hoặc sai. Status 405: gửi sai method.
-
 ## Khi thiếu mã phòng
 
 * tra cứu lịch phòng, không gửi mã phòng

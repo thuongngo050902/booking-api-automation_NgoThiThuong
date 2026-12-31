@@ -1,5 +1,5 @@
-// Hệ thống: https://automationintesting.online. Path trong file này ghép sau URL đó.
-// Mọi request gửi kèm header Accept: application/json.
+Hệ thống: https://automationintesting.online. Path trong file này ghép sau URL đó.
+Mọi request gửi kèm header Accept: application/json.
 
 # tra cứu lịch phòng <mã phòng>
 * khởi tạo request
@@ -20,7 +20,7 @@
 * lưu lịch trong response làm lịch cũ của phòng <mã phòng>
 
 # kiểm tra lịch phòng <mã phòng> giữ nguyên
-// Chỉ so những ngày scenario dùng, vì người khác vẫn có thể đặt phòng vào ngày khác. Scenario không dùng ngày nào thì so cả lịch.
+Chỉ so những ngày scenario dùng, vì người khác vẫn có thể đặt phòng vào ngày khác. Scenario không dùng ngày nào thì so cả lịch.
 
 * tra cứu lịch phòng <mã phòng>
 * kiểm tra lịch trong response giống lịch cũ của phòng <mã phòng>
@@ -59,7 +59,7 @@
 * gửi request "GET" đến "/api/booking/summary"
 
 # tra cứu lịch phòng <mã phòng>, gửi sai method <method>
-// API này chỉ nhận method GET.
+API này chỉ nhận method GET.
 * khởi tạo request
 * với query params
 
@@ -90,7 +90,7 @@
 * gửi request "GET" đến "/api/booking/unavailable"
 
 # tra cứu danh sách phòng đã được đặt từ <ngày nhận phòng> đến <ngày trả phòng>, gửi sai method <method>
-// API này chỉ nhận method GET.
+API này chỉ nhận method GET.
 * khởi tạo request
 * với query params
 
@@ -102,7 +102,7 @@
 * gửi request <method> đến "/api/booking/unavailable"
 
 # tra cứu danh sách phòng đã được đặt nhiều lần, mỗi dòng một cặp ngày <bảng>
-// Mỗi dòng của bảng là một lần gửi. Cột checkin, checkout là query param, cột trường hợp không gửi đi.
+Mỗi dòng của bảng là một lần gửi. Cột checkin, checkout là query param, cột trường hợp không gửi đi.
 * khởi tạo request
 * gửi request "GET" đến "/api/booking/unavailable" nhiều lần, query params theo từng dòng <bảng>
 

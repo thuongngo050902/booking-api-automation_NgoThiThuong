@@ -2,8 +2,8 @@
 
 tags: integration, success, R2, R4
 
-// Mỗi scenario gọi nhiều API và kiểm tra dữ liệu giữa các API khớp nhau.
-// Email và số điện thoại không so được, vì hệ thống không trả về.
+Mỗi scenario gọi nhiều API và kiểm tra dữ liệu giữa các API khớp nhau.
+Email và số điện thoại không so được, vì hệ thống không trả về.
 
 ## Xem booking thành công khi dùng mã booking vừa nhận được
 

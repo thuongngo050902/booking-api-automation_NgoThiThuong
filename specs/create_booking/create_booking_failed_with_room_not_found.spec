@@ -2,8 +2,6 @@
 
 tags: api, create-booking, room, fail, R2, R4
 
-// Status 404: không tìm thấy phòng.
-
 * ghi lại lịch phòng "999999"
 
 ## Khi phòng không tồn tại

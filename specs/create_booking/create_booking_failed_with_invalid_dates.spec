@@ -2,9 +2,7 @@
 
 tags: api, create-booking, dates, fail, R1, R4
 
-// Status 400: ngày thiếu hoặc sai định dạng.
-// Status 409: ngày trả phòng trùng hoặc trước ngày nhận phòng, hoặc ngày nhận phòng đã qua.
-// Bảng chỉ ghi phần thay đổi. Phần còn lại đều hợp lệ: phòng 1, từ ngày 10 đến ngày 13 tháng 5.
+Bảng chỉ ghi phần thay đổi. Phần còn lại đều hợp lệ: phòng 1, từ ngày 10 đến ngày 13 tháng 5.
 
 * ghi lại lịch phòng "1"
 
@@ -44,8 +42,8 @@ tags: api, create-booking, dates, fail, R1, R4
 
 ## Khi ngày nhận phòng đã qua
 
-// Ngày đã qua thì không ở được nữa, nên hệ thống phải từ chối.
-// Nếu ngày này đã có người đặt thì bỏ qua scenario, vì không biết bị từ chối do ngày đã qua hay do trùng lịch.
+Ngày đã qua thì không ở được nữa, nên hệ thống phải từ chối.
+Nếu ngày này đã có người đặt thì bỏ qua scenario, vì không biết bị từ chối do ngày đã qua hay do trùng lịch.
 
 * bỏ qua scenario nếu phòng "1" đã có người đặt từ "2024-11-01" đến "2024-11-03"
 * tạo booking cho phòng "1" từ "2024-11-01" đến "2024-11-03"

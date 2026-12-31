@@ -2,8 +2,6 @@
 
 tags: api, get-booking-unavailable, fail
 
-// Status 400: ngày thiếu hoặc sai. Status 405: gửi sai method.
-
 ## Khi thiếu ngày nhận phòng hoặc ngày trả phòng
 
 * tra cứu danh sách phòng đã được đặt, chỉ gửi ngày trả phòng "2029-05-15"
