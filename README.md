@@ -21,7 +21,7 @@ Tự động hóa **83/91** Test Scenario của tuần 3. Chạy đủ ngày 31/
 
 | Báo cáo | Dùng để |
 |---|---|
-| [docs/BaoCao_KetQuaTest_Tuan4.pdf](docs/BaoCao_KetQuaTest_Tuan4.pdf) | **Đọc file này trước.** Báo cáo hoàn chỉnh: kết luận, danh sách bug, kết quả từng scenario, chi tiết bug kèm ảnh evidence |
+| [docs/BaoCao_KetQuaTest_Tuan4.pdf](docs/BaoCao_KetQuaTest_Tuan4.pdf) | **Đọc file này trước.** Báo cáo hoàn chỉnh: kết luận, danh sách bug, kết quả từng scenario, chi tiết bug kèm ảnh evidence. Có [bản Word](docs/BaoCao_KetQuaTest_Tuan4.docx) |
 | [docs/test-report.md](docs/test-report.md) | Cùng kết quả, đọc ngay trên GitHub. Có thêm lưu ý khi sửa và cách chạy lại test cho từng bug |
 | `reports/html-report/index.html` | Báo cáo do Gauge sinh ra, làm bằng chứng cho lần chạy. Tải repo về rồi mở |
 
