@@ -37,7 +37,6 @@ Kết quả mong đợi lấy theo đề trước. [Swagger](https://automationi
 - TS079, TS094: dùng phòng 888888 thay cho 999999, vì TS039 và TS098 đặt thử ở phòng 999999.
 - TS028: lần đặt thứ hai từ 2029-05-14 đến 2029-05-17. TS072, TS098: đổi tên khách.
 - TS056, TS061: dùng token đã đăng xuất thay cho token hết hạn.
-- BUG-12 (tra cứu với ngày trả phòng trùng hoặc trước ngày nhận phòng vẫn trả 200) không tính là bug, vì đề không quy định cho phần tra cứu và source code trả danh sách trống. BUG-03 vẫn tính, vì tra cứu sót phòng làm khách tưởng phòng còn trống, trái với R2.
 
 ## Giới hạn
 
