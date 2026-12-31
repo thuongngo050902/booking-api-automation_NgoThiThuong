@@ -136,7 +136,7 @@ Mã và tên lấy từ bài tuần 3. Bấm vào mã để mở scenario trong 
 | [TS089](../specs/create_booking/create_booking_failed_with_date_conflict.spec#L77) | Tạo booking thất bại khi chỉ trùng 1 đêm với booking cũ | Cả 2 lần đều trả 409, không nhận được mã booking, lịch phòng 1 không đổi | ✅ Pass |
 | [TS090](../specs/create_booking/create_booking_failed_with_date_conflict.spec#L92) | Tạo booking thất bại khi trùng lịch và gửi kèm mã booking cũ | Vẫn trả 201, tạo booking mã 15. Lịch phòng 1 có thêm 2029-05-10 đến 2029-05-15, trùng với booking mã 14 đã có | ❌ **Fail** [BUG-01](#bug-01) |
 
-### Xem booking
+### Xem booking theo mã
 
 | Mã | Test Scenario | Kết quả thực tế | Kết quả |
 |---|---|---|---|
@@ -158,7 +158,7 @@ Mã và tên lấy từ bài tuần 3. Bấm vào mã để mở scenario trong 
 | [TS094](../specs/get_booking_by_room/get_booking_by_room_success_no_booking.spec#L11) | Xem booking của phòng không thấy booking nào khi phòng không tồn tại | Trả 200, danh sách không có booking nào | ✅ Pass |
 | [TS095](../specs/get_booking_by_room/get_booking_by_room_failed.spec#L15) | Xem booking của phòng thất bại khi mã phòng không hợp lệ | Mã phòng abc: trả 500. Tuần 3 còn thử mã 0 và -1, tuần này chưa đưa vào vì chưa chốt kết quả mong đợi | ❌ **Fail** [BUG-09](#bug-09) |
 
-### Integration test
+### Dữ liệu khớp giữa các API
 
 | Mã | Test Scenario | Kết quả thực tế | Kết quả |
 |---|---|---|---|
