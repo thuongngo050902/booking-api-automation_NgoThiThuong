@@ -21,8 +21,8 @@ Tự động hóa **83/91** Test Scenario của tuần 3. Chạy đủ ngày 31/
 
 | Báo cáo | Dùng để |
 |---|---|
-| [docs/BaoCao_KetQuaTest_Tuan4.pdf](docs/BaoCao_KetQuaTest_Tuan4.pdf) | **Đọc file này trước.** Báo cáo hoàn chỉnh: kết luận, danh sách bug, kết quả từng scenario, chi tiết bug kèm ảnh evidence. Có [bản Word](docs/BaoCao_KetQuaTest_Tuan4.docx) |
-| [docs/test-report.md](docs/test-report.md) | Cùng kết quả, đọc ngay trên GitHub. Có thêm lưu ý khi sửa và cách chạy lại test cho từng bug |
+| [docs/BaoCao_KetQuaTest_Tuan4.pdf](docs/BaoCao_KetQuaTest_Tuan4.pdf) | **Đọc file này trước.** Báo cáo hoàn chỉnh: kết luận, danh sách bug, kết quả từng scenario, chi tiết bug kèm ảnh evidence chụp từ báo cáo Gauge (đã ẩn các bước con không gửi request và không lỗi). Có [bản Word](docs/BaoCao_KetQuaTest_Tuan4.docx) |
+| [docs/test-report.md](docs/test-report.md) | Cùng kết quả, đọc ngay trên GitHub. Có thêm request để chép và cách chạy lại test cho từng bug |
 | `reports/html-report/index.html` | Báo cáo do Gauge sinh ra, làm bằng chứng cho lần chạy. Tải repo về rồi mở |
 
 Trong báo cáo Gauge, màu đỏ là Fail và màu xanh là Pass. Scenario tên "… thất bại" màu xanh nghĩa là hệ thống từ chối đúng. "Success Rate" ở trang đầu tính theo số file spec, không theo số scenario.
@@ -39,7 +39,7 @@ Trong báo cáo Gauge, màu đỏ là Fail và màu xanh là Pass. Scenario tên
 | [BUG-04](docs/test-report.md#bug-04) | Không đặt được phòng khi ngày trả phòng trùng ngày nhận phòng của booking đã có | 201, tạo được booking |
 | [BUG-05](docs/test-report.md#bug-05) | Không gửi email hoặc số điện thoại vẫn đặt được phòng | 400, không tạo booking |
 
-Còn 7 bug khác: dữ liệu khác Swagger vẫn đặt được phòng ([BUG-06](docs/test-report.md#bug-06), [BUG-07](docs/test-report.md#bug-07)), hệ thống trả lỗi 500 thay vì 400 hoặc 404 ([BUG-08](docs/test-report.md#bug-08), [BUG-09](docs/test-report.md#bug-09), [BUG-10](docs/test-report.md#bug-10), [BUG-11](docs/test-report.md#bug-11)), và đặt được phòng cho ngày đã qua ([BUG-13](docs/test-report.md#bug-13)). Riêng BUG-09 còn có nguy cơ SQL injection, cần dev xác nhận trước khi release. Chi tiết ở [docs/test-report.md](docs/test-report.md#danh-sách-bug).
+Còn 7 bug khác: dữ liệu khác Swagger vẫn đặt được phòng ([BUG-06](docs/test-report.md#bug-06), [BUG-07](docs/test-report.md#bug-07)), hệ thống trả lỗi 500 thay vì 400 hoặc 404 ([BUG-08](docs/test-report.md#bug-08), [BUG-09](docs/test-report.md#bug-09), [BUG-10](docs/test-report.md#bug-10), [BUG-11](docs/test-report.md#bug-11)), và đặt được phòng cho ngày đã qua ([BUG-13](docs/test-report.md#bug-13), đề không ghi rõ, cần xác nhận). Riêng BUG-09 còn có nguy cơ SQL injection, cần dev xác nhận trước khi release. Chi tiết ở [docs/test-report.md](docs/test-report.md#danh-sách-bug).
 
 ## Cách đọc
 

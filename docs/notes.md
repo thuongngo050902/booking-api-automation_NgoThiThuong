@@ -51,11 +51,12 @@ Chạy một phần thì thêm `-DspecsDir=specs/get_room` vào cuối, và `gau
 ## Giới hạn
 
 - TS050, TS051, TS080 không gửi ngày nên phải so cả lịch. TS058 so tổng số booking của phòng. TS082 cần mọi phòng đều trống. Năm scenario này có thể Fail nếu người khác đặt phòng đúng lúc chạy, khi đó chạy lại.
-- TS079, TS094 dùng phòng 888888 không tồn tại. BUG-02 cho đặt cả phòng này, nên hai scenario có thể Fail nếu có người đặt. TS082 cũng vậy với các phòng không tồn tại khác.
+- TS079, TS094 dùng phòng 888888 không tồn tại, thay cho 999999 của tuần 3, vì TS039 và TS098 có thể tạo booking ở phòng 999999. BUG-02 cho đặt cả phòng 888888, nên hai scenario có thể Fail nếu có người đặt. TS082 cũng vậy với các phòng không tồn tại khác.
 - TS078, TS095 chỉ kiểm tra mã phòng `abc`. Với mã 0 và -1, tuần 3 em mong đợi 400 còn source code trả 200, chưa chốt được bên nào đúng.
 - TS012, TS013 đang Pass, nhưng BUG-03 cũng làm phòng bị sót khỏi danh sách. Sửa BUG-03 xong cần chạy lại.
 - TS068, TS097, TS098 chỉ kiểm tra qua API, chưa đối chiếu database vì em không có quyền truy cập.
 - TS068 gọi API giống TS054. Em giữ cả hai như tuần 3: TS054 kiểm tra API xem booking, TS068 kiểm tra dữ liệu giữa hai API.
+- TS028 đặt lần thứ hai từ 2029-05-14 đến 2029-05-17, tuần 3 là 2029-05-13 đến 2029-05-16. Trường hợp đặt đúng ngày booking cũ trả phòng đã có ở TS042.
 - TS056, TS061 dùng token đã đăng xuất thay cho token hết hạn, để không phải chờ.
 - TS038 dùng ngày cố định, nên bị bỏ qua (Skipped) nếu ngày đó đã có booking, của người khác hoặc của lần chạy `-NoAdmin` trước.
 - API không trả về email và số điện thoại, nên không so được sau khi đặt.
