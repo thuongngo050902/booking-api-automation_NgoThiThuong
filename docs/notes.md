@@ -23,7 +23,7 @@ Kết quả mong đợi lấy theo đề trước. [Swagger](https://automationi
 
 ## Dữ liệu
 
-- **Ngày trong spec là ngày mẫu.** Nếu đã có người đặt, mọi ngày trong scenario được dời cùng một số ngày sang khoảng trống. Bảng `field | value` gửi nhiều lần thì mỗi lần dùng một khoảng ngày khác. Ngày thật được ghi trong báo cáo.
+- **Ngày trong spec là ngày mẫu.** Nếu đã có người đặt, mọi ngày trong scenario được dời cùng một số ngày sang khoảng trống. Bảng `field | value` gửi nhiều lần thì mỗi lần dùng một khoảng ngày khác. Ngày mẫu phải nằm trong 2029-05-07 đến 2029-05-18. Ngày khác trong tháng 05/2029 sẽ báo lỗi, ngày ngoài tháng này được giữ nguyên. Ngày thật được ghi trong báo cáo.
 - **Tự dọn.** Sau mỗi scenario, booking vừa tạo được xóa. Chạy `-NoAdmin` thì không xóa được.
 - **Trang web dùng chung.** Lịch phòng chỉ được so trong những ngày scenario dùng, để không Fail vì booking của người khác.
 
@@ -37,6 +37,7 @@ Kết quả mong đợi lấy theo đề trước. [Swagger](https://automationi
 - TS079, TS094: dùng phòng 888888 thay cho 999999, vì TS039 và TS098 đặt thử ở phòng 999999.
 - TS028: lần đặt thứ hai từ 2029-05-14 đến 2029-05-17. TS072, TS098: đổi tên khách.
 - TS056, TS061: dùng token đã đăng xuất thay cho token hết hạn.
+- BUG-12 (tra cứu với ngày trả phòng trùng hoặc trước ngày nhận phòng vẫn trả 200) không tính là bug, vì đề không quy định cho phần tra cứu và source code trả danh sách trống. BUG-03 vẫn tính, vì tra cứu sót phòng làm khách tưởng phòng còn trống, trái với R2.
 
 ## Giới hạn
 
@@ -50,12 +51,35 @@ Kết quả mong đợi lấy theo đề trước. [Swagger](https://automationi
 
 ## Gửi request bằng tay
 
+Dùng Git Bash hoặc Terminal của macOS, Linux. Ngày đã có người đặt thì đổi sang ngày khác.
+
+```shell
+curl -i -L "https://automationintesting.online/api/booking/" \
+  -H "Content-Type: application/json" -H "Accept: application/json" \
+  -d '{"roomid":1,"firstname":"Testan","lastname":"Nguyenqc","email":"qc.test@example.com","phone":"01234567890","depositpaid":false,"bookingdates":{"checkin":"2029-05-10","checkout":"2029-05-13"}}'
+curl -i -L "https://automationintesting.online/api/room/999999" -H "Accept: application/json"
+```
+
+Đăng nhập và xóa booking:
+
 Tài khoản demo ghi trong README của [source code hệ thống](https://github.com/mwinteringham/restful-booker-platform). Token nằm trong header `Set-Cookie` của lệnh đầu. Trang dùng chung, nên thử xong thì xóa booking.
 
 ```shell
 curl -i "https://automationintesting.online/api/auth/login" -H "Content-Type: application/json" -d '{"username":"<tài khoản>","password":"<mật khẩu>"}'
 curl -i -X DELETE "https://automationintesting.online/api/booking/<bookingid>" -H "Cookie: token=<token>"
 ```
+
+## Tùy chọn khi chạy
+
+Thêm vào cuối lệnh `run-tests.ps1`:
+
+- `-Spec specs/get_room`: chỉ chạy một thư mục hoặc một file. Nhiều thư mục thì viết `"specs/get_room,specs/integration"`. Thêm `:số dòng` sau tên file để chạy một scenario.
+- `-Tags smoke`: chỉ chạy một nhóm. `smoke` gồm 2 scenario kiểm tra nhanh: tra cứu phòng và tạo booking.
+- `-NoAdmin`: không cần tài khoản admin.
+
+Đã khai báo sẵn biến `BOOKING_ADMIN_USERNAME`, `BOOKING_ADMIN_PASSWORD` thì script không hỏi tài khoản. Đây là tài khoản demo công khai, ghi trong README của [source code hệ thống](https://github.com/mwinteringham/restful-booker-platform).
+
+Test hệ thống ở địa chỉ khác: sửa `base_url` trong `env/default/default.properties`. Không chạy song song (`--parallel`), vì các scenario dùng chung lịch phòng và token admin.
 
 ## Chạy trên macOS, Linux
 
@@ -66,6 +90,26 @@ sh mvnw -q test-compile gauge:execute
 ```
 
 Chạy một phần thì thêm `-DspecsDir=specs/get_room` vào cuối, và `gauge_reports_dir=target/report` vào đầu lệnh để không ghi đè báo cáo trong `reports/`.
+
+## Đọc báo cáo Gauge
+
+- Màu đỏ là Fail, màu xanh là Pass. Scenario tên "… thất bại" mà Pass nghĩa là hệ thống từ chối đúng.
+- Nhiều spec trùng tên. File báo cáo của mỗi spec nằm trong `reports/html-report/specs/`, cùng thư mục và cùng tên với file spec.
+- Token, mật khẩu và response của API xem booking được che. Tên, email, số điện thoại trong request là dữ liệu mẫu.
+
+## Từ một bước trong spec tới code
+
+1. Chép câu sau dấu `*` trong spec, bỏ phần trong ngoặc kép, rồi tìm trong `concepts/` ở các dòng bắt đầu bằng `#`.
+2. Dòng `*` trong concept là step, tìm ở dòng `@Step` trong `src/test/java/booking/steps/`, hoặc là một concept khác, tìm tiếp trong `concepts/`.
+3. `ApiSteps` gửi request, `CheckSteps` so response, `CalendarSteps` so lịch phòng.
+
+## Ký hiệu trong spec
+
+- Dòng `#` ghép với dòng `## Khi …` thành một Test Scenario. Dòng `*` nằm trước dòng `##` đầu tiên là precondition, chạy trước mỗi scenario trong file.
+- Dòng chữ thường, không bắt đầu bằng `#`, `*`, `|` hay `tags:`, là ghi chú, không chạy.
+- `ghi lại lịch phòng`: nhớ lịch hiện tại để cuối scenario so lại, không thay đổi gì trên hệ thống.
+- Mã `abc` nằm trong URL, như `/api/room/abc`, thì mong đợi 404. Mã `abc` gửi kèm để lọc, như `?roomid=abc`, thì mong đợi 400.
+- `booking_flow.spec`: mỗi dòng `##` đã là một câu đầy đủ, không cần ghép với dòng `#`.
 
 ## Ký hiệu trong concept
 

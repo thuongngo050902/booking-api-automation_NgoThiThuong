@@ -1,11 +1,10 @@
 # Automation test API đặt phòng khách sạn
 
-Bài tập tuần 4, Automation Testing bằng Gauge và Java. Phạm vi: API.
-Hệ thống được test: https://automationintesting.online
+Bài tập tuần 4: kiểm thử tự động API của trang đặt phòng https://automationintesting.online bằng Gauge và Java.
 
-Phần kết quả test và bug có bản [PDF](docs/BaoCao_KetQuaTest_Tuan4.pdf) và [Word](docs/BaoCao_KetQuaTest_Tuan4.docx), kèm ảnh evidence của từng bug.
+Báo cáo kết quả test kèm ảnh evidence: [PDF](docs/BaoCao_KetQuaTest_Tuan4.pdf) · [Word](docs/BaoCao_KetQuaTest_Tuan4.docx)
 
-**Mục lục:** [Kết quả](#kết-quả) · [Đối chiếu với đề](#đối-chiếu-với-đề) · [Cách đọc spec](#cách-đọc-spec) · [Chạy test](#chạy-test) · [Danh sách bug](#danh-sách-bug) · [Kết quả scenario](#kết-quả-scenario) · [Chi tiết bug](#chi-tiết-bug)
+**Mục lục:** [Kết quả](#kết-quả) · [Danh sách bug](#danh-sách-bug) · [Cấu trúc thư mục](#cấu-trúc-thư-mục) · [Kết quả scenario](#kết-quả-scenario) · [Chi tiết bug](#chi-tiết-bug) · [Chạy test](#chạy-test)
 
 ## Kết quả
 
@@ -13,150 +12,49 @@ Phần kết quả test và bug có bản [PDF](docs/BaoCao_KetQuaTest_Tuan4.pdf
 
 **86 scenario** tự động. Chạy đủ ngày 31/12/2026: **66 Pass (76.7%), 20 Fail (23.3%), 0 Skipped**. Tìm thấy **12 bug**, trong đó 5 bug sai yêu cầu của đề.
 
+| API | Scenario | Pass | Fail | % Pass | Spec |
+|---|---|---|---|---|---|
+| Tra cứu phòng: `GET /api/room/{roomid}` | 4 | 2 | 2 | 50% | [get_room](specs/get_room) |
+| Tra cứu lịch phòng: `GET /api/booking/summary` | 5 | 4 | 1 | 80% | [get_booking_summary](specs/get_booking_summary) |
+| Tra cứu phòng đã được đặt: `GET /api/booking/unavailable` | 15 | 10 | 5 | 67% | [get_booking_unavailable](specs/get_booking_unavailable) |
+| Tạo booking: `POST /api/booking/` | 42 | 32 | 10 | 76% | [create_booking](specs/create_booking) |
+| Xem booking theo mã: `GET /api/booking/{bookingid}` | 6 | 6 | 0 | 100% | [get_booking_by_id](specs/get_booking_by_id) |
+| Xem booking của phòng: `GET /api/booking/?roomid=` | 6 | 5 | 1 | 83% | [get_booking_by_room](specs/get_booking_by_room) |
+| Dữ liệu khớp giữa các API | 8 | 7 | 1 | 88% | [integration](specs/integration) |
+
 | | |
 |---|---|
 | **Lý do** | Còn 5 bug sai yêu cầu của đề về ngày nhận và trả phòng (R1), phòng và trùng lịch (R2), thông tin khách (R3):<br>- BUG-01: đặt trùng lịch được khi gửi kèm mã booking cũ<br>- BUG-02: đặt được phòng không tồn tại<br>- BUG-03: tra cứu bị sót phòng đã được đặt<br>- BUG-04: không đặt được phòng khi trả phòng đúng ngày khách khác nhận phòng<br>- BUG-05: không gửi email hoặc số điện thoại vẫn đặt được |
-| **Đề xuất** | 1. Sửa trước khi release: BUG-01 đến BUG-05, vì sai yêu cầu của đề.<br>2. Dev kiểm tra trước khi release: BUG-09, vì có nguy cơ SQL injection, tức là người ngoài có thể đọc hoặc sửa dữ liệu.<br>3. Sửa sau: BUG-06, BUG-07, BUG-08, BUG-10, BUG-11, BUG-13.<br>Sửa xong chạy lại đủ 86 scenario. |
-
-![86 scenario: 66 Pass, 20 Fail, 12 bug. Tỷ lệ Pass theo từng API](docs/images/test-result.png)
-
-| API | Scenario | Pass | Fail | % Pass | Thư mục trong `specs/` |
-|---|---|---|---|---|---|
-| Tra cứu phòng: `GET /api/room/{roomid}` | 4 | 2 | 2 | 50% | `get_room` |
-| Tra cứu lịch phòng: `GET /api/booking/summary` | 5 | 4 | 1 | 80% | `get_booking_summary` |
-| Tra cứu phòng đã được đặt: `GET /api/booking/unavailable` | 15 | 10 | 5 | 67% | `get_booking_unavailable` |
-| Tạo booking: `POST /api/booking/` | 42 | 32 | 10 | 76% | `create_booking` |
-| Xem booking theo mã: `GET /api/booking/{bookingid}` | 6 | 6 | 0 | 100% | `get_booking_by_id` |
-| Xem booking của phòng: `GET /api/booking/?roomid=` | 6 | 5 | 1 | 83% | `get_booking_by_room` |
-| Dữ liệu khớp giữa các API | 8 | 7 | 1 | 88% | `integration` |
-
-5 scenario của tuần 3 không đưa vào: 3 scenario trùng với scenario khác, 2 scenario cần phòng chưa có booking nào mà trang không có. Xem [lý do](#scenario-không-đưa-vào-bài-này).
-
-Kết quả mong đợi lấy theo đề, Swagger (tài liệu mô tả API của hệ thống) và source code, không sửa theo kết quả chạy. Các điểm khác tuần 3 ghi ở [notes.md](docs/notes.md#khác-tuần-3).
-
-- Request và response của từng scenario nằm trong báo cáo Gauge `reports/html-report/index.html`.
-- Trong báo cáo Gauge, màu đỏ là Fail và màu xanh là Pass.
-- Scenario tên "… thất bại" mà Pass nghĩa là hệ thống từ chối đúng.
-- Token, mật khẩu và response của API xem booking được che.
-- Tên, email, số điện thoại trong request là dữ liệu mẫu.
-
-## Đối chiếu với đề
-
-| Đề yêu cầu | Bài làm | Xem ở |
-|---|---|---|
-| Bám sát Test Scenario đã thiết kế | 86 scenario, giữ mã TS và tên của tuần 3. 5 scenario không đưa vào đều có lý do | [Kết quả scenario](#kết-quả-scenario) |
-| Spec và scenario rõ ràng, dễ đọc | Bước viết bằng lời thường. Dòng `#` ghép với dòng `## Khi …` thành một câu Test Scenario | [Cách đọc spec](#cách-đọc-spec), [specs/](specs) |
-| Step tái sử dụng giữa nhiều scenario | 86 scenario dùng chung 67 concept và 39 step Java. Ví dụ: bước `kiểm tra lịch phòng … giữ nguyên` có trong 38 scenario | [concepts/](concepts) |
-| Xác minh kết quả thực tế so với mong đợi | Scenario nào cũng kiểm tra status. Tùy trường hợp kiểm tra thêm header, body, lịch phòng trước và sau khi gửi. Khi sai, báo cáo ghi "Đúng ra … Thực tế …" | [CheckSteps.java](src/test/java/booking/steps/CheckSteps.java), [CalendarSteps.java](src/test/java/booking/steps/CalendarSteps.java) |
-| Thực thi lại được | Ngày đã có người đặt thì tự dời sang ngày trống. Booking do test tạo được xóa sau mỗi scenario | [SampleDates.java](src/test/java/booking/support/SampleDates.java), [Hooks.java](src/test/java/booking/steps/Hooks.java) |
-| Báo cáo kết quả từ Gauge | Báo cáo HTML do Gauge sinh ra từ lần chạy 31/12/2026 | [reports/html-report/](reports/html-report) |
-| Mã nguồn hợp lý, dễ đọc, dễ bảo trì | Chia 3 phần: `api` gửi request, `steps` là step của Gauge, `support` là dữ liệu và phần dùng chung. Code có comment tiếng Việt | [src/test/java/booking/](src/test/java/booking) |
-
-![Trang đầu báo cáo Gauge của lần chạy 31/12/2026](docs/images/gauge-report.png)
-
-"Success Rate 57%" trong báo cáo Gauge tính theo file spec: 16 trên 28 file không có scenario Fail. Tính theo scenario là 66 trên 86. Nhiều spec trùng tên trong báo cáo: file báo cáo của mỗi spec nằm trong `reports/html-report/specs/`, cùng thư mục và cùng tên với file spec.
-
-## Cách đọc spec
-
-Ví dụ trong [create_booking_failed_with_date_conflict.spec](specs/create_booking/create_booking_failed_with_date_conflict.spec):
-
-```text
-# Tạo booking thất bại
-
-* phòng "1" đã có booking từ "2029-05-10" đến "2029-05-15"
-* ghi lại lịch phòng "1"
-
-## Khi ngày đặt trùng hoàn toàn với booking cũ
-
-* tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-15"
-* kiểm tra bị từ chối với status "409", không nhận được mã booking
-* kiểm tra lịch phòng "1" giữ nguyên
-```
-
-- `#` ghép với `##` thành một Test Scenario, ở đây là "Tạo booking thất bại khi ngày đặt trùng hoàn toàn với booking cũ".
-- `*` nằm trước dòng `##` đầu tiên là precondition, chạy trước mỗi scenario trong file.
-- Dòng chữ thường, không bắt đầu bằng `#`, `*`, `|` hay `tags:`, là ghi chú, không chạy.
-- Ngày trong spec là ngày mẫu, được dời sang ngày khác nếu đã có người đặt. Bảng `field | value` gửi nhiều lần thì mỗi lần dùng một khoảng ngày khác. Ngày mẫu phải nằm trong 2029-05-07 đến 2029-05-18, ngày ngoài khoảng này không được dời. Booking do test tạo được xóa sau mỗi scenario.
-- `R1` đến `R4`: quy tắc của đề. R1 là ngày nhận và trả phòng, R2 là phòng và trùng lịch, R3 là thông tin khách, R4 là lưu đúng khi thành công và không lưu gì khi bị từ chối.
-
-<details>
-<summary>Giải thích thuật ngữ</summary>
-
-- `ghi lại lịch phòng`: nhớ lịch hiện tại để cuối scenario so lại, không thay đổi gì trên hệ thống.
-- `status`: mã hệ thống trả về. Mã 2xx là thành công, 4xx là bị từ chối, 500 là hệ thống gặp lỗi khi xử lý. Nghĩa từng mã ở [docs/notes.md](docs/notes.md#căn-cứ-của-kết-quả-mong-đợi).
-- `method`: loại request, GET là xem, POST là tạo mới. `body`: phần thông tin gửi lên khi đặt phòng.
-- `field`: một ô thông tin, như tên hoặc email. `token`: mã nhận được khi đăng nhập admin.
-- Mã `abc` nằm trong URL, như `/api/room/abc`, thì mong đợi 404. Mã `abc` gửi kèm để lọc, như `?roomid=abc`, thì mong đợi 400.
-- `booking_flow.spec`: mỗi dòng `##` đã là một câu đầy đủ, không cần ghép với dòng `#`.
-
-</details>
-
-| Muốn xem | Mở |
-|---|---|
-| Kiểm tra trường hợp nào | `specs/` |
-| Gọi API nào, gửi gì, kiểm tra field nào | `concepts/`. Chép câu sau dấu `*` trong spec, bỏ phần trong ngoặc kép, rồi tìm ở các dòng bắt đầu bằng `#` |
-| Code gửi request và so kết quả | `src/test/java/booking/steps/`: `ApiSteps` gửi request, `CheckSteps` so response, `CalendarSteps` so lịch phòng. Dòng `*` trong concept là step, tìm ở dòng `@Step`, hoặc là một concept khác, tìm ở dòng `#` trong `concepts/` |
-| Request đã gửi và response thật | `reports/html-report/specs/`, file cùng tên với spec. |
-
-## Chạy test
-
-Cần JDK 17 trở lên và [Gauge](https://docs.gauge.org/getting_started/installing-gauge.html). Không cần cài Maven.
-
-```shell
-git clone https://github.com/thuongngo050902/booking-api-automation.git
-cd booking-api-automation
-gauge install java --version 1.0.5
-gauge install html-report
-```
-
-Trên Windows:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\run-tests.ps1
-```
-
-Chạy đủ mất khoảng 4 phút, báo cáo nằm trong `reports/`. Có scenario Fail thì lệnh kết thúc bằng lỗi build, đây là bình thường. Không chạy song song (`--parallel`), vì các scenario dùng chung lịch phòng và token admin. Test hệ thống ở địa chỉ khác: sửa `base_url` trong `env/default/default.properties`.
-
-Script hỏi tài khoản admin, chỉ dùng trong lần chạy đó và không lưu lại. Đã khai báo sẵn biến `BOOKING_ADMIN_USERNAME`, `BOOKING_ADMIN_PASSWORD` thì không hỏi. Đây là tài khoản demo công khai, ghi trong README của [source code hệ thống](https://github.com/mwinteringham/restful-booker-platform). Thêm vào cuối lệnh:
-
-- `-NoAdmin`: không cần tài khoản. 11 scenario xem booking bị bỏ qua, và booking do test tạo không được xóa khỏi trang.
-- `-Spec specs/get_room`: chỉ chạy một thư mục hoặc một file. Nhiều thư mục thì viết `"specs/get_room,specs/integration"`. Thêm `:số dòng` sau tên file để chạy một scenario.
-- `-Tags smoke`: chỉ chạy một nhóm. `smoke` gồm 2 scenario kiểm tra nhanh: tra cứu phòng và tạo booking.
-
-Căn cứ chọn mã lỗi, cách chuẩn bị dữ liệu, giới hạn, cách chạy trên macOS và Linux: [docs/notes.md](docs/notes.md).
+| **Đề xuất** | 1. Sửa trước khi release: BUG-01 đến BUG-05, vì sai yêu cầu của đề.<br>2. Dev kiểm tra trước khi release: BUG-09, vì có nguy cơ SQL injection.<br>3. Sửa sau: BUG-06, BUG-07, BUG-08, BUG-10, BUG-11, BUG-13.<br>Sửa xong chạy lại đủ 86 scenario. |
 
 ## Danh sách bug
 
-Status code: 200 và 201 là thành công, 4xx là hệ thống từ chối request, 500 là hệ thống gặp lỗi khi xử lý. Method là loại request: GET là xem, POST là tạo mới. Body là phần thông tin gửi kèm request. Token là mã nhận được khi đăng nhập admin.
+| Bug | Lỗi | Mong đợi | Thực tế | Ảnh hưởng | Scenario |
+|---|---|---|---|---|---|
+| [BUG-01](#bug-01) | Đặt trùng lịch được khi gửi kèm mã booking cũ | 409, không tạo booking | **201, tạo thêm booking trùng ngày** | Hai khách cùng giữ một phòng trong cùng một đêm | [TS090](specs/create_booking/create_booking_failed_with_date_conflict.spec#L73) |
+| [BUG-02](#bug-02) | Đặt được phòng không tồn tại | 404, không tạo booking | **201, vẫn tạo booking** | Khách nhận được booking cho phòng không có thật | [TS039](specs/create_booking/create_booking_failed_with_room_not_found.spec#L7), [TS098](specs/integration/booking_flow_failed.spec#L10) |
+| [BUG-03](#bug-03) | Tra cứu bị sót phòng đã được đặt khi ngày tra cứu chỉ trùng một phần booking | 200, danh sách có phòng đã được đặt | **200, danh sách trống** | Người tra cứu tưởng phòng còn trống, đến lúc đặt mới bị từ chối | [TS008](specs/get_booking_unavailable/get_booking_unavailable_success.spec#L18), [TS009](specs/get_booking_unavailable/get_booking_unavailable_success.spec#L26), [TS010](specs/get_booking_unavailable/get_booking_unavailable_success.spec#L34), [TS081](specs/get_booking_unavailable/get_booking_unavailable_success.spec#L50) |
+| [BUG-04](#bug-04) | Không đặt được phòng khi trả phòng đúng ngày khách khác nhận phòng | 201, tạo được booking | **409, bị từ chối** | Phòng còn trống nhưng khách không đặt được | [TS043](specs/create_booking/create_booking_success_beside_old_booking.spec#L16) |
+| [BUG-05](#bug-05) | Không gửi email hoặc số điện thoại vẫn đặt được phòng | 400, không tạo booking | **201, vẫn tạo booking** | Có booking mà không liên hệ được với khách | [TS023](specs/create_booking/create_booking_failed_with_invalid_guest.spec#L36), [TS024](specs/create_booking/create_booking_failed_with_invalid_guest.spec#L49) |
+| [BUG-06](#bug-06) | Không gửi thông tin đặt cọc, hoặc gửi kiểu số, vẫn đặt được phòng | 400, không tạo booking | **201, vẫn tạo booking** | Thông tin đặt cọc được lưu sai: không gửi thì lưu là chưa cọc (false), gửi 123 thì lưu là đã cọc (true) | [TS029](specs/create_booking/validation_request_body.spec#L11), [TS030](specs/create_booking/validation_request_body.spec#L48) |
+| [BUG-07](#bug-07) | Tên, họ, số điện thoại gửi kiểu số vẫn đặt được phòng | 400, không tạo booking | **201, vẫn tạo booking** | Tên, họ gửi số 12345 được tự đổi thành chữ, người gọi API không biết mình gửi sai kiểu | [TS087](specs/create_booking/validation_request_body.spec#L33) |
+| [BUG-08](#bug-08) | Tra cứu phòng không tồn tại (999999, 0) bị lỗi 500 | 404 | **500** | Người gọi API tưởng hệ thống bị lỗi, không biết là phòng không tồn tại | [TS002](specs/get_room/get_room_failed.spec#L8), [TS003](specs/get_room/get_room_failed.spec#L14) |
+| [BUG-09](#bug-09) | Mã phòng `abc` bị lỗi 500 | 400, có thông báo lỗi | **500** | Có nguy cơ SQL injection. Người gọi API không biết mã phòng bị sai | [TS078](specs/get_booking_summary/get_booking_summary_failed.spec#L11), [TS095](specs/get_booking_by_room/get_booking_by_room_failed.spec#L11) |
+| [BUG-10](#bug-10) | Tra cứu với ngày sai định dạng bị lỗi 500 | 400, có thông báo lỗi | **500** | Người gọi API không biết ngày bị sai | [TS015](specs/get_booking_unavailable/get_booking_unavailable_failed.spec#L22) |
+| [BUG-11](#bug-11) | Đặt phòng không gửi phần ngày bị lỗi 500 | 400, có thông báo lỗi | **500, không tạo booking** | Người gọi API không biết mình gửi thiếu ngày | [TS088](specs/create_booking/create_booking_failed_with_invalid_dates.spec#L69) |
+| [BUG-13](#bug-13) | Đặt được phòng cho ngày đã qua | 409, không tạo booking | **201, vẫn tạo booking** | Khách có booking nhưng không ở được, vì ngày đã qua | [TS038](specs/create_booking/create_booking_failed_with_invalid_dates.spec#L43) |
 
-| Bug | Lỗi | Cách tái hiện | Mong đợi | Thực tế | Ảnh hưởng | Scenario |
-|---|---|---|---|---|---|---|
-| **Sai yêu cầu nghiệp vụ** | | | | | | |
-| [BUG-01](#bug-01) | Đặt trùng lịch được khi gửi kèm mã booking cũ | 1. Đặt phòng 1 từ 2029-05-10 đến 2029-05-15<br>2. Gửi lại y hệt, thêm `bookingid` vừa nhận | 409, không tạo booking | **201, tạo thêm booking trùng ngày** | Hai khách cùng giữ một phòng trong cùng một đêm | [TS090](specs/create_booking/create_booking_failed_with_date_conflict.spec#L73) |
-| [BUG-02](#bug-02) | Đặt được phòng không tồn tại | Đặt phòng với `roomid` là 999999 | 404, không tạo booking | **201, vẫn tạo booking** | Khách nhận được booking cho phòng không có thật | [TS039](specs/create_booking/create_booking_failed_with_room_not_found.spec#L7), [TS098](specs/integration/booking_flow_failed.spec#L10) |
-| [BUG-03](#bug-03) | Tra cứu bị sót phòng đã được đặt khi ngày tra cứu chỉ trùng một phần booking | 1. Đặt phòng 1 từ 2029-05-10 đến 2029-05-15<br>2. Tra cứu phòng đã được đặt từ 2029-05-08 đến 2029-05-12 | 200, danh sách có phòng đã được đặt | **200, danh sách trống** | Người tra cứu tưởng phòng còn trống, đến lúc đặt mới bị từ chối | [TS008](specs/get_booking_unavailable/get_booking_unavailable_success.spec#L18), [TS009](specs/get_booking_unavailable/get_booking_unavailable_success.spec#L26), [TS010](specs/get_booking_unavailable/get_booking_unavailable_success.spec#L34), [TS081](specs/get_booking_unavailable/get_booking_unavailable_success.spec#L50) |
-| [BUG-04](#bug-04) | Không đặt được phòng khi trả phòng đúng ngày khách khác nhận phòng | 1. Đặt phòng 1 từ 2029-05-10 đến 2029-05-15<br>2. Đặt phòng 1 từ 2029-05-08 đến 2029-05-10 | 201, tạo được booking | **409, bị từ chối** | Phòng còn trống nhưng khách không đặt được | [TS043](specs/create_booking/create_booking_success_beside_old_booking.spec#L16) |
-| [BUG-05](#bug-05) | Không gửi email hoặc số điện thoại vẫn đặt được phòng | Đặt phòng, không gửi `email` hoặc không gửi `phone` | 400, không tạo booking | **201, vẫn tạo booking** | Có booking mà không liên hệ được với khách | [TS023](specs/create_booking/create_booking_failed_with_invalid_guest.spec#L36), [TS024](specs/create_booking/create_booking_failed_with_invalid_guest.spec#L49) |
-| **Nguy cơ bảo mật** | | | | | | |
-| [BUG-09](#bug-09) | Mã phòng `abc` bị lỗi 500, có nguy cơ SQL injection | Tra cứu lịch hoặc xem booking của phòng `abc` | 400, có thông báo lỗi | **500** | Có nguy cơ SQL injection, tức là người ngoài có thể đọc hoặc sửa dữ liệu. Nguy cơ này kết luận từ source code, chưa thử tấn công trên trang. Người gọi API cũng không biết mã phòng bị sai | [TS078](specs/get_booking_summary/get_booking_summary_failed.spec#L11), [TS095](specs/get_booking_by_room/get_booking_by_room_failed.spec#L11) |
-| **Khác Swagger** | | | | | | |
-| [BUG-06](#bug-06) | Không gửi thông tin đặt cọc, hoặc gửi kiểu số, vẫn đặt được phòng | Đặt phòng, không gửi `depositpaid` hoặc gửi 123 | 400, không tạo booking | **201, vẫn tạo booking** | Thông tin đặt cọc được lưu sai: không gửi thì lưu là chưa cọc (false), gửi 123 thì lưu là đã cọc (true) | [TS029](specs/create_booking/validation_request_body.spec#L11), [TS030](specs/create_booking/validation_request_body.spec#L48) |
-| [BUG-07](#bug-07) | Tên, họ, số điện thoại gửi kiểu số vẫn đặt được phòng | Đặt phòng, gửi `firstname`, `lastname` hoặc `phone` là số | 400, không tạo booking | **201, vẫn tạo booking** | Tên, họ gửi số 12345 được tự đổi thành chữ, người gọi API không biết mình gửi sai kiểu | [TS087](specs/create_booking/validation_request_body.spec#L33) |
-| **Trả sai status code** | | | | | | |
-| [BUG-08](#bug-08) | Tra cứu phòng không tồn tại (999999, 0) bị lỗi 500 | Tra cứu phòng 999999 hoặc phòng 0 | 404 | **500** | Người gọi API tưởng hệ thống bị lỗi, không biết là phòng không tồn tại | [TS002](specs/get_room/get_room_failed.spec#L8), [TS003](specs/get_room/get_room_failed.spec#L14) |
-| [BUG-10](#bug-10) | Tra cứu với ngày sai định dạng bị lỗi 500 | Tra cứu phòng đã được đặt với ngày sai định dạng, ví dụ `checkin=abc` | 400, có thông báo lỗi | **500** | Người gọi API không biết ngày bị sai | [TS015](specs/get_booking_unavailable/get_booking_unavailable_failed.spec#L22) |
-| [BUG-11](#bug-11) | Đặt phòng không gửi phần ngày bị lỗi 500 | Đặt phòng, không gửi `bookingdates` | 400, có thông báo lỗi | **500, không tạo booking** | Người gọi API không biết mình gửi thiếu ngày | [TS088](specs/create_booking/create_booking_failed_with_invalid_dates.spec#L69) |
-| **Thiếu kiểm tra nghiệp vụ** | | | | | | |
-| [BUG-13](#bug-13) | Đặt được phòng cho ngày đã qua | Đặt phòng từ 2024-11-01 đến 2024-11-03 | 409, không tạo booking | **201, vẫn tạo booking** | Khách có booking nhưng không ở được, vì ngày đã qua | [TS038](specs/create_booking/create_booking_failed_with_invalid_dates.spec#L43) |
+## Cấu trúc thư mục
 
-Mã bug giữ theo tuần 3. BUG-12 của tuần 3 (tra cứu với ngày trả phòng trùng hoặc trước ngày nhận phòng vẫn trả 200) không tính là bug, vì đề không quy định cho phần tra cứu và source code trả danh sách trống. BUG-03 vẫn tính, vì tra cứu sót phòng làm khách tưởng phòng còn trống, trái với R2. Căn cứ của từng mã lỗi: [notes.md](docs/notes.md#căn-cứ-của-kết-quả-mong-đợi).
+| Thư mục | Nội dung |
+|---|---|
+| [specs/](specs) | 86 scenario, chia theo API |
+| [concepts/](concepts) | 67 concept dùng chung: gọi API nào, gửi gì, kiểm tra field nào |
+| [src/test/java/booking/](src/test/java/booking) | 39 step Java dùng chung: gửi request, so response, so lịch phòng |
+| [reports/html-report/](reports/html-report) | Báo cáo Gauge, có request và response thật. Tải repo về rồi mở `index.html` |
+| [docs/](docs) | Báo cáo PDF và Word, ảnh evidence, [ghi chú](docs/notes.md) |
 
 ## Kết quả scenario
-
-Mã TS lấy từ bài tuần 3. Tên giống tên trong spec.
-
-- "Có thông báo lỗi": response có field `error` không để trống. Chưa kiểm tra thông báo có nêu đúng field bị sai hay không.
-- "Thông tin trả về đúng như đã gửi": đúng phòng, tên, họ, đặt cọc, ngày nhận phòng và ngày trả phòng.
 
 ### Tra cứu phòng
 
@@ -186,12 +84,12 @@ Mã TS lấy từ bài tuần 3. Tên giống tên trong spec.
 | [TS009](specs/get_booking_unavailable/get_booking_unavailable_success.spec#L26) | Tra cứu danh sách phòng đã được đặt thấy phòng 1 khi ngày tra cứu trùng những đêm cuối của booking | Trả 200 nhưng danh sách trống, thiếu phòng 1 | ❌ **Fail** [BUG-03](#bug-03) | [Ảnh](docs/evidence/TS009.png) |
 | [TS010](specs/get_booking_unavailable/get_booking_unavailable_success.spec#L34) | Tra cứu danh sách phòng đã được đặt thấy phòng 1 khi ngày tra cứu nằm trong thời gian của booking | Trả 200 nhưng danh sách trống, thiếu phòng 1 | ❌ **Fail** [BUG-03](#bug-03) | [Ảnh](docs/evidence/TS010.png) |
 | [TS011](specs/get_booking_unavailable/get_booking_unavailable_success.spec#L42) | Tra cứu danh sách phòng đã được đặt thấy phòng 1 khi ngày tra cứu bao gồm toàn bộ thời gian của booking | Trả 200, danh sách có phòng 1 | ✅ Pass | [Ảnh](docs/evidence/TS011.png) |
-| [TS012](specs/get_booking_unavailable/get_booking_unavailable_success_beside_old_booking.spec#L9) | Tra cứu danh sách phòng đã được đặt không thấy phòng 1 khi khoảng ngày tra cứu kết thúc đúng ngày booking nhận phòng | Trả 200, danh sách không có phòng 1. Pass này chưa chắc chắn: [BUG-03](#bug-03) cũng làm phòng bị sót khỏi danh sách, nên phải chạy lại sau khi sửa BUG-03 | ✅ Pass | [Ảnh](docs/evidence/TS012.png) |
-| [TS013](specs/get_booking_unavailable/get_booking_unavailable_success_beside_old_booking.spec#L15) | Tra cứu danh sách phòng đã được đặt không thấy phòng 1 khi khoảng ngày tra cứu bắt đầu đúng ngày booking trả phòng | Trả 200, danh sách không có phòng 1. Pass này chưa chắc chắn: [BUG-03](#bug-03) cũng làm phòng bị sót khỏi danh sách, nên phải chạy lại sau khi sửa BUG-03 | ✅ Pass | [Ảnh](docs/evidence/TS013.png) |
+| [TS012](specs/get_booking_unavailable/get_booking_unavailable_success_beside_old_booking.spec#L9) | Tra cứu danh sách phòng đã được đặt không thấy phòng 1 khi khoảng ngày tra cứu kết thúc đúng ngày booking nhận phòng | Trả 200, danh sách không có phòng 1. Chạy lại sau khi sửa [BUG-03](#bug-03) | ✅ Pass | [Ảnh](docs/evidence/TS012.png) |
+| [TS013](specs/get_booking_unavailable/get_booking_unavailable_success_beside_old_booking.spec#L15) | Tra cứu danh sách phòng đã được đặt không thấy phòng 1 khi khoảng ngày tra cứu bắt đầu đúng ngày booking trả phòng | Trả 200, danh sách không có phòng 1. Chạy lại sau khi sửa [BUG-03](#bug-03) | ✅ Pass | [Ảnh](docs/evidence/TS013.png) |
 | [TS014](specs/get_booking_unavailable/get_booking_unavailable_failed.spec#L5) | Tra cứu danh sách phòng đã được đặt thất bại khi thiếu ngày nhận phòng hoặc ngày trả phòng | Cả 2 lần đều trả 400, có thông báo lỗi | ✅ Pass | [Ảnh](docs/evidence/TS014.png) |
 | [TS015](specs/get_booking_unavailable/get_booking_unavailable_failed.spec#L22) | Tra cứu danh sách phòng đã được đặt thất bại khi ngày sai định dạng | Cả 6 lần đều trả 500 | ❌ **Fail** [BUG-10](#bug-10) | [Ảnh](docs/evidence/TS015.png) |
-| [TS016](specs/get_booking_unavailable/get_booking_unavailable_success_no_room.spec#L13) | Tra cứu danh sách phòng đã được đặt không thấy phòng nào khi ngày trả phòng trùng ngày nhận phòng | Trả 200, danh sách trống. Những ngày này chưa ai đặt, nên scenario chỉ xác nhận hệ thống không báo lỗi | ✅ Pass | [Ảnh](docs/evidence/TS016.png) |
-| [TS017](specs/get_booking_unavailable/get_booking_unavailable_success_no_room.spec#L21) | Tra cứu danh sách phòng đã được đặt không thấy phòng nào khi ngày trả phòng trước ngày nhận phòng | Trả 200, danh sách trống. Những ngày này chưa ai đặt, nên scenario chỉ xác nhận hệ thống không báo lỗi | ✅ Pass | [Ảnh](docs/evidence/TS017.png) |
+| [TS016](specs/get_booking_unavailable/get_booking_unavailable_success_no_room.spec#L13) | Tra cứu danh sách phòng đã được đặt không thấy phòng nào khi ngày trả phòng trùng ngày nhận phòng | Trả 200, danh sách trống | ✅ Pass | [Ảnh](docs/evidence/TS016.png) |
+| [TS017](specs/get_booking_unavailable/get_booking_unavailable_success_no_room.spec#L21) | Tra cứu danh sách phòng đã được đặt không thấy phòng nào khi ngày trả phòng trước ngày nhận phòng | Trả 200, danh sách trống | ✅ Pass | [Ảnh](docs/evidence/TS017.png) |
 | [TS081](specs/get_booking_unavailable/get_booking_unavailable_success.spec#L50) | Tra cứu danh sách phòng đã được đặt thấy phòng 1 khi ngày tra cứu chỉ trùng 1 đêm với booking | Cả 2 lần đều trả 200 nhưng danh sách trống, thiếu phòng 1 | ❌ **Fail** [BUG-03](#bug-03) | [Ảnh](docs/evidence/TS081.png) |
 | [TS082](specs/get_booking_unavailable/get_booking_unavailable_success_no_room.spec#L7) | Tra cứu danh sách phòng đã được đặt không thấy phòng nào khi chưa có ai đặt phòng trong những ngày đó | Trả 200, danh sách không có phòng nào | ✅ Pass | [Ảnh](docs/evidence/TS082.png) |
 | [TS083](specs/get_booking_unavailable/get_booking_unavailable_success_many_rooms.spec#L11) | Tra cứu danh sách phòng đã được đặt thấy đủ các phòng khi có nhiều phòng được đặt trong những ngày đó | Trả 200, danh sách có phòng 1 đúng một lần, danh sách có phòng 2 đúng một lần, danh sách không có phòng 3 | ✅ Pass | [Ảnh](docs/evidence/TS083.png) |
@@ -291,24 +189,7 @@ Mã TS lấy từ bài tuần 3. Tên giống tên trong spec.
 
 ## Chi tiết bug
 
-Request và response dưới đây lấy từ lần chạy thật, đã bỏ field `timestamp`. Gửi lại bằng Git Bash hoặc Terminal của macOS, Linux:
-
-```shell
-curl -i -L "https://automationintesting.online/api/booking/" \
-  -H "Content-Type: application/json" -H "Accept: application/json" \
-  -d '{"roomid":1,"firstname":"Testan","lastname":"Nguyenqc","email":"qc.test@example.com","phone":"01234567890","depositpaid":false,"bookingdates":{"checkin":"2029-05-10","checkout":"2029-05-13"}}'
-```
-
-Gửi request GET:
-
-```shell
-curl -i -L "https://automationintesting.online/api/room/999999" -H "Accept: application/json"
-```
-
-- Path `/api/booking/` bị redirect nên phải có `-L`.
-- Ngày đã có người đặt thì đổi sang ngày khác.
-- Cách lấy token và xóa booking sau khi thử: [notes.md](docs/notes.md#gửi-request-bằng-tay).
-- Sửa xong một bug thì chạy lại các scenario ở dòng Scenario của bug đó, tất cả phải Pass. Ví dụ BUG-01: `.\run-tests.ps1 -Spec specs/create_booking/create_booking_failed_with_date_conflict.spec:73`.
+Gửi lại request bằng tay: [notes.md](docs/notes.md#gửi-request-bằng-tay).
 
 ### BUG-01
 
@@ -317,7 +198,6 @@ curl -i -L "https://automationintesting.online/api/room/999999" -H "Accept: appl
 | | |
 |---|---|
 | **API** | `POST /api/booking/` |
-| **Loại** | Sai yêu cầu nghiệp vụ |
 | **Yêu cầu bị sai** | R2: không được đặt trùng lịch cho cùng một phòng |
 | **Ảnh hưởng** | Hai khách cùng giữ một phòng trong cùng một đêm |
 | **Mong đợi** | 409, không tạo booking |
@@ -339,7 +219,6 @@ Cách tái hiện:
 | | |
 |---|---|
 | **API** | `POST /api/booking/` |
-| **Loại** | Sai yêu cầu nghiệp vụ |
 | **Yêu cầu bị sai** | R2: phòng được chọn phải tồn tại |
 | **Ảnh hưởng** | Khách nhận được booking cho phòng không có thật |
 | **Mong đợi** | 404, không tạo booking |
@@ -360,7 +239,6 @@ Cách tái hiện:
 | | |
 |---|---|
 | **API** | `GET /api/booking/unavailable` |
-| **Loại** | Sai yêu cầu nghiệp vụ |
 | **Yêu cầu bị sai** | R2: không nhận hai booking có chung đêm. Tra cứu sót phòng thì khách tưởng phòng đã có người đặt vẫn còn trống |
 | **Ảnh hưởng** | Người tra cứu tưởng phòng còn trống, đến lúc đặt mới bị từ chối |
 | **Mong đợi** | 200, danh sách có phòng đã được đặt |
@@ -384,7 +262,6 @@ Các lần tra cứu khác cũng bị lỗi này: booking từ 2029-05-10 đến
 | | |
 |---|---|
 | **API** | `POST /api/booking/` |
-| **Loại** | Sai yêu cầu nghiệp vụ |
 | **Yêu cầu bị sai** | R1: ngày trả phòng không tính là một đêm |
 | **Ảnh hưởng** | Phòng còn trống nhưng khách không đặt được |
 | **Mong đợi** | 201, tạo được booking |
@@ -405,7 +282,6 @@ Cách tái hiện:
 | | |
 |---|---|
 | **API** | `POST /api/booking/` |
-| **Loại** | Sai yêu cầu nghiệp vụ |
 | **Yêu cầu bị sai** | R3: email và số điện thoại là bắt buộc |
 | **Ảnh hưởng** | Có booking mà không liên hệ được với khách |
 | **Mong đợi** | 400, không tạo booking |
@@ -424,28 +300,6 @@ Bước 3 dùng cùng ngày với bước 1, nên phải xóa booking của bư�
 
 Field có gửi nhưng để trống hoặc là null thì hệ thống đã từ chối đúng với status 400.
 
-### BUG-09
-
-**Mã phòng `abc` bị lỗi 500, có nguy cơ SQL injection**
-
-| | |
-|---|---|
-| **API** | `GET /api/booking/summary`, `GET /api/booking/` |
-| **Loại** | Nguy cơ bảo mật |
-| **Yêu cầu bị sai** | Swagger, phần tạo booking: `roomid` là số nguyên |
-| **Ảnh hưởng** | Có nguy cơ SQL injection, tức là người ngoài có thể đọc hoặc sửa dữ liệu. Nguy cơ này kết luận từ source code, chưa thử tấn công trên trang. Người gọi API cũng không biết mã phòng bị sai |
-| **Mong đợi** | 400, có thông báo lỗi |
-| **Thực tế** | **TS078**: Mã phòng abc: trả 500<br>**TS095**: Mã phòng abc: trả 500 |
-| **Scenario** | [TS078](specs/get_booking_summary/get_booking_summary_failed.spec#L11), [TS095](specs/get_booking_by_room/get_booking_by_room_failed.spec#L11) |
-| **Nguyên nhân** | Source code ghép thẳng mã phòng vào câu lệnh SQL, nên có nguy cơ SQL injection: [BookingDB.java dòng 85](https://github.com/mwinteringham/restful-booker-platform/blob/2069ba1c622c7327395d329eccdbe4e8ea90349f/booking/src/main/java/com/automationintesting/db/BookingDB.java#L85) và [dòng 189](https://github.com/mwinteringham/restful-booker-platform/blob/2069ba1c622c7327395d329eccdbe4e8ea90349f/booking/src/main/java/com/automationintesting/db/BookingDB.java#L189). Sửa xong khi cả hai câu lệnh SQL truyền mã phòng bằng tham số (PreparedStatement) và TS078, TS095 Pass |
-
-Cách tái hiện:
-
-| Bước | Request | Response | Kết quả |
-|---|---|---|---|
-| 1. Tra cứu lịch phòng `abc` | `GET /api/booking/summary?roomid=abc` | 500 Internal Server Error<br>`{"status": 500, "error": "Internal Server Error", "path": "/booking/summary"}` | **Fail** |
-| 2. Xem booking của phòng `abc`, gửi kèm header `Cookie: token=<token admin>` | `GET /api/booking/?roomid=abc` | 500 Internal Server Error<br>`{"status": 500, "error": "Internal Server Error", "path": "/booking/"}` | **Fail** |
-
 ### BUG-06
 
 **Không gửi thông tin đặt cọc, hoặc gửi kiểu số, vẫn đặt được phòng**
@@ -453,7 +307,6 @@ Cách tái hiện:
 | | |
 |---|---|
 | **API** | `POST /api/booking/` |
-| **Loại** | Khác Swagger |
 | **Yêu cầu bị sai** | Swagger: `depositpaid` là bắt buộc, kiểu boolean |
 | **Ảnh hưởng** | Thông tin đặt cọc được lưu sai: không gửi thì lưu là chưa cọc (false), gửi 123 thì lưu là đã cọc (true) |
 | **Mong đợi** | 400, không tạo booking |
@@ -474,7 +327,6 @@ Cách tái hiện:
 | | |
 |---|---|
 | **API** | `POST /api/booking/` |
-| **Loại** | Khác Swagger |
 | **Yêu cầu bị sai** | Swagger: `firstname`, `lastname`, `phone` là string |
 | **Ảnh hưởng** | Tên, họ gửi số 12345 được tự đổi thành chữ, người gọi API không biết mình gửi sai kiểu |
 | **Mong đợi** | 400, không tạo booking |
@@ -496,7 +348,6 @@ Cách tái hiện:
 | | |
 |---|---|
 | **API** | `GET /api/room/{roomid}` |
-| **Loại** | Trả sai status code |
 | **Yêu cầu bị sai** | Source code: không tìm thấy phòng thì trả 404 |
 | **Ảnh hưởng** | Người gọi API tưởng hệ thống bị lỗi, không biết là phòng không tồn tại |
 | **Mong đợi** | 404 |
@@ -510,6 +361,27 @@ Cách tái hiện:
 | 1. Tra cứu phòng 999999 | `GET /api/room/999999` | 500 Internal Server Error<br>`{"status": 500, "error": "Internal Server Error", "path": "/room/999999"}` | **Fail** |
 | 2. Tra cứu phòng 0 | `GET /api/room/0` | 500 Internal Server Error<br>`{"status": 500, "error": "Internal Server Error", "path": "/room/0"}` | **Fail** |
 
+### BUG-09
+
+**Mã phòng `abc` bị lỗi 500**
+
+| | |
+|---|---|
+| **API** | `GET /api/booking/summary`, `GET /api/booking/` |
+| **Yêu cầu bị sai** | Swagger, phần tạo booking: `roomid` là số nguyên |
+| **Ảnh hưởng** | Có nguy cơ SQL injection. Người gọi API không biết mã phòng bị sai |
+| **Mong đợi** | 400, có thông báo lỗi |
+| **Thực tế** | **TS078**: Mã phòng abc: trả 500<br>**TS095**: Mã phòng abc: trả 500 |
+| **Scenario** | [TS078](specs/get_booking_summary/get_booking_summary_failed.spec#L11), [TS095](specs/get_booking_by_room/get_booking_by_room_failed.spec#L11) |
+| **Nguyên nhân** | Source code ghép thẳng mã phòng vào câu lệnh SQL, nên có nguy cơ SQL injection: [BookingDB.java dòng 85](https://github.com/mwinteringham/restful-booker-platform/blob/2069ba1c622c7327395d329eccdbe4e8ea90349f/booking/src/main/java/com/automationintesting/db/BookingDB.java#L85) và [dòng 189](https://github.com/mwinteringham/restful-booker-platform/blob/2069ba1c622c7327395d329eccdbe4e8ea90349f/booking/src/main/java/com/automationintesting/db/BookingDB.java#L189). Sửa xong khi cả hai câu lệnh SQL truyền mã phòng bằng tham số (PreparedStatement) và TS078, TS095 Pass |
+
+Cách tái hiện:
+
+| Bước | Request | Response | Kết quả |
+|---|---|---|---|
+| 1. Tra cứu lịch phòng `abc` | `GET /api/booking/summary?roomid=abc` | 500 Internal Server Error<br>`{"status": 500, "error": "Internal Server Error", "path": "/booking/summary"}` | **Fail** |
+| 2. Xem booking của phòng `abc`, gửi kèm header `Cookie: token=<token admin>` | `GET /api/booking/?roomid=abc` | 500 Internal Server Error<br>`{"status": 500, "error": "Internal Server Error", "path": "/booking/"}` | **Fail** |
+
 ### BUG-10
 
 **Tra cứu với ngày sai định dạng bị lỗi 500**
@@ -517,7 +389,6 @@ Cách tái hiện:
 | | |
 |---|---|
 | **API** | `GET /api/booking/unavailable` |
-| **Loại** | Trả sai status code |
 | **Yêu cầu bị sai** | Swagger, phần tạo booking: ngày có dạng YYYY-MM-DD |
 | **Ảnh hưởng** | Người gọi API không biết ngày bị sai |
 | **Mong đợi** | 400, có thông báo lỗi |
@@ -541,8 +412,7 @@ Ngày trả phòng sai định dạng cũng bị lỗi 500: `GET /api/booking/un
 | | |
 |---|---|
 | **API** | `POST /api/booking/` |
-| **Loại** | Trả sai status code |
-| **Yêu cầu bị sai** | R1: ngày nhận phòng và ngày trả phòng là bắt buộc. Hệ thống có từ chối, nhưng trả 500 thay vì 400 |
+| **Căn cứ** | Chuẩn HTTP: gửi thiếu ngày thì trả 400, không phải 500 |
 | **Ảnh hưởng** | Người gọi API không biết mình gửi thiếu ngày |
 | **Mong đợi** | 400, có thông báo lỗi |
 | **Thực tế** | - không gửi phần ngày: trả 500, không nhận được mã booking<br>- có phần ngày nhưng để trống: trả 400, không nhận được mã booking<br>Lịch phòng 1 không đổi |
@@ -561,7 +431,6 @@ Cách tái hiện:
 | | |
 |---|---|
 | **API** | `POST /api/booking/` |
-| **Loại** | Thiếu kiểm tra nghiệp vụ |
 | **Căn cứ** | Ngày đã qua thì không ở được nữa, nên hệ thống phải từ chối |
 | **Ảnh hưởng** | Khách có booking nhưng không ở được, vì ngày đã qua |
 | **Mong đợi** | 409, không tạo booking |
@@ -574,3 +443,28 @@ Cách tái hiện:
 |---|---|---|---|
 | 1. Đặt phòng 1, từ 2024-11-01 đến 2024-11-03 | `POST /api/booking/`<br>`{"roomid": 1, "firstname": "Testan", "lastname": "Nguyenqc", "email": "qc.test@example.com", "phone": "01234567890", "depositpaid": false, "bookingdates": {"checkin": "2024-11-01", "checkout": "2024-11-03"}}` | 201 Created<br>`{"booking": {"bookingdates": {"checkin": "2024-11-01", "checkout": "2024-11-03"}, "bookingid": 68, "depositpaid": false, "firstname": "Testan", "lastname": "Nguyenqc", "roomid": 1}, "bookingid": 68}` | **Fail** |
 | 2. Xem lịch phòng 1 sau khi gửi | `GET /api/booking/summary?roomid=1` | 200 OK<br>Lịch có thêm: 2024-11-01 đến 2024-11-03 | **Fail** |
+
+## Chạy test
+
+Cần JDK 17 trở lên và [Gauge](https://docs.gauge.org/getting_started/installing-gauge.html). Không cần cài Maven.
+
+```shell
+git clone https://github.com/thuongngo050902/booking-api-automation.git
+cd booking-api-automation
+gauge install java --version 1.0.5
+gauge install html-report
+```
+
+Trên Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\run-tests.ps1
+```
+
+- Chạy đủ mất khoảng 4 phút. Có scenario Fail thì lệnh kết thúc bằng lỗi build, đây là bình thường.
+- Script hỏi tài khoản admin và không lưu lại. Đây là tài khoản demo công khai, ghi trong README của [source code hệ thống](https://github.com/mwinteringham/restful-booker-platform). Không có tài khoản thì thêm `-NoAdmin`: 11 scenario xem booking bị bỏ qua, và booking do test tạo không được xóa khỏi trang.
+- Chạy một phần, chạy trên macOS và Linux, đổi địa chỉ hệ thống: [docs/notes.md](docs/notes.md#tùy-chọn-khi-chạy).
+
+![Trang đầu báo cáo Gauge của lần chạy 31/12/2026](docs/images/gauge-report.png)
+
+"Success Rate 57%" tính theo file spec: 16 trên 28 file không có scenario Fail. Tính theo scenario là 66 trên 86.
