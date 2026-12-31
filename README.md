@@ -10,6 +10,8 @@ Báo cáo kết quả test kèm ảnh evidence: [PDF](docs/BaoCao_KetQuaTest_Tua
 
 ## Kết quả
 
+**Xem kết quả chi tiết:** [docs/ket-qua-test.md](docs/ket-qua-test.md) (từng scenario, ảnh evidence, request và response của từng bug)
+
 **Kết luận: chưa nên release.**
 
 **86 scenario** tự động. Chạy đủ ngày 31/12/2026: **66 Pass (76.7%), 20 Fail (23.3%), 0 Skipped**. Tìm thấy **12 bug**.
@@ -28,8 +30,6 @@ Báo cáo kết quả test kèm ảnh evidence: [PDF](docs/BaoCao_KetQuaTest_Tua
 |---|---|
 | **Lý do** | Còn các bug ảnh hưởng tới việc đặt phòng:<br>- BUG-01: đặt trùng lịch được khi gửi kèm mã booking cũ<br>- BUG-02: đặt được phòng không tồn tại<br>- BUG-03: tra cứu bị sót phòng đã được đặt<br>- BUG-04: không đặt được phòng khi trả phòng đúng ngày khách khác nhận phòng<br>- BUG-05: không gửi email hoặc số điện thoại vẫn đặt được |
 | **Đề xuất** | 1. Sửa trước khi release: BUG-01 đến BUG-05.<br>2. Dev kiểm tra trước khi release: BUG-09, vì có nguy cơ SQL injection.<br>3. Sửa sau: BUG-06, BUG-07, BUG-08, BUG-10, BUG-11, BUG-12.<br>Sửa xong chạy lại đủ 86 scenario. |
-
-Kết quả chi tiết (từng scenario, ảnh evidence, request và response của từng bug): [docs/ket-qua-test.md](docs/ket-qua-test.md)
 
 ## Danh sách bug
 
