@@ -2,8 +2,7 @@
 
 tags: api, get-booking-by-room, success, R4
 
-// Muốn xem booking của khách thì phải có token, là mã nhận được khi đăng nhập admin.
-// Không gửi mã phòng thì hệ thống trả về booking của mọi phòng.
+// Không gửi mã phòng thì nhận được booking của mọi phòng.
 
 * đăng nhập admin
 * tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-13"

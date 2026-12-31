@@ -2,14 +2,8 @@
 
 tags: api, create-booking, success, R1, R3, R4
 
-// Các trường hợp thông tin hợp lệ và phòng còn trống.
-// Đặt được thì lịch phòng có thêm những ngày vừa đặt.
-// Thông tin booking gồm mã booking, mã phòng, tên, họ, đặt cọc, ngày nhận phòng, ngày trả phòng.
-// Hệ thống không trả về email và số điện thoại, nên hai thông tin này không so được.
-
-// Bảng có cột "ghi chú": cả bảng là thông tin của một lần đặt phòng.
-// Bảng có cột "trường hợp": mỗi dòng là một lần đặt phòng riêng.
-// Thông tin không có trong bảng thì lấy theo scenario đầu tiên.
+// Bảng chỉ ghi phần thay đổi. Phần còn lại lấy theo scenario đầu tiên.
+// Email và số điện thoại không so được, vì hệ thống không trả về.
 
 * ghi lại lịch phòng "1"
 

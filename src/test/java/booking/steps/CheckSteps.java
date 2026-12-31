@@ -15,6 +15,7 @@ import com.thoughtworks.gauge.TableRow;
 import org.assertj.core.api.SoftAssertions;
 
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 /** Các step so response với kết quả mong đợi. Gửi nhiều lần thì kiểm tra mọi lần. */
@@ -31,6 +32,22 @@ public class CheckSteps {
                         .overridingErrorMessage("%sĐúng ra status %s. Thực tế status %s.",
                                 caseName(exchange), status, exchange.response().status())
                         .isEqualTo(status));
+    }
+
+    /** Dùng khi nhiều khách đặt cùng lúc. Sai vẫn chạy tiếp, để report cho thấy lịch phòng có thêm mấy booking. */
+    @ContinueOnFailure
+    @Step("kiểm tra đúng một request trả status <status>, các request còn lại trả status <otherStatus>")
+    public void checkOnlyOneStatus(int status, int otherStatus) {
+        List<Exchange> exchanges = ScenarioState.current().latest;
+        long matched = exchanges.stream().filter(exchange -> exchange.response().status() == status).count();
+        long others = exchanges.stream().filter(exchange -> exchange.response().status() == otherStatus).count();
+        String actual = exchanges.stream()
+                .map(exchange -> exchange.name() + " " + exchange.response().status())
+                .collect(Collectors.joining(", "));
+        Checks.run(softly -> softly.assertThat(matched == 1 && others == exchanges.size() - 1)
+                .overridingErrorMessage("Đúng ra chỉ một request có status %s, còn lại %s. Thực tế: %s.",
+                        status, otherStatus, actual)
+                .isTrue());
     }
 
     /** Kiểm tra header của response, ví dụ Content-Type phải là JSON. */

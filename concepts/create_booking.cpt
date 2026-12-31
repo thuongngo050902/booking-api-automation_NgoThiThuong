@@ -55,7 +55,29 @@
 * lưu giá trị body "$.bookingid" vào ":SC_oldBookingId"
 
 # khách khác đặt phòng <mã phòng> từ <ngày nhận phòng> đến <ngày trả phòng>
-* phòng <mã phòng> đã có booking từ <ngày nhận phòng> đến <ngày trả phòng>
+* chuẩn bị booking hợp lệ cho phòng <mã phòng> từ <ngày nhận phòng> đến <ngày trả phòng>
+* đổi các field trong json body
+
+   |field    |value    |
+   |---------|---------|
+   |firstname|Khachkhac|
+
+* gửi request "POST" đến "/api/booking/"
+* kiểm tra status bằng "201"
+
+# hai khách cùng lúc đặt phòng <mã phòng> từ <ngày nhận phòng> đến <ngày trả phòng>
+// Gửi cả hai request rồi mới chờ response. Hai khách chỉ khác tên.
+
+* chuẩn bị booking hợp lệ cho phòng <mã phòng> từ <ngày nhận phòng> đến <ngày trả phòng>
+* gửi request "POST" đến "/api/booking/" cùng lúc, mỗi dòng một request
+
+   |firstname|trường hợp|
+   |---------|----------|
+   |Khachmot |khách một |
+   |Khachhai |khách hai |
+
+# kiểm tra chỉ một khách đặt được với status <status>, khách còn lại bị từ chối với status <status từ chối>
+* kiểm tra đúng một request trả status <status>, các request còn lại trả status <status từ chối>
 
 # tạo booking cho phòng <mã phòng> từ <ngày nhận phòng> đến <ngày trả phòng>, gửi kèm mã booking cũ
 // Body gồm đủ thông tin hợp lệ, thêm field bookingid là mã của booking cũ.

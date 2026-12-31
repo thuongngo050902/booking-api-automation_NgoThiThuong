@@ -20,7 +20,7 @@
 * lưu lịch trong response làm lịch cũ của phòng <mã phòng>
 
 # kiểm tra lịch phòng <mã phòng> giữ nguyên
-// Chỉ so những ngày scenario dùng, vì người khác vẫn có thể đặt phòng vào ngày khác.
+// Chỉ so những ngày scenario dùng, vì người khác vẫn có thể đặt phòng vào ngày khác. Scenario không dùng ngày nào thì so cả lịch.
 
 * tra cứu lịch phòng <mã phòng>
 * kiểm tra lịch trong response giống lịch cũ của phòng <mã phòng>

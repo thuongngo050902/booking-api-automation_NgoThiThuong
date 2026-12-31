@@ -1,26 +1,15 @@
-# Tạo booking thất bại (body không hợp lệ)
+# Tạo booking thất bại
 
 tags: api, create-booking, request-body, fail, R1, R2, R3, R4
 
-// Các trường hợp body không hợp lệ. Body là phần thông tin gửi lên khi đặt phòng.
-// Phần này kiểm tra cách phần mềm gửi dữ liệu, khách đặt phòng bình thường không gặp.
-// Body phải viết theo định dạng JSON và:
-// - Có đủ thông tin đặt cọc và mã phòng
-// - Tên, họ, email, số điện thoại gửi dạng chữ (string), tức là nằm trong ngoặc kép. Số điện thoại cũng vậy: "01234567890"
-// - Đặt cọc là true hoặc false (bool)
-// - Mã phòng là số nguyên, từ 1 trở lên (number)
-
-// Scenario nào cũng so lịch phòng 1, để chắc không có booking nào được lưu vào phòng này.
-// Status 400: bị từ chối vì thông tin thiếu hoặc sai.
-
-// Mỗi dòng trong bảng là một lần đặt phòng, lần nào cũng phải bị từ chối.
-// Thông tin không có trong bảng đều hợp lệ. Không ghi gì khác thì đặt phòng 1, từ ngày 10 đến ngày 13 tháng 5.
+// Status 400: thông tin thiếu hoặc sai.
+// Kiểu dữ liệu đúng: thông tin khách là chữ (string), đặt cọc là true hoặc false, mã phòng là số nguyên từ 1.
+// Bảng chỉ ghi phần thay đổi. Phần còn lại đều hợp lệ: phòng 1, từ ngày 10 đến ngày 13 tháng 5.
+// Riêng hai scenario cuối gửi body đúng như trong bảng.
 
 * ghi lại lịch phòng "1"
 
 ## Khi thiếu thông tin đặt cọc
-
-// BUG-06: không gửi thông tin đặt cọc vẫn đặt được phòng.
 
 * tạo booking với thông tin
 
@@ -44,8 +33,6 @@ tags: api, create-booking, request-body, fail, R1, R2, R3, R4
 
 ## Khi thông tin khách hoặc ngày lưu trú sai kiểu dữ liệu
 
-// BUG-07: tên, họ hoặc số điện thoại gửi kiểu số vẫn đặt được phòng.
-
 * tạo booking nhiều lần, mỗi lần chỉ đổi một field
 
    |field       |type  |value      |trường hợp           |
@@ -61,8 +48,6 @@ tags: api, create-booking, request-body, fail, R1, R2, R3, R4
 
 ## Khi thông tin đặt cọc không hợp lệ
 
-// BUG-06: thông tin đặt cọc là số 123 vẫn đặt được phòng.
-
 * tạo booking nhiều lần, mỗi lần chỉ đổi một field
 
    |field      |type  |value|trường hợp              |
@@ -76,6 +61,8 @@ tags: api, create-booking, request-body, fail, R1, R2, R3, R4
 
 ## Khi mã phòng không hợp lệ
 
+* ghi lại lịch phòng "0"
+* ghi lại lịch phòng "-1"
 * tạo booking nhiều lần, mỗi lần chỉ đổi một field
 
    |field |type  |value|trường hợp       |
@@ -86,8 +73,12 @@ tags: api, create-booking, request-body, fail, R1, R2, R3, R4
 
 * kiểm tra bị từ chối với status "400" và có thông báo lỗi, không nhận được mã booking
 * kiểm tra lịch phòng "1" giữ nguyên
+* kiểm tra lịch phòng "0" giữ nguyên
+* kiểm tra lịch phòng "-1" giữ nguyên
 
 ## Khi body trống
+
+tags: retry
 
 * tạo booking lần lượt với từng body
 
@@ -100,6 +91,8 @@ tags: api, create-booking, request-body, fail, R1, R2, R3, R4
 * kiểm tra lịch phòng "1" giữ nguyên
 
 ## Khi body không đúng định dạng JSON
+
+tags: retry
 
 * tạo booking lần lượt với từng body
 

@@ -1,18 +1,10 @@
-# Tạo booking thất bại (thông tin khách không hợp lệ)
+# Tạo booking thất bại
 
 tags: api, create-booking, guest, fail, R3, R4
 
-// Các trường hợp thông tin khách không hợp lệ. Theo tài liệu API (Swagger), thông tin khách hợp lệ khi có đủ:
-// - Tên: 3 đến 18 ký tự, không chỉ gồm khoảng trắng
-// - Họ: 3 đến 30 ký tự, không chỉ gồm khoảng trắng
-// - Số điện thoại: 11 đến 21 ký tự
-// - Email: đúng định dạng
-
-// Status 400: bị từ chối vì thông tin thiếu hoặc sai.
-
-// Mỗi dòng trong bảng là một lần đặt phòng, chỉ sai một thông tin, lần nào cũng phải bị từ chối.
-// Không ghi gì khác thì đặt phòng 1, từ ngày 10 đến ngày 13 tháng 5.
-// Không gửi, để trống và null là ba cách thiếu thông tin. Với khách thì đều là chưa điền.
+// Status 400: thông tin thiếu hoặc sai.
+// Theo Swagger: tên 3 đến 18 ký tự, họ 3 đến 30 ký tự, số điện thoại 11 đến 21 ký tự.
+// Bảng chỉ ghi phần thay đổi. Phần còn lại đều hợp lệ: phòng 1, từ ngày 10 đến ngày 13 tháng 5.
 
 * ghi lại lịch phòng "1"
 
@@ -44,8 +36,6 @@ tags: api, create-booking, guest, fail, R3, R4
 
 ## Khi thiếu hoặc để trống email
 
-// BUG-05: không gửi email vẫn đặt được phòng.
-
 * tạo booking nhiều lần, mỗi lần chỉ đổi một field
 
    |field|value    |trường hợp            |
@@ -58,8 +48,6 @@ tags: api, create-booking, guest, fail, R3, R4
 * kiểm tra lịch phòng "1" giữ nguyên
 
 ## Khi thiếu hoặc để trống số điện thoại
-
-// BUG-05: không gửi số điện thoại vẫn đặt được phòng.
 
 * tạo booking nhiều lần, mỗi lần chỉ đổi một field
 

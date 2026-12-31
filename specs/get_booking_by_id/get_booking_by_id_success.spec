@@ -2,9 +2,7 @@
 
 tags: api, get-booking-by-id, success, R4
 
-// Muốn xem booking của khách thì phải có token, là mã nhận được khi đăng nhập admin.
-// Thông tin booking gồm mã booking, mã phòng, tên, họ, đặt cọc, ngày nhận phòng, ngày trả phòng.
-// Hệ thống không trả về email và số điện thoại, nên hai thông tin này không so được.
+// Email và số điện thoại không so được, vì hệ thống không trả về.
 
 * đăng nhập admin
 * tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-13"

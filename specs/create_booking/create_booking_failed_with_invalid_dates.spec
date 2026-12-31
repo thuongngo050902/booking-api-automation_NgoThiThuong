@@ -1,16 +1,10 @@
-# Tạo booking thất bại (ngày không hợp lệ)
+# Tạo booking thất bại
 
 tags: api, create-booking, dates, fail, R1, R4
 
-// Các trường hợp ngày nhận phòng, ngày trả phòng không hợp lệ. Ngày hợp lệ khi:
-// - Có đủ cả hai ngày, viết dạng YYYY-MM-DD
-// - Ngày trả phòng sau ngày nhận phòng
-// - Ngày nhận phòng chưa qua (đề không ghi rõ, đây là cách hiểu của em)
-
-// Status 400: thiếu ngày hoặc ngày viết sai. Status 409: ngày viết đúng nhưng không hợp lý, ví dụ ngày trả phòng trước ngày nhận phòng. Hệ thống dùng chung mã này với trường hợp trùng lịch.
-
-// Mỗi dòng trong bảng là một lần đặt phòng, lần nào cũng phải bị từ chối.
-// Thông tin không có trong bảng đều hợp lệ. Không ghi gì khác thì đặt phòng 1, từ ngày 10 đến ngày 13 tháng 5.
+// Status 400: ngày thiếu hoặc sai định dạng.
+// Status 409: ngày trả phòng trùng hoặc trước ngày nhận phòng, hoặc ngày nhận phòng đã qua.
+// Bảng chỉ ghi phần thay đổi. Phần còn lại đều hợp lệ: phòng 1, từ ngày 10 đến ngày 13 tháng 5.
 
 * ghi lại lịch phòng "1"
 
@@ -50,8 +44,8 @@ tags: api, create-booking, dates, fail, R1, R4
 
 ## Khi ngày nhận phòng đã qua
 
-// BUG-13: đặt được phòng cho ngày đã qua.
-// Chỉ bỏ qua scenario này khi những ngày đó đã có người đặt, vì lúc đó không biết bị từ chối do ngày đã qua hay do trùng lịch.
+// Đề không ghi rõ, em hiểu là phải từ chối đặt phòng cho ngày đã qua.
+// Nếu ngày này đã có người đặt thì bỏ qua scenario, vì không biết bị từ chối do ngày đã qua hay do trùng lịch.
 
 * bỏ qua scenario nếu phòng "1" đã có người đặt từ "2024-11-01" đến "2024-11-03"
 * tạo booking cho phòng "1" từ "2024-11-01" đến "2024-11-03"
@@ -75,8 +69,6 @@ tags: api, create-booking, dates, fail, R1, R4
 * kiểm tra lịch phòng "1" giữ nguyên
 
 ## Khi thiếu cả ngày nhận phòng và ngày trả phòng
-
-// BUG-11: không gửi cả phần ngày thì bị lỗi 500.
 
 * tạo booking nhiều lần, mỗi lần chỉ đổi một field
 

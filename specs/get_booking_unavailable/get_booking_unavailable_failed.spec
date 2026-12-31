@@ -2,7 +2,6 @@
 
 tags: api, get-booking-unavailable, fail
 
-// Muốn tra cứu thì phải gửi đủ ngày nhận phòng và ngày trả phòng, dạng YYYY-MM-DD, bằng method GET.
 // Status 400: ngày thiếu hoặc sai. Status 405: gửi sai method.
 
 ## Khi thiếu ngày nhận phòng hoặc ngày trả phòng
@@ -23,9 +22,6 @@ tags: api, get-booking-unavailable, fail
 * kiểm tra lịch phòng "1" giữ nguyên
 
 ## Khi ngày sai định dạng
-
-// BUG-10: ngày sai định dạng bị lỗi 500.
-// Mỗi dòng trong bảng là một lần tra cứu, lần nào cũng phải báo lỗi.
 
 * tra cứu danh sách phòng đã được đặt nhiều lần, mỗi dòng một cặp ngày
 

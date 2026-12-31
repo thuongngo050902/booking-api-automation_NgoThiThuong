@@ -1,9 +1,8 @@
-# Tạo booking thất bại (khách khác vừa đặt)
+# Tạo booking thất bại
 
 tags: integration, fail, R2, R4
 
-// Lúc khách tra cứu thì phòng còn trống, nhưng khách khác đặt trước.
-// Hệ thống kiểm tra lịch phòng lúc tạo booking, nên khách đặt sau phải bị từ chối.
+// Status 409: trùng lịch. Hệ thống phải kiểm tra lại lịch phòng lúc tạo booking.
 
 ## Khi phòng vừa được khách khác đặt trong những ngày đó
 

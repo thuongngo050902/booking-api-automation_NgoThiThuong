@@ -75,7 +75,7 @@ public final class SampleDates {
 
     /**
      * Khoảng ngày này có nằm trong phần lịch mà scenario đang dùng không.
-     * Scenario không gửi ngày nào, ví dụ body trống, thì tính là dùng cả lịch, để bước so lịch vẫn kiểm tra được.
+     * Scenario chưa dùng khoảng ngày nào, ví dụ body trống, thì tính là dùng cả lịch, để bước so lịch vẫn kiểm tra được.
      */
     public boolean isUsed(Stay stay) {
         return usedDates.isEmpty() || usedDates.stream().anyMatch(stay::overlaps);

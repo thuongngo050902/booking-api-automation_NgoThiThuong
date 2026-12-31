@@ -2,9 +2,7 @@
 
 tags: integration, fail, R2, R4
 
-// Hệ thống có phòng 1, 2, 3 và không có phòng 999999.
-// Đặt phòng 999999 phải bị từ chối, lịch của mọi phòng không đổi.
-// Mã lỗi khi tra cứu phòng 999999 đã kiểm tra ở get_room_failed.spec, ở đây không kiểm tra lại.
+// Bị từ chối thì lịch phòng 1, 2, 3 và 999999 không đổi.
 
 * ghi lại lịch phòng "1"
 * ghi lại lịch phòng "2"
@@ -13,7 +11,7 @@ tags: integration, fail, R2, R4
 
 ## Khi phòng không tồn tại
 
-// BUG-02: đặt được phòng không tồn tại.
+// Không kiểm tra status khi tra cứu phòng 999999, vì get_room_failed.spec đã kiểm tra.
 
 * tra cứu phòng "999999"
 * kiểm tra không có thông tin phòng

@@ -3,7 +3,7 @@
 tags: integration, success, R2, R4
 
 // Mỗi scenario gọi nhiều API và kiểm tra dữ liệu giữa các API khớp nhau.
-// Hệ thống không trả về email và số điện thoại, nên hai thông tin này không so được.
+// Email và số điện thoại không so được, vì hệ thống không trả về.
 
 ## Xem booking thành công khi dùng mã booking vừa nhận được
 
@@ -29,8 +29,6 @@ tags: integration, success, R2, R4
 * kiểm tra thông tin booking giống lúc tạo
 
 ## Tra cứu lịch phòng thành công khi phòng vừa có người đặt
-
-// Phòng 1 và phòng 2 đã có booking cũ. Khách đặt thêm phòng 1 rồi tra lại lịch: phòng 1 chỉ thêm những ngày mới, phòng 2 không đổi.
 
 * phòng "1" đã có booking từ "2029-05-14" đến "2029-05-17"
 * phòng "2" đã có booking từ "2029-05-14" đến "2029-05-17"

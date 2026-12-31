@@ -14,6 +14,9 @@ import com.thoughtworks.gauge.Step;
 import com.thoughtworks.gauge.Table;
 import com.thoughtworks.gauge.TableRow;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 /** Các step chuẩn bị request, gửi đi và lưu giá trị. Step kiểm tra nằm ở CheckSteps và CalendarSteps. */
 public class ApiSteps {
 
@@ -112,14 +115,31 @@ public class ApiSteps {
         ScenarioState state = ScenarioState.current();
         state.latest.clear();
         for (TableRow row : table.getTableRows()) {
-            JsonObject body = state.body.deepCopy();
-            for (String column : table.getColumnNames()) {
-                if (!column.equals("trường hợp")) {
-                    changeField(body, column, null, row.getCell(column));
-                }
-            }
-            state.send(row.getCell("trường hợp"), method, url, body);
+            state.send(row.getCell("trường hợp"), method, url, bodyOf(table, row));
         }
+    }
+
+    /** Mỗi dòng của bảng là một request, gửi hết rồi mới chờ response. Dùng để thử nhiều khách đặt cùng lúc. */
+    @Step("gửi request <method> đến <url> cùng lúc, mỗi dòng một request <table>")
+    public void sendTogether(String method, String url, Table table) {
+        ScenarioState state = ScenarioState.current();
+        state.latest.clear();
+        Map<String, JsonObject> bodies = new LinkedHashMap<>();
+        for (TableRow row : table.getTableRows()) {
+            bodies.put(row.getCell("trường hợp"), bodyOf(table, row));
+        }
+        state.sendTogether(method, url, bodies);
+    }
+
+    /** Lấy body hợp lệ đã chuẩn bị, đổi mọi field có trong dòng này. */
+    private static JsonObject bodyOf(Table table, TableRow row) {
+        JsonObject body = ScenarioState.current().body.deepCopy();
+        for (String column : table.getColumnNames()) {
+            if (!column.equals("trường hợp")) {
+                changeField(body, column, null, row.getCell(column));
+            }
+        }
+        return body;
     }
 
     /** Gửi body đúng từng chữ như trong bảng, dùng khi cố tình gửi JSON hỏng hoặc không gửi body. */

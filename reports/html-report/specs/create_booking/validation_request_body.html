@@ -32,13 +32,13 @@
    
   <div class="report_chart">
     <div class="chart">
-      <svg id="pie-chart" data-results="12,15,0" data-total="27">
+      <svg id="pie-chart" data-results="12,16,0" data-total="28">
         <path class="status failed" />
-        <path class="shadow failed" data-status="failed"><title>Failed: 12/27</title></path>
+        <path class="shadow failed" data-status="failed"><title>Failed: 12/28</title></path>
         <path class="status passed" />
-        <path class="shadow passed" data-status="passed"><title>Passed: 15/27</title></path>
+        <path class="shadow passed" data-status="passed"><title>Passed: 16/28</title></path>
         <path class="status skipped" />
-        <path class="shadow skipped" data-status="skipped"><title>Skipped: 0/27</title></path>
+        <path class="shadow skipped" data-status="skipped"><title>Skipped: 0/28</title></path>
       </svg>
     </div>
   </div>
@@ -46,15 +46,15 @@
    
   <div class="report_test-results">
     <div class="report_test-result specs">
-        <div class="total-specs" title="Filter all specs"><span class="txt">Total specs</span><span class="value">27</span></div>
+        <div class="total-specs" title="Filter all specs"><span class="txt">Total specs</span><span class="value">28</span></div>
         <div class="fail spec-filter" data-status="failed" title="Filter failed specs"><span class="value">12</span></div>
-        <div class="pass spec-filter" data-status="passed" title="Filter passed specs"><span class="value">15</span></div>
+        <div class="pass spec-filter" data-status="passed" title="Filter passed specs"><span class="value">16</span></div>
         <div class="skip spec-filter" data-status="skipped" title="Filter skipped specs"><span class="value">0</span></div>
     </div>
     <div class="report_test-result scenarios">
-        <div class="total-scenarios"><span class="txt">Total scenario</span><span class="value">83</span></div>
+        <div class="total-scenarios"><span class="txt">Total scenario</span><span class="value">86</span></div>
         <div class="fail scenario-stats" data-status="failed"><span class="value">20</span></div>
-        <div class="pass scenario-stats" data-status="passed"><span class="value">63</span></div>
+        <div class="pass scenario-stats" data-status="passed"><span class="value">66</span></div>
         <div class="skip scenario-stats" data-status="skipped"><span class="value">0</span></div>
     </div>
   </div>
@@ -69,15 +69,15 @@
     
     <li>
       <label>Success Rate </label>
-      <span>55%</span>
+      <span>57%</span>
     </li>
     <li>
       <label>Total Time </label>
-      <span>00:03:35</span>
+      <span>00:04:02</span>
     </li>
     <li>
       <label>Generated On </label>
-      <span>Dec 31, 2026 at 8:05am</span>
+      <span>Dec 31, 2026 at 10:07am</span>
     </li>
   </ul>
 
@@ -114,12 +114,12 @@
       <div id="listOfSpecifications">
         <ul id="scenarios" class="spec-list">
         
-          <a href="../get_booking_unavailable/get_booking_unavailable_failed.html">
+          <a href="create_booking_failed_with_date_conflict.html">
             
               <li class="failed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt thất bại</span>
-              <span id="time" class="time">00:00:06</span>
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
+              <span id="time" class="time">00:00:27</span>
             </li>
           </a>
           
@@ -127,17 +127,8 @@
             
               <li class="failed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại (ngày không hợp lệ)</span>
-              <span id="time" class="time">00:00:17</span>
-            </li>
-          </a>
-          
-          <a href="../integration/booking_flow_failed.html">
-            
-              <li class="failed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại và không lưu booking nào</span>
-              <span id="time" class="time">00:00:04</span>
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
+              <span id="time" class="time">00:00:18</span>
             </li>
           </a>
           
@@ -145,35 +136,8 @@
             
               <li class="failed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại (phòng không tồn tại)</span>
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
               <span id="time" class="time">00:00:02</span>
-            </li>
-          </a>
-          
-          <a href="create_booking_failed_with_date_conflict.html">
-            
-              <li class="failed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại (trùng lịch)</span>
-              <span id="time" class="time">00:00:25</span>
-            </li>
-          </a>
-          
-          <a href="../get_booking_by_room/get_booking_by_room_failed.html">
-            
-              <li class="failed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Xem booking của phòng thất bại</span>
-              <span id="time" class="time">00:00:02</span>
-            </li>
-          </a>
-          
-          <a href="validation_request_body.html" aria-current="page">
-            
-              <li class="failed spec-name selected">
-            
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại (body không hợp lệ)</span>
-              <span id="time" class="time">00:00:18</span>
             </li>
           </a>
           
@@ -190,26 +154,26 @@
             
               <li class="failed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Tạo booking thành công (sát ngày booking cũ)</span>
-              <span id="time" class="time">00:00:09</span>
+              <span id="scenarioName" class="scenarioname">Tạo booking thành công</span>
+              <span id="time" class="time">00:00:10</span>
             </li>
           </a>
           
-          <a href="create_booking_failed_with_invalid_guest.html">
+          <a href="../get_booking_unavailable/get_booking_unavailable_failed.html">
             
               <li class="failed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại (thông tin khách không hợp lệ)</span>
-              <span id="time" class="time">00:00:26</span>
+              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt thất bại</span>
+              <span id="time" class="time">00:00:07</span>
             </li>
           </a>
           
-          <a href="../get_booking_unavailable/get_booking_unavailable_success.html">
+          <a href="../get_booking_by_room/get_booking_by_room_failed.html">
             
               <li class="failed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt thấy phòng 1</span>
-              <span id="time" class="time">00:00:13</span>
+              <span id="scenarioName" class="scenarioname">Xem booking của phòng thất bại</span>
+              <span id="time" class="time">00:00:03</span>
             </li>
           </a>
           
@@ -222,66 +186,66 @@
             </li>
           </a>
           
+          <a href="create_booking_failed_with_invalid_guest.html">
+            
+              <li class="failed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
+              <span id="time" class="time">00:00:27</span>
+            </li>
+          </a>
+          
+          <a href="validation_request_body.html" aria-current="page">
+            
+              <li class="failed spec-name selected">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
+              <span id="time" class="time">00:00:21</span>
+            </li>
+          </a>
+          
+          <a href="../integration/booking_flow_failed.html">
+            
+              <li class="failed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại và không lưu booking nào</span>
+              <span id="time" class="time">00:00:05</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_unavailable/get_booking_unavailable_success.html">
+            
+              <li class="failed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt thấy phòng 1</span>
+              <span id="time" class="time">00:00:14</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_unavailable/get_booking_unavailable_success_no_room.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt không thấy phòng nào</span>
+              <span id="time" class="time">00:00:05</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_by_id/get_booking_by_id_success.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Xem booking thành công</span>
+              <span id="time" class="time">00:00:02</span>
+            </li>
+          </a>
+          
           <a href="../get_booking_unavailable/get_booking_unavailable_success_beside_old_booking.html">
             
               <li class="passed spec-name">
             
               <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt không thấy phòng 1</span>
-              <span id="time" class="time">00:00:05</span>
-            </li>
-          </a>
-          
-          <a href="../get_booking_by_room/get_booking_by_room_success_no_booking.html">
-            
-              <li class="passed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Xem booking của phòng không thấy booking nào</span>
-              <span id="time" class="time">00:00:00</span>
-            </li>
-          </a>
-          
-          <a href="../integration/booking_flow_failed_room_taken.html">
-            
-              <li class="passed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại (khách khác vừa đặt)</span>
-              <span id="time" class="time">00:00:03</span>
-            </li>
-          </a>
-          
-          <a href="../get_booking_unavailable/get_booking_unavailable_success_many_rooms.html">
-            
-              <li class="passed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt thấy đủ các phòng</span>
-              <span id="time" class="time">00:00:03</span>
-            </li>
-          </a>
-          
-          <a href="../integration/booking_flow.html">
-            
-              <li class="passed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Integration test: dữ liệu khớp giữa các API</span>
-              <span id="time" class="time">00:00:18</span>
-            </li>
-          </a>
-          
-          <a href="create_booking_success.html">
-            
-              <li class="passed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tạo booking thành công</span>
-              <span id="time" class="time">00:00:18</span>
-            </li>
-          </a>
-          
-          <a href="../get_room/get_room_success.html">
-            
-              <li class="passed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Tra cứu phòng thành công</span>
-              <span id="time" class="time">00:00:00</span>
+              <span id="time" class="time">00:00:04</span>
             </li>
           </a>
           
@@ -294,30 +258,21 @@
             </li>
           </a>
           
-          <a href="../get_booking_by_id/get_booking_by_id_failed.html">
-            
-              <li class="passed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Xem booking thất bại</span>
-              <span id="time" class="time">00:00:09</span>
-            </li>
-          </a>
-          
-          <a href="../get_booking_by_room/get_booking_all_rooms_success.html">
-            
-              <li class="passed spec-name">
-            
-              <span id="scenarioName" class="scenarioname">Xem booking của tất cả phòng thành công</span>
-              <span id="time" class="time">00:00:03</span>
-            </li>
-          </a>
-          
           <a href="../get_booking_summary/get_booking_summary_success.html">
             
               <li class="passed spec-name">
             
               <span id="scenarioName" class="scenarioname">Tra cứu lịch phòng thành công</span>
               <span id="time" class="time">00:00:02</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_by_id/get_booking_by_id_failed.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Xem booking thất bại</span>
+              <span id="time" class="time">00:00:10</span>
             </li>
           </a>
           
@@ -330,30 +285,84 @@
             </li>
           </a>
           
-          <a href="validation_request_header.html">
+          <a href="../get_booking_unavailable/get_booking_unavailable_success_many_rooms.html">
             
               <li class="passed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Tạo booking thất bại (sai Content-Type hoặc method)</span>
+              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt thấy đủ các phòng</span>
               <span id="time" class="time">00:00:04</span>
             </li>
           </a>
           
-          <a href="../get_booking_unavailable/get_booking_unavailable_success_no_room.html">
+          <a href="create_booking_success.html">
             
               <li class="passed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Tra cứu danh sách phòng đã được đặt không thấy phòng nào</span>
+              <span id="scenarioName" class="scenarioname">Tạo booking thành công</span>
+              <span id="time" class="time">00:00:19</span>
+            </li>
+          </a>
+          
+          <a href="../integration/booking_flow.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Integration test: dữ liệu khớp giữa các API</span>
+              <span id="time" class="time">00:00:17</span>
+            </li>
+          </a>
+          
+          <a href="../integration/booking_flow_failed_room_taken.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
+              <span id="time" class="time">00:00:03</span>
+            </li>
+          </a>
+          
+          <a href="../integration/booking_flow_same_time.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking chỉ thành công cho một khách</span>
+              <span id="time" class="time">00:00:05</span>
+            </li>
+          </a>
+          
+          <a href="validation_request_header.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Tạo booking thất bại</span>
+              <span id="time" class="time">00:00:04</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_by_room/get_booking_all_rooms_success.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Xem booking của tất cả phòng thành công</span>
+              <span id="time" class="time">00:00:03</span>
+            </li>
+          </a>
+          
+          <a href="../get_booking_by_room/get_booking_by_room_success_no_booking.html">
+            
+              <li class="passed spec-name">
+            
+              <span id="scenarioName" class="scenarioname">Xem booking của phòng không thấy booking nào</span>
               <span id="time" class="time">00:00:01</span>
             </li>
           </a>
           
-          <a href="../get_booking_by_id/get_booking_by_id_success.html">
+          <a href="../get_room/get_room_success.html">
             
               <li class="passed spec-name">
             
-              <span id="scenarioName" class="scenarioname">Xem booking thành công</span>
-              <span id="time" class="time">00:00:02</span>
+              <span id="scenarioName" class="scenarioname">Tra cứu phòng thành công</span>
+              <span id="time" class="time">00:00:00</span>
             </li>
           </a>
           
@@ -368,7 +377,7 @@
   <div id="specificationContainer" class="details">
     <header class="curr-spec">
       <div class="spec-head-wrapper">
-        <h3 class="spec-head" title="C:\booking-api-automation\specs\create_booking\validation_request_body.spec">Tạo booking thất bại (body không hợp lệ)</h3>
+        <h3 class="spec-head" title="C:\booking-api-automation\specs\create_booking\validation_request_body.spec">Tạo booking thất bại</h3>
         <div class="hidden report_test-results" alt="Scenarios" title="Scenarios">
           <ul>
             <li class="fail"><span class="value">3</span><span class="txt">Failed</span></li>
@@ -385,7 +394,7 @@
               <i class="fa fa-clipboard" aria-hidden="true" title="Copy to Clipboard"></i>
           </button>
         </div>
-        <span class="time">00:00:18</span>
+        <span class="time">00:00:21</span>
       </div>
 
 	
@@ -425,19 +434,10 @@
     <div class="content">
     
   
-  <span><p>// Các trường hợp body không hợp lệ. Body là phần thông tin gửi lên khi đặt phòng.
-// Phần này kiểm tra cách phần mềm gửi dữ liệu, khách đặt phòng bình thường không gặp.
-// Body phải viết theo định dạng JSON và:
-// - Có đủ thông tin đặt cọc và mã phòng
-// - Tên, họ, email, số điện thoại gửi dạng chữ (string), tức là nằm trong ngoặc kép. Số điện thoại cũng vậy: “01234567890”
-// - Đặt cọc là true hoặc false (bool)
-// - Mã phòng là số nguyên, từ 1 trở lên (number)</p>
-
-<p>// Scenario nào cũng so lịch phòng 1, để chắc không có booking nào được lưu vào phòng này.
-// Status 400: bị từ chối vì thông tin thiếu hoặc sai.</p>
-
-<p>// Mỗi dòng trong bảng là một lần đặt phòng, lần nào cũng phải bị từ chối.
-// Thông tin không có trong bảng đều hợp lệ. Không ghi gì khác thì đặt phòng 1, từ ngày 10 đến ngày 13 tháng 5.</p>
+  <span><p>// Status 400: thông tin thiếu hoặc sai.
+// Kiểu dữ liệu đúng: thông tin khách là chữ (string), đặt cọc là true hoặc false, mã phòng là số nguyên từ 1.
+// Bảng chỉ ghi phần thay đổi. Phần còn lại đều hợp lệ: phòng 1, từ ngày 10 đến ngày 13 tháng 5.
+// Riêng hai scenario cuối gửi body đúng như trong bảng.</p>
 </span>
   
   
@@ -748,7 +748,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}}]}</code></p>
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2020-05-22&#34;,&#34;checkout&#34;:&#34;2020-05-25&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-02&#34;,&#34;checkout&#34;:&#34;2027-07-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-10&#34;,&#34;checkout&#34;:&#34;2027-07-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-15&#34;,&#34;checkout&#34;:&#34;2027-07-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-20&#34;,&#34;checkout&#34;:&#34;2027-07-23&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-25&#34;,&#34;checkout&#34;:&#34;2027-07-28&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-30&#34;,&#34;checkout&#34;:&#34;2027-08-02&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-08-04&#34;,&#34;checkout&#34;:&#34;2027-08-07&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-01&#34;,&#34;checkout&#34;:&#34;2027-12-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-09&#34;,&#34;checkout&#34;:&#34;2027-12-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-10&#34;,&#34;checkout&#34;:&#34;2028-02-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-15&#34;,&#34;checkout&#34;:&#34;2028-02-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-01-01&#34;,&#34;checkout&#34;:&#34;2028-01-04&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-05-22&#34;,&#34;checkout&#34;:&#34;2027-05-25&#34;… (đã cắt bớt)</code></p>
  </div>
       </div>
     </div>
@@ -1413,7 +1413,7 @@
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
         <div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-13&#34;}}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-13&#34;},&#34;bookingid&#34;:33,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:33}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-13&#34;},&#34;bookingid&#34;:104,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:104}</code></p>
  </div>
       </div>
     </div>
@@ -1543,7 +1543,7 @@
         <h4 class="error-message">
           <pre>Đúng ra status 400. Thực tế status 201.</pre>
         </h4>
-        <pre class="stacktrace">Đúng ra status 400. Thực tế status 201.<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:235)<br/>	at booking.steps.CheckSteps.checkStatus(CheckSteps.java:29)<br/></pre>
+        <pre class="stacktrace">Đúng ra status 400. Thực tế status 201.<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:252)<br/>	at booking.steps.CheckSteps.checkStatus(CheckSteps.java:30)<br/></pre>
       </div>
       
         
@@ -1719,9 +1719,9 @@
     <div class="exception-container">
       <div class="exception">
         <h4 class="error-message">
-          <pre>1) Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>2) Đúng ra không có mã booking ($.bookingid). Thực tế: 33.</pre>
+          <pre>1) Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>2) Đúng ra không có mã booking ($.bookingid). Thực tế: 104.</pre>
         </h4>
-        <pre class="stacktrace">1) Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>2) Đúng ra không có mã booking ($.bookingid). Thực tế: 33.<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:235)<br/>	at booking.steps.CheckSteps.checkBody(CheckSteps.java:55)<br/></pre>
+        <pre class="stacktrace">1) Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>2) Đúng ra không có mã booking ($.bookingid). Thực tế: 104.<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:252)<br/>	at booking.steps.CheckSteps.checkBody(CheckSteps.java:72)<br/></pre>
       </div>
       
         
@@ -2041,7 +2041,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-13&#34;}}]}</code></p>
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2020-05-22&#34;,&#34;checkout&#34;:&#34;2020-05-25&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-02&#34;,&#34;checkout&#34;:&#34;2027-07-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-10&#34;,&#34;checkout&#34;:&#34;2027-07-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-15&#34;,&#34;checkout&#34;:&#34;2027-07-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-20&#34;,&#34;checkout&#34;:&#34;2027-07-23&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-25&#34;,&#34;checkout&#34;:&#34;2027-07-28&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-30&#34;,&#34;checkout&#34;:&#34;2027-08-02&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-08-04&#34;,&#34;checkout&#34;:&#34;2027-08-07&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-01&#34;,&#34;checkout&#34;:&#34;2027-12-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-09&#34;,&#34;checkout&#34;:&#34;2027-12-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-10&#34;,&#34;checkout&#34;:&#34;2028-02-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-15&#34;,&#34;checkout&#34;:&#34;2028-02-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-01-01&#34;,&#34;checkout&#34;:&#34;2028-01-04&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-05-22&#34;,&#34;checkout&#34;:&#34;2027-05-25&#34;… (đã cắt bớt)</code></p>
  </div>
       </div>
     </div>
@@ -2121,9 +2121,9 @@
     <div class="exception-container">
       <div class="exception">
         <h4 class="error-message">
-          <pre>Lịch phòng 1, chỉ xét những ngày scenario dùng.<br/>Đúng ra: không có ngày nào được đặt.<br/>Thực tế: 2029-05-10 đến 2029-05-13.</pre>
+          <pre>Lịch phòng 1, chỉ xét những ngày scenario dùng, không dùng ngày nào thì xét cả lịch.<br/>Đúng ra: không có ngày nào được đặt.<br/>Thực tế: 2029-05-10 đến 2029-05-13.</pre>
         </h4>
-        <pre class="stacktrace">Lịch phòng 1, chỉ xét những ngày scenario dùng.<br/>Đúng ra: không có ngày nào được đặt.<br/>Thực tế: 2029-05-10 đến 2029-05-13.<br/>	at booking.steps.CalendarSteps.checkCalendarAdded(CalendarSteps.java:101)<br/>	at booking.steps.CalendarSteps.checkCalendarUnchanged(CalendarSteps.java:46)<br/></pre>
+        <pre class="stacktrace">Lịch phòng 1, chỉ xét những ngày scenario dùng, không dùng ngày nào thì xét cả lịch.<br/>Đúng ra: không có ngày nào được đặt.<br/>Thực tế: 2029-05-10 đến 2029-05-13.<br/>	at booking.steps.CalendarSteps.checkCalendarAdded(CalendarSteps.java:101)<br/>	at booking.steps.CalendarSteps.checkCalendarUnchanged(CalendarSteps.java:46)<br/></pre>
       </div>
       
         
@@ -2188,7 +2188,7 @@
   <div class="scenario-head">
     <h3 class="head borderBottom">Khi thông tin khách hoặc ngày lưu trú sai kiểu dữ liệu</h3>
     
-    <span class="time">00:00:04</span>
+    <span class="time">00:00:05</span>
 
 	
   
@@ -2479,7 +2479,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}}]}</code></p>
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2020-05-22&#34;,&#34;checkout&#34;:&#34;2020-05-25&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-02&#34;,&#34;checkout&#34;:&#34;2027-07-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-10&#34;,&#34;checkout&#34;:&#34;2027-07-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-15&#34;,&#34;checkout&#34;:&#34;2027-07-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-20&#34;,&#34;checkout&#34;:&#34;2027-07-23&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-25&#34;,&#34;checkout&#34;:&#34;2027-07-28&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-30&#34;,&#34;checkout&#34;:&#34;2027-08-02&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-08-04&#34;,&#34;checkout&#34;:&#34;2027-08-07&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-01&#34;,&#34;checkout&#34;:&#34;2027-12-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-09&#34;,&#34;checkout&#34;:&#34;2027-12-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-10&#34;,&#34;checkout&#34;:&#34;2028-02-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-15&#34;,&#34;checkout&#34;:&#34;2028-02-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-01-01&#34;,&#34;checkout&#34;:&#34;2028-01-04&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-05-22&#34;,&#34;checkout&#34;:&#34;2027-05-25&#34;… (đã cắt bớt)</code></p>
  </div>
       </div>
     </div>
@@ -3096,11 +3096,11 @@
       <div class="messages">
         <div class="step-message"><p>Trường hợp: tên là số</p>
  </div><div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:12345,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-13&#34;}}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-13&#34;},&#34;bookingid&#34;:34,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;12345&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:34}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-13&#34;},&#34;bookingid&#34;:105,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;12345&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:105}</code></p>
  </div><div class="step-message"><p>Các request bên dưới dùng ngày thật: ngày mẫu cộng thêm 14 ngày, ví dụ 2029-05-10 thành 2029-05-24</p>
  </div><div class="step-message"><p>Trường hợp: họ là số</p>
  </div><div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:12345,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-24&#34;,&#34;checkout&#34;:&#34;2029-05-27&#34;}}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-24&#34;,&#34;checkout&#34;:&#34;2029-05-27&#34;},&#34;bookingid&#34;:35,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;12345&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:35}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-24&#34;,&#34;checkout&#34;:&#34;2029-05-27&#34;},&#34;bookingid&#34;:106,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;12345&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:106}</code></p>
  </div><div class="step-message"><p>Các request bên dưới dùng ngày thật: ngày mẫu cộng thêm 28 ngày, ví dụ 2029-05-10 thành 2029-06-07</p>
  </div><div class="step-message"><p>Trường hợp: email là số</p>
  </div><div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:12345,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-06-07&#34;,&#34;checkout&#34;:&#34;2029-06-10&#34;}}</code></p>
@@ -3108,11 +3108,11 @@
  </div><div class="step-message"><p>Các request bên dưới dùng ngày thật: ngày mẫu cộng thêm 42 ngày, ví dụ 2029-05-10 thành 2029-06-21</p>
  </div><div class="step-message"><p>Trường hợp: số điện thoại kiểu số</p>
  </div><div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:12345678901,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-06-21&#34;,&#34;checkout&#34;:&#34;2029-06-24&#34;}}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-06-21&#34;,&#34;checkout&#34;:&#34;2029-06-24&#34;},&#34;bookingid&#34;:36,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:36}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-06-21&#34;,&#34;checkout&#34;:&#34;2029-06-24&#34;},&#34;bookingid&#34;:107,&#34;depositpaid&#34;:false,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:107}</code></p>
  </div><div class="step-message"><p>Các request bên dưới dùng ngày thật: ngày mẫu cộng thêm 56 ngày, ví dụ 2029-05-10 thành 2029-07-05</p>
  </div><div class="step-message"><p>Trường hợp: phần ngày là chữ</p>
  </div><div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:&#34;abc&#34;}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 400 {&#34;timestamp&#34;:&#34;2026-12-31T01:07:42.236Z&#34;,&#34;status&#34;:400,&#34;error&#34;:&#34;Bad Request&#34;,&#34;path&#34;:&#34;/booking/&#34;}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 400 {&#34;timestamp&#34;:&#34;2026-12-31T03:09:44.647Z&#34;,&#34;status&#34;:400,&#34;error&#34;:&#34;Bad Request&#34;,&#34;path&#34;:&#34;/booking/&#34;}</code></p>
  </div>
       </div>
     </div>
@@ -3242,7 +3242,7 @@
         <h4 class="error-message">
           <pre>1) tên là số: Đúng ra status 400. Thực tế status 201.<br/>2) họ là số: Đúng ra status 400. Thực tế status 201.<br/>3) số điện thoại kiểu số: Đúng ra status 400. Thực tế status 201.</pre>
         </h4>
-        <pre class="stacktrace">1) tên là số: Đúng ra status 400. Thực tế status 201.<br/>2) họ là số: Đúng ra status 400. Thực tế status 201.<br/>3) số điện thoại kiểu số: Đúng ra status 400. Thực tế status 201.<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:235)<br/>	at booking.steps.CheckSteps.checkStatus(CheckSteps.java:29)<br/></pre>
+        <pre class="stacktrace">1) tên là số: Đúng ra status 400. Thực tế status 201.<br/>2) họ là số: Đúng ra status 400. Thực tế status 201.<br/>3) số điện thoại kiểu số: Đúng ra status 400. Thực tế status 201.<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:252)<br/>	at booking.steps.CheckSteps.checkStatus(CheckSteps.java:30)<br/></pre>
       </div>
       
         
@@ -3418,9 +3418,9 @@
     <div class="exception-container">
       <div class="exception">
         <h4 class="error-message">
-          <pre>1) tên là số: Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>2) tên là số: Đúng ra không có mã booking ($.bookingid). Thực tế: 34.<br/>3) họ là số: Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>4) họ là số: Đúng ra không có mã booking ($.bookingid). Thực tế: 35.<br/>5) số điện thoại kiểu số: Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>6) số điện thoại kiểu số: Đúng ra không có mã booking ($.bookingid). Thực tế: 36.</pre>
+          <pre>1) tên là số: Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>2) tên là số: Đúng ra không có mã booking ($.bookingid). Thực tế: 105.<br/>3) họ là số: Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>4) họ là số: Đúng ra không có mã booking ($.bookingid). Thực tế: 106.<br/>5) số điện thoại kiểu số: Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>6) số điện thoại kiểu số: Đúng ra không có mã booking ($.bookingid). Thực tế: 107.</pre>
         </h4>
-        <pre class="stacktrace">1) tên là số: Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>2) tên là số: Đúng ra không có mã booking ($.bookingid). Thực tế: 34.<br/>3) họ là số: Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>4) họ là số: Đúng ra không có mã booking ($.bookingid). Thực tế: 35.<br/>5) số điện thoại kiểu số: Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>6) số điện thoại kiểu số: Đúng ra không có mã booking ($.bookingid). Thực tế: 36.<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:235)<br/>	at booking.steps.CheckSteps.checkBody(CheckSteps.java:55)<br/></pre>
+        <pre class="stacktrace">1) tên là số: Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>2) tên là số: Đúng ra không có mã booking ($.bookingid). Thực tế: 105.<br/>3) họ là số: Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>4) họ là số: Đúng ra không có mã booking ($.bookingid). Thực tế: 106.<br/>5) số điện thoại kiểu số: Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>6) số điện thoại kiểu số: Đúng ra không có mã booking ($.bookingid). Thực tế: 107.<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:252)<br/>	at booking.steps.CheckSteps.checkBody(CheckSteps.java:72)<br/></pre>
       </div>
       
         
@@ -3740,7 +3740,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2029-05-24&#34;,&#34;checkout&#34;:&#34;2029-05-27&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2029-06-21&#34;,&#34;checkout&#34;:&#34;2029-06-24&#34;}}]}</code></p>
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2020-05-22&#34;,&#34;checkout&#34;:&#34;2020-05-25&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-02&#34;,&#34;checkout&#34;:&#34;2027-07-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-10&#34;,&#34;checkout&#34;:&#34;2027-07-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-15&#34;,&#34;checkout&#34;:&#34;2027-07-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-20&#34;,&#34;checkout&#34;:&#34;2027-07-23&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-25&#34;,&#34;checkout&#34;:&#34;2027-07-28&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-30&#34;,&#34;checkout&#34;:&#34;2027-08-02&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-08-04&#34;,&#34;checkout&#34;:&#34;2027-08-07&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-01&#34;,&#34;checkout&#34;:&#34;2027-12-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-09&#34;,&#34;checkout&#34;:&#34;2027-12-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-10&#34;,&#34;checkout&#34;:&#34;2028-02-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-15&#34;,&#34;checkout&#34;:&#34;2028-02-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-01-01&#34;,&#34;checkout&#34;:&#34;2028-01-04&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-05-22&#34;,&#34;checkout&#34;:&#34;2027-05-25&#34;… (đã cắt bớt)</code></p>
  </div>
       </div>
     </div>
@@ -3820,9 +3820,9 @@
     <div class="exception-container">
       <div class="exception">
         <h4 class="error-message">
-          <pre>Lịch phòng 1, chỉ xét những ngày scenario dùng.<br/>Đúng ra: không có ngày nào được đặt.<br/>Thực tế: 2029-05-10 đến 2029-05-13; 2029-05-24 đến 2029-05-27; 2029-06-21 đến 2029-06-24.</pre>
+          <pre>Lịch phòng 1, chỉ xét những ngày scenario dùng, không dùng ngày nào thì xét cả lịch.<br/>Đúng ra: không có ngày nào được đặt.<br/>Thực tế: 2029-05-10 đến 2029-05-13; 2029-05-24 đến 2029-05-27; 2029-06-21 đến 2029-06-24.</pre>
         </h4>
-        <pre class="stacktrace">Lịch phòng 1, chỉ xét những ngày scenario dùng.<br/>Đúng ra: không có ngày nào được đặt.<br/>Thực tế: 2029-05-10 đến 2029-05-13; 2029-05-24 đến 2029-05-27; 2029-06-21 đến 2029-06-24.<br/>	at booking.steps.CalendarSteps.checkCalendarAdded(CalendarSteps.java:101)<br/>	at booking.steps.CalendarSteps.checkCalendarUnchanged(CalendarSteps.java:46)<br/></pre>
+        <pre class="stacktrace">Lịch phòng 1, chỉ xét những ngày scenario dùng, không dùng ngày nào thì xét cả lịch.<br/>Đúng ra: không có ngày nào được đặt.<br/>Thực tế: 2029-05-10 đến 2029-05-13; 2029-05-24 đến 2029-05-27; 2029-06-21 đến 2029-06-24.<br/>	at booking.steps.CalendarSteps.checkCalendarAdded(CalendarSteps.java:101)<br/>	at booking.steps.CalendarSteps.checkCalendarUnchanged(CalendarSteps.java:46)<br/></pre>
       </div>
       
         
@@ -3887,7 +3887,7 @@
   <div class="scenario-head">
     <h3 class="head borderBottom">Khi thông tin đặt cọc không hợp lệ</h3>
     
-    <span class="time">00:00:03</span>
+    <span class="time">00:00:04</span>
 
 	
   
@@ -4178,7 +4178,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}}]}</code></p>
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2020-05-22&#34;,&#34;checkout&#34;:&#34;2020-05-25&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-02&#34;,&#34;checkout&#34;:&#34;2027-07-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-10&#34;,&#34;checkout&#34;:&#34;2027-07-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-15&#34;,&#34;checkout&#34;:&#34;2027-07-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-20&#34;,&#34;checkout&#34;:&#34;2027-07-23&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-25&#34;,&#34;checkout&#34;:&#34;2027-07-28&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-30&#34;,&#34;checkout&#34;:&#34;2027-08-02&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-08-04&#34;,&#34;checkout&#34;:&#34;2027-08-07&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-01&#34;,&#34;checkout&#34;:&#34;2027-12-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-09&#34;,&#34;checkout&#34;:&#34;2027-12-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-10&#34;,&#34;checkout&#34;:&#34;2028-02-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-15&#34;,&#34;checkout&#34;:&#34;2028-02-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-01-01&#34;,&#34;checkout&#34;:&#34;2028-01-04&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-05-22&#34;,&#34;checkout&#34;:&#34;2027-05-25&#34;… (đã cắt bớt)</code></p>
  </div>
       </div>
     </div>
@@ -4791,15 +4791,15 @@
       <div class="messages">
         <div class="step-message"><p>Trường hợp: đặt cọc là chữ</p>
  </div><div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:&#34;abc&#34;,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-13&#34;}}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 400 {&#34;timestamp&#34;:&#34;2026-12-31T01:07:45.257Z&#34;,&#34;status&#34;:400,&#34;error&#34;:&#34;Bad Request&#34;,&#34;path&#34;:&#34;/booking/&#34;}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 400 {&#34;timestamp&#34;:&#34;2026-12-31T03:09:47.982Z&#34;,&#34;status&#34;:400,&#34;error&#34;:&#34;Bad Request&#34;,&#34;path&#34;:&#34;/booking/&#34;}</code></p>
  </div><div class="step-message"><p>Các request bên dưới dùng ngày thật: ngày mẫu cộng thêm 14 ngày, ví dụ 2029-05-10 thành 2029-05-24</p>
  </div><div class="step-message"><p>Trường hợp: đặt cọc là số</p>
  </div><div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:123,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-24&#34;,&#34;checkout&#34;:&#34;2029-05-27&#34;}}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-24&#34;,&#34;checkout&#34;:&#34;2029-05-27&#34;},&#34;bookingid&#34;:37,&#34;depositpaid&#34;:true,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:37}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 201 {&#34;booking&#34;:{&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-24&#34;,&#34;checkout&#34;:&#34;2029-05-27&#34;},&#34;bookingid&#34;:108,&#34;depositpaid&#34;:true,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;roomid&#34;:1},&#34;bookingid&#34;:108}</code></p>
  </div><div class="step-message"><p>Các request bên dưới dùng ngày thật: ngày mẫu cộng thêm 28 ngày, ví dụ 2029-05-10 thành 2029-06-07</p>
  </div><div class="step-message"><p>Trường hợp: đặt cọc không có giá trị</p>
  </div><div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:null,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-06-07&#34;,&#34;checkout&#34;:&#34;2029-06-10&#34;}}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 400 {&#34;timestamp&#34;:&#34;2026-12-31T01:07:46.186Z&#34;,&#34;status&#34;:400,&#34;error&#34;:&#34;Bad Request&#34;,&#34;path&#34;:&#34;/booking/&#34;}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 400 {&#34;timestamp&#34;:&#34;2026-12-31T03:09:48.944Z&#34;,&#34;status&#34;:400,&#34;error&#34;:&#34;Bad Request&#34;,&#34;path&#34;:&#34;/booking/&#34;}</code></p>
  </div>
       </div>
     </div>
@@ -4929,7 +4929,7 @@
         <h4 class="error-message">
           <pre>đặt cọc là số: Đúng ra status 400. Thực tế status 201.</pre>
         </h4>
-        <pre class="stacktrace">đặt cọc là số: Đúng ra status 400. Thực tế status 201.<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:235)<br/>	at booking.steps.CheckSteps.checkStatus(CheckSteps.java:29)<br/></pre>
+        <pre class="stacktrace">đặt cọc là số: Đúng ra status 400. Thực tế status 201.<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:252)<br/>	at booking.steps.CheckSteps.checkStatus(CheckSteps.java:30)<br/></pre>
       </div>
       
         
@@ -5105,9 +5105,9 @@
     <div class="exception-container">
       <div class="exception">
         <h4 class="error-message">
-          <pre>1) đặt cọc là số: Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>2) đặt cọc là số: Đúng ra không có mã booking ($.bookingid). Thực tế: 37.</pre>
+          <pre>1) đặt cọc là số: Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>2) đặt cọc là số: Đúng ra không có mã booking ($.bookingid). Thực tế: 108.</pre>
         </h4>
-        <pre class="stacktrace">1) đặt cọc là số: Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>2) đặt cọc là số: Đúng ra không có mã booking ($.bookingid). Thực tế: 37.<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:235)<br/>	at booking.steps.CheckSteps.checkBody(CheckSteps.java:55)<br/></pre>
+        <pre class="stacktrace">1) đặt cọc là số: Đúng ra có tên lỗi ($.error), kiểu string. Thực tế: không có.<br/>2) đặt cọc là số: Đúng ra không có mã booking ($.bookingid). Thực tế: 108.<br/>	at booking.steps.CheckSteps.forEachResponse(CheckSteps.java:252)<br/>	at booking.steps.CheckSteps.checkBody(CheckSteps.java:72)<br/></pre>
       </div>
       
         
@@ -5427,7 +5427,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2029-05-24&#34;,&#34;checkout&#34;:&#34;2029-05-27&#34;}}]}</code></p>
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2020-05-22&#34;,&#34;checkout&#34;:&#34;2020-05-25&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-02&#34;,&#34;checkout&#34;:&#34;2027-07-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-10&#34;,&#34;checkout&#34;:&#34;2027-07-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-15&#34;,&#34;checkout&#34;:&#34;2027-07-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-20&#34;,&#34;checkout&#34;:&#34;2027-07-23&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-25&#34;,&#34;checkout&#34;:&#34;2027-07-28&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-30&#34;,&#34;checkout&#34;:&#34;2027-08-02&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-08-04&#34;,&#34;checkout&#34;:&#34;2027-08-07&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-01&#34;,&#34;checkout&#34;:&#34;2027-12-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-09&#34;,&#34;checkout&#34;:&#34;2027-12-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-10&#34;,&#34;checkout&#34;:&#34;2028-02-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-15&#34;,&#34;checkout&#34;:&#34;2028-02-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-01-01&#34;,&#34;checkout&#34;:&#34;2028-01-04&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-05-22&#34;,&#34;checkout&#34;:&#34;2027-05-25&#34;… (đã cắt bớt)</code></p>
  </div>
       </div>
     </div>
@@ -5507,9 +5507,9 @@
     <div class="exception-container">
       <div class="exception">
         <h4 class="error-message">
-          <pre>Lịch phòng 1, chỉ xét những ngày scenario dùng.<br/>Đúng ra: không có ngày nào được đặt.<br/>Thực tế: 2029-05-24 đến 2029-05-27.</pre>
+          <pre>Lịch phòng 1, chỉ xét những ngày scenario dùng, không dùng ngày nào thì xét cả lịch.<br/>Đúng ra: không có ngày nào được đặt.<br/>Thực tế: 2029-05-24 đến 2029-05-27.</pre>
         </h4>
-        <pre class="stacktrace">Lịch phòng 1, chỉ xét những ngày scenario dùng.<br/>Đúng ra: không có ngày nào được đặt.<br/>Thực tế: 2029-05-24 đến 2029-05-27.<br/>	at booking.steps.CalendarSteps.checkCalendarAdded(CalendarSteps.java:101)<br/>	at booking.steps.CalendarSteps.checkCalendarUnchanged(CalendarSteps.java:46)<br/></pre>
+        <pre class="stacktrace">Lịch phòng 1, chỉ xét những ngày scenario dùng, không dùng ngày nào thì xét cả lịch.<br/>Đúng ra: không có ngày nào được đặt.<br/>Thực tế: 2029-05-24 đến 2029-05-27.<br/>	at booking.steps.CalendarSteps.checkCalendarAdded(CalendarSteps.java:101)<br/>	at booking.steps.CalendarSteps.checkCalendarUnchanged(CalendarSteps.java:46)<br/></pre>
       </div>
       
         
@@ -5865,7 +5865,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}}]}</code></p>
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2020-05-22&#34;,&#34;checkout&#34;:&#34;2020-05-25&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-02&#34;,&#34;checkout&#34;:&#34;2027-07-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-10&#34;,&#34;checkout&#34;:&#34;2027-07-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-15&#34;,&#34;checkout&#34;:&#34;2027-07-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-20&#34;,&#34;checkout&#34;:&#34;2027-07-23&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-25&#34;,&#34;checkout&#34;:&#34;2027-07-28&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-30&#34;,&#34;checkout&#34;:&#34;2027-08-02&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-08-04&#34;,&#34;checkout&#34;:&#34;2027-08-07&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-01&#34;,&#34;checkout&#34;:&#34;2027-12-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-09&#34;,&#34;checkout&#34;:&#34;2027-12-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-10&#34;,&#34;checkout&#34;:&#34;2028-02-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-15&#34;,&#34;checkout&#34;:&#34;2028-02-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-01-01&#34;,&#34;checkout&#34;:&#34;2028-01-04&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-05-22&#34;,&#34;checkout&#34;:&#34;2027-05-25&#34;… (đã cắt bớt)</code></p>
  </div>
       </div>
     </div>
@@ -7121,7 +7121,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}}]}</code></p>
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2020-05-22&#34;,&#34;checkout&#34;:&#34;2020-05-25&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-02&#34;,&#34;checkout&#34;:&#34;2027-07-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-10&#34;,&#34;checkout&#34;:&#34;2027-07-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-15&#34;,&#34;checkout&#34;:&#34;2027-07-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-20&#34;,&#34;checkout&#34;:&#34;2027-07-23&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-25&#34;,&#34;checkout&#34;:&#34;2027-07-28&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-30&#34;,&#34;checkout&#34;:&#34;2027-08-02&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-08-04&#34;,&#34;checkout&#34;:&#34;2027-08-07&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-01&#34;,&#34;checkout&#34;:&#34;2027-12-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-09&#34;,&#34;checkout&#34;:&#34;2027-12-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-10&#34;,&#34;checkout&#34;:&#34;2028-02-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-15&#34;,&#34;checkout&#34;:&#34;2028-02-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-01-01&#34;,&#34;checkout&#34;:&#34;2028-01-04&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-05-22&#34;,&#34;checkout&#34;:&#34;2027-05-25&#34;… (đã cắt bớt)</code></p>
  </div>
       </div>
     </div>
@@ -7250,7 +7250,7 @@
   <div class="scenario-head">
     <h3 class="head borderBottom">Khi mã phòng không hợp lệ</h3>
     
-    <span class="time">00:00:03</span>
+    <span class="time">00:00:04</span>
 
 	
   
@@ -7541,7 +7541,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}}]}</code></p>
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2020-05-22&#34;,&#34;checkout&#34;:&#34;2020-05-25&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-02&#34;,&#34;checkout&#34;:&#34;2027-07-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-10&#34;,&#34;checkout&#34;:&#34;2027-07-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-15&#34;,&#34;checkout&#34;:&#34;2027-07-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-20&#34;,&#34;checkout&#34;:&#34;2027-07-23&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-25&#34;,&#34;checkout&#34;:&#34;2027-07-28&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-30&#34;,&#34;checkout&#34;:&#34;2027-08-02&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-08-04&#34;,&#34;checkout&#34;:&#34;2027-08-07&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-01&#34;,&#34;checkout&#34;:&#34;2027-12-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-09&#34;,&#34;checkout&#34;:&#34;2027-12-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-10&#34;,&#34;checkout&#34;:&#34;2028-02-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-15&#34;,&#34;checkout&#34;:&#34;2028-02-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-01-01&#34;,&#34;checkout&#34;:&#34;2028-01-04&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-05-22&#34;,&#34;checkout&#34;:&#34;2027-05-25&#34;… (đã cắt bớt)</code></p>
  </div>
       </div>
     </div>
@@ -7717,6 +7717,896 @@
     
   
     <span></span>
+  
+
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        ghi lại lịch phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"0"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        tra cứu lịch phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"0"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        khởi tạo request
+      </span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        với query params 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>key</th><th>value</th><th>ghi chú</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>roomid</td><td>0</td><td>mã phòng</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        gửi request 
+      </span>
+    
+  
+    
+      <span class="parameter">"GET"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"/api/booking/summary"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+    <div class="message-container">
+      <i class="fa fa-minus-square" aria-hidden="true"></i>
+      <div class="messages">
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=0 → HTTP 200 {&#34;bookings&#34;:[]}</code></p>
+ </div>
+      </div>
+    </div>
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra status bằng 
+      </span>
+    
+  
+    
+      <span class="parameter">"200"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        lưu lịch trong response làm lịch cũ của phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"0"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        ghi lại lịch phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"-1"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        tra cứu lịch phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"-1"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        khởi tạo request
+      </span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        với query params 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>key</th><th>value</th><th>ghi chú</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>roomid</td><td>-1</td><td>mã phòng</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        gửi request 
+      </span>
+    
+  
+    
+      <span class="parameter">"GET"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"/api/booking/summary"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+    <div class="message-container">
+      <i class="fa fa-minus-square" aria-hidden="true"></i>
+      <div class="messages">
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=-1 → HTTP 200 {&#34;bookings&#34;:[]}</code></p>
+ </div>
+      </div>
+    </div>
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra status bằng 
+      </span>
+    
+  
+    
+      <span class="parameter">"200"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        lưu lịch trong response làm lịch cũ của phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"-1"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
   
 
   
@@ -8153,7 +9043,7 @@
       <div class="messages">
         <div class="step-message"><p>Trường hợp: mã phòng là chữ</p>
  </div><div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:&#34;abc&#34;,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-10&#34;,&#34;checkout&#34;:&#34;2029-05-13&#34;}}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 400 {&#34;timestamp&#34;:&#34;2026-12-31T01:07:48.893Z&#34;,&#34;status&#34;:400,&#34;error&#34;:&#34;Bad Request&#34;,&#34;path&#34;:&#34;/booking/&#34;}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 400 {&#34;timestamp&#34;:&#34;2026-12-31T03:09:52.989Z&#34;,&#34;status&#34;:400,&#34;error&#34;:&#34;Bad Request&#34;,&#34;path&#34;:&#34;/booking/&#34;}</code></p>
  </div><div class="step-message"><p>Các request bên dưới dùng ngày thật: ngày mẫu cộng thêm 14 ngày, ví dụ 2029-05-10 thành 2029-05-24</p>
  </div><div class="step-message"><p>Trường hợp: mã phòng là 0</p>
  </div><div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:0,&#34;firstname&#34;:&#34;Testan&#34;,&#34;lastname&#34;:&#34;Nguyenqc&#34;,&#34;email&#34;:&#34;qc.test@example.com&#34;,&#34;phone&#34;:&#34;01234567890&#34;,&#34;depositpaid&#34;:false,&#34;bookingdates&#34;:{&#34;checkin&#34;:&#34;2029-05-24&#34;,&#34;checkout&#34;:&#34;2029-05-27&#34;}}</code></p>
@@ -8753,7 +9643,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}}]}</code></p>
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2020-05-22&#34;,&#34;checkout&#34;:&#34;2020-05-25&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-02&#34;,&#34;checkout&#34;:&#34;2027-07-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-10&#34;,&#34;checkout&#34;:&#34;2027-07-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-15&#34;,&#34;checkout&#34;:&#34;2027-07-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-20&#34;,&#34;checkout&#34;:&#34;2027-07-23&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-25&#34;,&#34;checkout&#34;:&#34;2027-07-28&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-30&#34;,&#34;checkout&#34;:&#34;2027-08-02&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-08-04&#34;,&#34;checkout&#34;:&#34;2027-08-07&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-01&#34;,&#34;checkout&#34;:&#34;2027-12-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-09&#34;,&#34;checkout&#34;:&#34;2027-12-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-10&#34;,&#34;checkout&#34;:&#34;2028-02-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-15&#34;,&#34;checkout&#34;:&#34;2028-02-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-01-01&#34;,&#34;checkout&#34;:&#34;2028-01-04&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-05-22&#34;,&#34;checkout&#34;:&#34;2027-05-25&#34;… (đã cắt bớt)</code></p>
  </div>
       </div>
     </div>
@@ -8857,6 +9747,774 @@
   
 
   
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        kiểm tra lịch phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"0"</span>
+    
+  
+    
+      <span>
+         giữ nguyên
+      </span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        tra cứu lịch phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"0"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        khởi tạo request
+      </span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        với query params 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>key</th><th>value</th><th>ghi chú</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>roomid</td><td>0</td><td>mã phòng</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        gửi request 
+      </span>
+    
+  
+    
+      <span class="parameter">"GET"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"/api/booking/summary"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+    <div class="message-container">
+      <i class="fa fa-minus-square" aria-hidden="true"></i>
+      <div class="messages">
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=0 → HTTP 200 {&#34;bookings&#34;:[]}</code></p>
+ </div>
+      </div>
+    </div>
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra lịch trong response giống lịch cũ của phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"0"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        kiểm tra lịch phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"-1"</span>
+    
+  
+    
+      <span>
+         giữ nguyên
+      </span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step concept">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  <i class="fa fa-plus-square" aria-hidden="true"></i>
+  
+  
+    
+      <span>
+        tra cứu lịch phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"-1"</span>
+    
+  
+  </div>
+
+  </li></ul></div></div>
+  <div class="concept-steps">
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        khởi tạo request
+      </span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        với query params 
+      </span>
+    
+  
+    
+      <div class="inline-table">
+        <div>
+          <table>
+  <tr>
+    <th>key</th><th>value</th><th>ghi chú</th>
+  </tr>
+  <tbody>
+    
+    <tr><td>roomid</td><td>-1</td><td>mã phòng</td></tr>
+    
+  </tbody>
+</table>
+
+        </div>
+      </div>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        gửi request 
+      </span>
+    
+  
+    
+      <span class="parameter">"GET"</span>
+    
+  
+    
+      <span>
+         đến 
+      </span>
+    
+  
+    
+      <span class="parameter">"/api/booking/summary"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+    <div class="message-container">
+      <i class="fa fa-minus-square" aria-hidden="true"></i>
+      <div class="messages">
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=-1 → HTTP 200 {&#34;bookings&#34;:[]}</code></p>
+ </div>
+      </div>
+    </div>
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
+    
+  
+    
+  
+  <div class="step">
+  
+  
+    <h5 class="execution-time">
+      <span class="time">Execution Time : 00:00:00</span>
+    </h5>
+  
+  <div class="step-info passed">
+  
+  <ul>
+    <li class="step">
+      <div class="step-txt">
+
+
+  
+  
+
+  
+  
+
+  
+
+  
+  
+  
+    
+      <span>
+        kiểm tra lịch trong response giống lịch cũ của phòng 
+      </span>
+    
+  
+    
+      <span class="parameter">"-1"</span>
+    
+  
+  </div>
+
+  
+    
+    
+  
+
+    
+    
+  
+
+  
+  
+  
+  
+
+  
+  
+
+  
+	</li></ul></div></div>
+  
+    
+  
+
+  
+
+  
+  </div>
+
+  
+
+  
   
 
   
@@ -8885,6 +10543,13 @@
     <span class="time">00:00:01</span>
 
 	
+  
+    <div class="tags scenario_tags contentSection">
+      <strong>Tags:</strong>
+      
+        <span> retry</span>
+      
+    </div>
   
 
 	</div>
@@ -9173,7 +10838,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}}]}</code></p>
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2020-05-22&#34;,&#34;checkout&#34;:&#34;2020-05-25&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-02&#34;,&#34;checkout&#34;:&#34;2027-07-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-10&#34;,&#34;checkout&#34;:&#34;2027-07-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-15&#34;,&#34;checkout&#34;:&#34;2027-07-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-20&#34;,&#34;checkout&#34;:&#34;2027-07-23&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-25&#34;,&#34;checkout&#34;:&#34;2027-07-28&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-30&#34;,&#34;checkout&#34;:&#34;2027-08-02&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-08-04&#34;,&#34;checkout&#34;:&#34;2027-08-07&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-01&#34;,&#34;checkout&#34;:&#34;2027-12-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-09&#34;,&#34;checkout&#34;:&#34;2027-12-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-10&#34;,&#34;checkout&#34;:&#34;2028-02-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-15&#34;,&#34;checkout&#34;:&#34;2028-02-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-01-01&#34;,&#34;checkout&#34;:&#34;2028-01-04&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-05-22&#34;,&#34;checkout&#34;:&#34;2027-05-25&#34;… (đã cắt bớt)</code></p>
  </div>
       </div>
     </div>
@@ -9345,6 +11010,12 @@
 
     </div>
   
+  
+    
+  
+    <span></span>
+  
+
   
     
   
@@ -9626,10 +11297,10 @@
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
         <div class="step-message"><p>Trường hợp: không có body</p>
- </div><div class="step-message"><p><code>POST /api/booking/ → HTTP 400 {&#34;timestamp&#34;:&#34;2026-12-31T01:07:50.773Z&#34;,&#34;status&#34;:400,&#34;error&#34;:&#34;Bad Request&#34;,&#34;path&#34;:&#34;/booking/&#34;}</code></p>
+ </div><div class="step-message"><p><code>POST /api/booking/ → HTTP 400 {&#34;timestamp&#34;:&#34;2026-12-31T03:09:55.508Z&#34;,&#34;status&#34;:400,&#34;error&#34;:&#34;Bad Request&#34;,&#34;path&#34;:&#34;/booking/&#34;}</code></p>
  </div><div class="step-message"><p>Trường hợp: body không có dữ liệu</p>
  </div><div class="step-message"><p><code>POST /api/booking/ {}</code></p>
- </div><div class="step-message"><p><code>→ HTTP 400 {&#34;error&#34;:&#34;BAD_REQUEST&#34;,&#34;errorCode&#34;:400,&#34;errorMessage&#34;:&#34;Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.automationintesting.model.db.CreatedBooking&gt; com.automationintesting.api.BookingController.createBooking(com.automationintesting.model.db.Booking) throws java.sql.SQLException with 3 errors: [Field error in object &#39;booking&#39; on field &#39;roomid&#39;: rejected value [0]; codes [Min.booking.roomid,Min.roomid,Min.int,Min]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [booking.roomid,roomid]; arguments []; default message [roomid],1]; default message [must be greater than or equal to 1]] [Field error in object &#39;booking&#39; on field &#39;lastname&#39;: rejected value [null]; codes [NotBlank.booking.lastname,NotBlank.lastname,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [booking.lastname,lastname]; arguments []; default message [lastname]]; default message [Lastname should not be blank]] [Field error in object &#39;booking&#39; on field &#39;firstname&#39;: rejected value [null]; codes [NotBlank.booking.firstname,NotBlank.firstname,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [booking.firstname,firstname]; arguments []; default message [firstname]]; default message [Firstname should not be blank]] &#34;,&#34;fieldErrors&#34;:[&#34;must be greater than or equal to 1&#34;,&#34;Lastname should not be blank&#34;,&#34;Firstname should not be blank&#34;]}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 400 {&#34;error&#34;:&#34;BAD_REQUEST&#34;,&#34;errorCode&#34;:400,&#34;errorMessage&#34;:&#34;Validation failed for argument [0] in public org.springframework.http.ResponseEntity&lt;com.automationintesting.model.db.CreatedBooking&gt; com.automationintesting.api.BookingController.createBooking(com.automationintesting.model.db.Booking) throws java.sql.SQLException with 3 errors: [Field error in object &#39;booking&#39; on field &#39;roomid&#39;: rejected value [0]; codes [Min.booking.roomid,Min.roomid,Min.int,Min]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [booking.roomid,roomid]; arguments []; default message [roomid],1]; default message [must be greater than or equal to 1]] [Field error in object &#39;booking&#39; on field &#39;lastname&#39;: rejected value [null]; codes [NotBlank.booking.lastname,NotBlank.lastname,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [booking.lastname,lastname]; arguments []; default message [lastname]]; default messa… (đã cắt bớt)</code></p>
  </div>
       </div>
     </div>
@@ -10221,7 +11892,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}}]}</code></p>
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2020-05-22&#34;,&#34;checkout&#34;:&#34;2020-05-25&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-02&#34;,&#34;checkout&#34;:&#34;2027-07-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-10&#34;,&#34;checkout&#34;:&#34;2027-07-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-15&#34;,&#34;checkout&#34;:&#34;2027-07-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-20&#34;,&#34;checkout&#34;:&#34;2027-07-23&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-25&#34;,&#34;checkout&#34;:&#34;2027-07-28&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-30&#34;,&#34;checkout&#34;:&#34;2027-08-02&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-08-04&#34;,&#34;checkout&#34;:&#34;2027-08-07&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-01&#34;,&#34;checkout&#34;:&#34;2027-12-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-09&#34;,&#34;checkout&#34;:&#34;2027-12-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-10&#34;,&#34;checkout&#34;:&#34;2028-02-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-15&#34;,&#34;checkout&#34;:&#34;2028-02-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-01-01&#34;,&#34;checkout&#34;:&#34;2028-01-04&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-05-22&#34;,&#34;checkout&#34;:&#34;2027-05-25&#34;… (đã cắt bớt)</code></p>
  </div>
       </div>
     </div>
@@ -10353,6 +12024,13 @@
     <span class="time">00:00:00</span>
 
 	
+  
+    <div class="tags scenario_tags contentSection">
+      <strong>Tags:</strong>
+      
+        <span> retry</span>
+      
+    </div>
   
 
 	</div>
@@ -10641,7 +12319,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}}]}</code></p>
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2020-05-22&#34;,&#34;checkout&#34;:&#34;2020-05-25&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-02&#34;,&#34;checkout&#34;:&#34;2027-07-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-10&#34;,&#34;checkout&#34;:&#34;2027-07-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-15&#34;,&#34;checkout&#34;:&#34;2027-07-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-20&#34;,&#34;checkout&#34;:&#34;2027-07-23&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-25&#34;,&#34;checkout&#34;:&#34;2027-07-28&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-30&#34;,&#34;checkout&#34;:&#34;2027-08-02&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-08-04&#34;,&#34;checkout&#34;:&#34;2027-08-07&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-01&#34;,&#34;checkout&#34;:&#34;2027-12-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-09&#34;,&#34;checkout&#34;:&#34;2027-12-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-10&#34;,&#34;checkout&#34;:&#34;2028-02-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-15&#34;,&#34;checkout&#34;:&#34;2028-02-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-01-01&#34;,&#34;checkout&#34;:&#34;2028-01-04&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-05-22&#34;,&#34;checkout&#34;:&#34;2027-05-25&#34;… (đã cắt bớt)</code></p>
  </div>
       </div>
     </div>
@@ -10813,6 +12491,12 @@
 
     </div>
   
+  
+    
+  
+    <span></span>
+  
+
   
     
   
@@ -11093,7 +12777,7 @@
       <div class="messages">
         <div class="step-message"><p>Trường hợp: body bị cắt dở</p>
  </div><div class="step-message"><p><code>POST /api/booking/ {&#34;roomid&#34;:1,</code></p>
- </div><div class="step-message"><p><code>→ HTTP 400 {&#34;timestamp&#34;:&#34;2026-12-31T01:07:52.188Z&#34;,&#34;status&#34;:400,&#34;error&#34;:&#34;Bad Request&#34;,&#34;path&#34;:&#34;/booking/&#34;}</code></p>
+ </div><div class="step-message"><p><code>→ HTTP 400 {&#34;timestamp&#34;:&#34;2026-12-31T03:09:57.014Z&#34;,&#34;status&#34;:400,&#34;error&#34;:&#34;Bad Request&#34;,&#34;path&#34;:&#34;/booking/&#34;}</code></p>
  </div>
       </div>
     </div>
@@ -11685,7 +13369,7 @@
     <div class="message-container">
       <i class="fa fa-minus-square" aria-hidden="true"></i>
       <div class="messages">
-        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}}]}</code></p>
+        <div class="step-message"><p><code>GET /api/booking/summary?roomid=1 → HTTP 200 {&#34;bookings&#34;:[{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2026-02-01&#34;,&#34;checkout&#34;:&#34;2026-02-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2020-05-22&#34;,&#34;checkout&#34;:&#34;2020-05-25&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-02&#34;,&#34;checkout&#34;:&#34;2027-07-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-10&#34;,&#34;checkout&#34;:&#34;2027-07-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-15&#34;,&#34;checkout&#34;:&#34;2027-07-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-20&#34;,&#34;checkout&#34;:&#34;2027-07-23&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-25&#34;,&#34;checkout&#34;:&#34;2027-07-28&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-07-30&#34;,&#34;checkout&#34;:&#34;2027-08-02&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-08-04&#34;,&#34;checkout&#34;:&#34;2027-08-07&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-01&#34;,&#34;checkout&#34;:&#34;2027-12-05&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-12-09&#34;,&#34;checkout&#34;:&#34;2027-12-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-10&#34;,&#34;checkout&#34;:&#34;2028-02-13&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-02-15&#34;,&#34;checkout&#34;:&#34;2028-02-18&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2028-01-01&#34;,&#34;checkout&#34;:&#34;2028-01-04&#34;}},{&#34;bookingDates&#34;:{&#34;checkin&#34;:&#34;2027-05-22&#34;,&#34;checkout&#34;:&#34;2027-05-25&#34;… (đã cắt bớt)</code></p>
  </div>
       </div>
     </div>

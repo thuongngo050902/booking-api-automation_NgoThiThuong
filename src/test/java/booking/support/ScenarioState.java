@@ -14,6 +14,8 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -85,29 +87,63 @@ public final class ScenarioState {
                 .collect(Collectors.joining("&"));
         String actualPath = dates.replaceIn(query.isEmpty() ? path : path + "?" + query);
 
+        String request = method + " " + actualPath;
+        boolean showBody = actualBody != null && !method.equals("GET") && !path.contains("/auth/");
+        // Ghi body trước khi gửi, để mất mạng hay quá giờ thì report vẫn cho biết đã gửi gì.
+        writeRequest(name, request, showBody ? actualBody : null);
         ApiResponse response = ApiClient.send(method, actualPath, headers, actualBody);
+        writeResponse(response, showBody);
+        remember(method, new Exchange(name, sent, response));
+    }
 
-        Exchange exchange = new Exchange(name, sent, response);
+    /**
+     * Gửi mọi request rồi mới chờ response, để các request tới hệ thống gần như cùng lúc.
+     * Một request bị lỗi mạng thì vẫn ghi nhận các request còn lại, để booking đã tạo được xóa.
+     */
+    public void sendTogether(String method, String path, Map<String, JsonObject> bodies) {
+        Map<String, String> texts = new LinkedHashMap<>();
+        bodies.forEach((name, bodyToSend) -> texts.put(name, dates.replaceIn(GSON.toJson(bodyToSend))));
+        Map<String, CompletableFuture<ApiResponse>> waiting = new LinkedHashMap<>();
+        texts.forEach((name, text) -> waiting.put(name, ApiClient.sendAsync(method, path, headers, text)));
+
+        List<String> errors = new ArrayList<>();
+        waiting.forEach((name, future) -> {
+            writeRequest(name, method + " " + path, texts.get(name));
+            try {
+                ApiResponse response = future.join();
+                writeResponse(response, true);
+                remember(method, new Exchange(name, JsonParser.parseString(texts.get(name)).getAsJsonObject(), response));
+            } catch (CompletionException e) {
+                errors.add(name + ": " + e.getCause());
+            }
+        });
+        if (!errors.isEmpty()) {
+            throw new IllegalStateException("Không gọi được " + method + " " + path + ". " + String.join(". ", errors));
+        }
+    }
+
+    /** Nhớ kết quả để bước sau kiểm tra, nhớ booking đã tạo để xóa sau scenario. */
+    private void remember(String method, Exchange exchange) {
         latest.add(exchange);
-        if (!method.equals("GET") && response.bookingId() != null) {
+        if (!method.equals("GET") && exchange.response().bookingId() != null) {
             lastCreated = exchange;
             created.add(exchange);
         }
-        writeToReport(exchange, method + " " + actualPath, actualBody);
     }
 
-    /** Ghi request và response vào report. ApiResponse tự che token và thông tin khách. Đăng nhập thì không in body gửi đi vì có mật khẩu. */
-    private static void writeToReport(Exchange exchange, String request, String body) {
-        ApiResponse response = exchange.response();
-        if (!exchange.name().equals(SINGLE_REQUEST)) {
-            Gauge.writeMessage("Trường hợp: " + exchange.name());
+    /** Ghi tên trường hợp và body gửi đi vào report. Đăng nhập thì body là null, vì không được in mật khẩu. */
+    private static void writeRequest(String name, String request, String body) {
+        if (!name.equals(SINGLE_REQUEST)) {
+            Gauge.writeMessage("Trường hợp: " + name);
         }
-        if (body == null || request.startsWith("GET ") || request.contains("/auth/")) {
-            Gauge.writeMessage("`" + response + "`");
-        } else {
+        if (body != null) {
             Gauge.writeMessage("`" + request + " " + body + "`");
-            Gauge.writeMessage("`→ HTTP " + response.status() + " " + response.body() + "`");
         }
+    }
+
+    /** Ghi response vào report, ApiResponse lo phần che token và thông tin khách. Request đã ghi rồi thì chỉ ghi phần trả về. */
+    private static void writeResponse(ApiResponse response, boolean requestWritten) {
+        Gauge.writeMessage("`" + (requestWritten ? response.result() : response) + "`");
     }
 
     /** Response của lần gửi gần nhất. */

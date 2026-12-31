@@ -35,7 +35,7 @@ public class CalendarSteps {
         Stay stay = new Stay(checkin, checkout);
         Stay withNextDay = new Stay(checkin, LocalDate.parse(checkout).plusDays(1).toString());
         if (calendarBefore(room).stream().anyMatch(withNextDay::overlaps)) {
-            throw new SkipScenarioException("Phòng " + room + " đã có người đặt trong những ngày " + stay);
+            throw new SkipScenarioException("Phòng " + room + " đã có người đặt trong những ngày " + withNextDay);
         }
         state.dates.markUsed(stay);
     }
@@ -99,7 +99,7 @@ public class CalendarSteps {
         before.stream().filter(state.dates::isUsed).forEach(expected::add);
         List<Stay> actual = after.stream().filter(state.dates::isUsed).toList();
         Checks.run(softly -> softly.assertThat(actual)
-                .overridingErrorMessage("Lịch phòng %s, chỉ xét những ngày scenario dùng.%nĐúng ra: %s.%nThực tế: %s.",
+                .overridingErrorMessage("Lịch phòng %s, chỉ xét những ngày scenario dùng, không dùng ngày nào thì xét cả lịch.%nĐúng ra: %s.%nThực tế: %s.",
                         room, listed(expected), listed(actual))
                 .containsExactlyInAnyOrderElementsOf(expected));
     }

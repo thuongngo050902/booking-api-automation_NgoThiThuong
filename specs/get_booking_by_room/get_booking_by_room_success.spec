@@ -2,10 +2,7 @@
 
 tags: api, get-booking-by-room, success, R4
 
-// Muốn xem booking của khách thì phải có token, là mã nhận được khi đăng nhập admin.
 // Danh sách phải có đủ booking của phòng, không lẫn phòng khác.
-// Thông tin booking gồm mã booking, mã phòng, tên, họ, đặt cọc, ngày nhận phòng, ngày trả phòng.
-// Lịch phòng có bao nhiêu khoảng ngày đã đặt thì danh sách phải có bấy nhiêu booking.
 
 * đăng nhập admin
 * tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-13"
@@ -14,6 +11,8 @@ tags: api, get-booking-by-room, success, R4
 * ghi lại lịch phòng "1"
 
 ## Khi có token admin và phòng đã có người đặt
+
+tags: retry
 
 * xem các booking của phòng "1"
 * kiểm tra kết quả tra cứu thành công với status "200"

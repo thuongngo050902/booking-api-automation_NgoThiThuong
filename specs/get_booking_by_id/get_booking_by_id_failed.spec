@@ -2,12 +2,9 @@
 
 tags: api, get-booking-by-id, fail
 
-// Muốn xem booking của khách thì phải có token, là mã nhận được khi đăng nhập admin.
-// Token đã đăng xuất thì không dùng được nữa.
-// Hệ thống không có booking 999999.
-// Mã booking là một phần của URL (/api/booking/1), nên mã viết sai cũng là không tìm thấy booking.
-// Theo source code, chỉ mã abc và -1 có kèm thông báo lỗi, các mã khác thì không.
 // Status 403: không có quyền xem. Status 404: không tìm thấy booking. Status 405: gửi sai method.
+// Mã booking nằm trong URL, nên mã viết sai cũng trả 404.
+// Chỉ kiểm tra thông báo lỗi với mã abc và -1, vì theo source code, các mã khác không kèm thông báo lỗi.
 
 ## Khi không gửi token
 
@@ -42,7 +39,7 @@ tags: api, get-booking-by-id, fail
 
 ## Khi gửi sai method
 
-// Lịch phòng chỉ có thêm booking tạo để thử. Lần gửi sai method không được tạo thêm booking nào.
+// Lần gửi sai method không được tạo thêm booking.
 
 * ghi lại lịch phòng "1"
 * tạo booking cho phòng "1" từ "2029-05-10" đến "2029-05-13"
@@ -55,8 +52,7 @@ tags: api, get-booking-by-id, fail
 
 ## Khi token không hợp lệ
 
-// Thử hai loại: token sai, và token của lần đăng nhập đã đăng xuất.
-// Đặt phòng không cần đăng nhập, nên vẫn tạo được booking để thử.
+// Thử hai loại: token sai và token đã đăng xuất.
 
 * đăng nhập admin
 * đăng xuất admin

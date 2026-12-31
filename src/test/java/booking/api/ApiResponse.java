@@ -38,7 +38,12 @@ public record ApiResponse(String request, int status, HttpHeaders headers, Strin
     /** Dùng trong report. Không in body có token, hoặc có thông tin booking của khách khác. */
     @Override
     public String toString() {
-        return request + " → HTTP " + status + " " + printableBody();
+        return request + " " + result();
+    }
+
+    /** Chỉ phần trả về: status và body đã che. Dùng khi request đã được ghi vào report trước đó. */
+    public String result() {
+        return "→ HTTP " + status + " " + printableBody();
     }
 
     /** Phần body được phép in: tối đa 1000 ký tự, che nội dung nhạy cảm. */

@@ -1,13 +1,8 @@
-# Tạo booking thất bại (sai Content-Type hoặc method)
+# Tạo booking thất bại
 
 tags: api, create-booking, request-header, fail, R4
 
-// Các trường hợp gửi sai cách, còn thông tin đặt phòng đều hợp lệ.
-// Phần này kiểm tra cách phần mềm gửi dữ liệu, khách đặt phòng bình thường không gặp. Gửi đúng cách là:
-// - Method, tức là loại request: POST
-// - Content-Type, tức là dạng dữ liệu gửi lên: application/json
-
-// Status 415: sai Content-Type. Status 405: sai method.
+// Status 415: sai Content-Type, phải là application/json. Status 405: sai method, phải là POST.
 
 * ghi lại lịch phòng "1"
 

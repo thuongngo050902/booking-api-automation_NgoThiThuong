@@ -2,7 +2,6 @@
 
 tags: api, get-booking-unavailable, success, R2
 
-// Phòng 1 có 2 booking, phòng 2 có 1 booking, phòng 3 còn trống.
 // Phòng có nhiều booking cũng chỉ xuất hiện một lần trong danh sách.
 
 * phòng "1" đã có booking từ "2029-05-10" đến "2029-05-13"

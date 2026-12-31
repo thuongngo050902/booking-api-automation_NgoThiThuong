@@ -31,6 +31,14 @@
                 <groupId>com.thoughtworks.gauge.maven</groupId>
                 <artifactId>gauge-maven-plugin</artifactId>
                 <version>2.0.0</version>
+                <configuration>
+                    <flags>
+                        <!-- Scenario có tag retry phải so cả lịch phòng, dễ Fail khi người khác đặt phòng cùng lúc.
+                             Fail thì chạy lại, tổng cộng tối đa 3 lần. Lỗi lần nào cũng xảy ra thì vẫn Fail. -->
+                        <flag>--max-retries-count=3</flag>
+                        <flag>--retry-only=retry</flag>
+                    </flags>
+                </configuration>
             </plugin>
         </plugins>
     </build>
